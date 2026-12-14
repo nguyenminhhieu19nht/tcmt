@@ -17,6 +17,26 @@ Logisim mini mô phỏng cổng, bộ cộng, flip-flop và MUX có sẵn. MARS 
 
 ![Phản hồi và cách thử cache](practice.png)
 
+## Ôn cấp tốc
+
+Mở [Ôn cấp tốc](https://nguyenminhhieu19nht.github.io/tcmt/#sprint) và chọn kỳ. Trong cùng một khung, đặt số ngày còn lại đến kỳ thi, số ngày thực sự học và cách học. Ví dụ còn 5 ngày, chỉ học 2 ngày thì chọn 5 và 2 để dành 3 ngày dự phòng. Số ngày do bạn đặt thủ công. Khi đổi kỳ hoặc lịch, kết quả các câu chung vẫn được giữ.
+
+| Ngày học | Câu mỗi dạng | Cuối kỳ | Giữa kỳ |
+|---|---|---|---|
+| 1 | 2 | 24 | 20 |
+| 2 | 4 | 48 | 40 |
+| 3 | 5 | 60 | 50 |
+| 4 | 6 | 72 | 60 |
+| 5 | 7 | 84 | 70 |
+
+Chọn **Học từ đầu** để đọc ví dụ trước mỗi dạng, **Tự giải trước** để chỉ xem gợi ý sau khi trả lời hoặc **Ưu tiên câu sai** để chữa lỗi trước khi học câu mới. Bấm tên một dạng hoặc **Luyện cả ngày**. Thời gian dự kiến tính 3 phút mỗi câu và thêm 20 phút cho đề riêng ngày cuối, chưa gồm chữa lỗi.
+
+Nếu chỉ còn 3 ngày trước kỳ thi cuối kỳ, ngày đầu hãy học cách CPU thực hiện lệnh, đọc MIPS, theo dõi bộ nhớ và nhánh. Ngày hai dành cho MUX, dạng lệnh, thời gian CPU và pipeline. Ngày cuối ôn cache, bộ nhớ ảo và làm đề. Đọc ví dụ mẫu ở đầu mỗi nhóm, tự giải rồi đối chiếu lời giải.
+
+Nút chính tiếp tục buổi dở hoặc chọn các câu chưa làm theo thứ tự. Bấm tên dạng để làm lại toàn nhóm. Tiến độ dùng lần trả lời gần nhất trong mọi chế độ. Đổi lịch vẫn giữ kết quả các câu chung. Dùng **Ôn câu sai** để chữa lỗi. Đề ngày cuối có 15 câu riêng trong 20 phút, trộn lại khi thi lại. Sau khi nộp, xem các dạng cần ôn và luyện lại câu sai hoặc bỏ trống. Mở **Bộ đề** nếu muốn thử đủ thời lượng.
+
+![Còn năm ngày và chọn hai ngày học cuối kỳ](sprint.png)
+
 ## English
 
 [Open the website](https://nguyenminhhieu19nht.github.io/tcmt/) or [download the ZIP](https://github.com/nguyenminhhieu19nht/tcmt/releases/latest/download/TCMT-offline.zip), extract everything and open `index.html` in a browser. No account or Java required. Course content is in Vietnamese.
@@ -33,3 +53,21 @@ Logisim mini mô phỏng cổng, bộ cộng, flip-flop và MUX có sẵn. MARS 
 9. **Usage statistics** can be toggled in Settings. With consent, the site sends opens, sections viewed, starts, finishes and counts of total, answered and correct questions for daily aggregation on the maintainer’s computer. Offline mode sends nothing. Personal progress stays in the browser.
 
 Logisim mini includes gates, an adder, flip-flops and a MUX. MARS mini supports stepping or up to 500 steps per run, the instructions listed in the panel, signed decimal numbers, an initial `$sp` of 1024 and no delay slots. Both are custom web simulations with no `.circ` import or full Java application support.
+
+### Crash course
+
+Open [Ôn cấp tốc](https://nguyenminhhieu19nht.github.io/tcmt/#sprint) and choose the exam. Set days remaining, actual study days and learning mode in one panel. With five days left and two study days, the other three days are spare. Days are set manually. Shared questions retain their results when you switch plans.
+
+| Study days | Questions per topic | Finals | Midterms |
+|---|---|---|---|
+| 1 | 2 | 24 | 20 |
+| 2 | 4 | 48 | 40 |
+| 3 | 5 | 60 | 50 |
+| 4 | 6 | 72 | 60 |
+| 5 | 7 | 84 | 70 |
+
+Choose **Học từ đầu** to see an example before each topic, **Tự giải trước** to reveal hints after answering, or **Ưu tiên câu sai** to retry mistakes first. Select a topic or **Luyện cả ngày** for the entire day. Estimates allow three minutes per question and 20 minutes for a separate test on the final day, excluding corrections.
+
+With three days until finals, start with CPU execution, MIPS, memory operations and branching. Day two covers multiplexers, instruction formats, CPU time and pipelining. Finish with cache, virtual memory and the timed check. Read the worked example at the start of each topic, try the questions and review the explanations.
+
+The main button resumes an unfinished session or selects unseen questions in order. Select a topic to repeat the whole set. Progress uses the latest answer across modes and retains shared questions when switching plans. Use **Ôn câu sai** to revisit mistakes. The final day includes 15 separate questions in 20 minutes, reshuffled on retakes. After submission, review weak topics and retry incorrect or skipped questions. Open **Bộ đề** for a full-length mock exam.

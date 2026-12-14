@@ -1,5 +1,7 @@
 # Tổ chức máy tính · 502044
 
+**[Ôn cấp tốc trong 1–5 ngày](https://nguyenminhhieu19nht.github.io/tcmt/#sprint)** dành cho người cần học lại từ đầu. Chọn số ngày học, luyện theo dạng hoặc cả ngày rồi làm đề 15 câu trong 20 phút. [Xem lịch học](docs/guide.md#ôn-cấp-tốc)
+
 [Học trên web](https://nguyenminhhieu19nht.github.io/tcmt/) · [Tải bản offline](https://github.com/nguyenminhhieu19nht/tcmt/releases/latest/download/TCMT-offline.zip)
 
 [Thư viện 500 câu](https://nguyenminhhieu19nht.github.io/tcmt/#library) · [PDF câu hỏi, đáp án và hướng dẫn giải](https://nguyenminhhieu19nht.github.io/tcmt/docs/thu-vien-cau-hoi-va-loi-giai.pdf). Nhấn dòng nguồn ở cuối câu để mở đúng trang trong tab mới. Dùng **Góp ý** để gửi phản hồi trực tiếp về máy quản lý. Chia sẻ thống kê là tùy chọn.
@@ -9,6 +11,8 @@ Luyện trắc nghiệm giữa kỳ và cuối kỳ với giải thích từng p
 ![Trang luyện tập](docs/home.png)
 
 ## Computer Organization · 502044
+
+**[Ôn cấp tốc](https://nguyenminhhieu19nht.github.io/tcmt/#sprint)** offers 1–5 day plans for beginners. Choose your study days, practice by topic or day and take a 15-question check in 20 minutes. [Study plan](docs/guide.md#crash-course)
 
 [Study online](https://nguyenminhhieu19nht.github.io/tcmt/) · [Offline download](https://github.com/nguyenminhhieu19nht/tcmt/releases/latest/download/TCMT-offline.zip)
 

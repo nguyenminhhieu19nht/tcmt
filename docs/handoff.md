@@ -1,8 +1,12 @@
-# Bàn giao TCMT 1.3
+# Bàn giao TCMT 1.4
 
 Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản công khai [ở đây](https://nguyenminhhieu19nht.github.io/tcmt/). Trên máy tác giả, repo là thư mục con `tcmt` ngay dưới thư mục môn học. Chạy lệnh dưới đây từ gốc repo. Chỉ `tcmt` là repo.
 
 ## Nhật ký và phạm vi
+
+- Mục Ôn cấp tốc mở qua `#sprint` và `sprint.js` nạp trước `app.js`. Mỗi nhóm chứa 5 mã cốt lõi, 2 mã luyện thêm và mã đề riêng. `sprintDays` ghi chỉ số kết thúc cộng dồn của từng ngày. `db.days` lưu độ dài lịch, `db.log` dùng chung theo mã, `run.sprint.term` xác định kỳ của lượt luyện và đề. Trang quản lý nhận mục này trong nhóm `home`. Thêm `sprint.js` vào ZIP. Khi sửa nhóm, giữ ánh xạ mã cho các bài thi đã lưu để `sprintTopic` tra được chủ đề.
+- `shortLists` chọn vị trí câu trong nhóm, đánh số từ 1. Lịch 1 và 2 ngày dùng 2 và 4 vị trí đầu rồi xếp lại theo thứ tự kiến thức. Lịch 3–5 ngày dùng 5, 6 và 7 câu. `db.remaining` giới hạn `db.days`. `db.sprintMode` chọn cách học. Giữ các tham số phiên bản tài nguyên trong `index.html` đồng bộ khi phát hành.
+- Kiểm thử Edge với `python -X utf8 src/test_web.py` đã qua 10 lịch, 3 cách học, luyện cả ngày, tiếp tục lượt dở, luyện lại, chuyển nhóm, nộp và xem lại đề 15 câu, 500 màn hình câu hỏi và 2.500 phản hồi. Kiểm tra giao diện với chữ lớn và nền tối ở các chiều rộng 320–1240 px.
 
 - 1.3 mở `#library`, ghi tệp và vị trí nguồn ở cuối mỗi câu. `app.js` dùng `libraryChapters` và thứ tự trong `bank.js` để ánh xạ mã sang trang PDF. Trang 1 là mục lục, trang 2–245 là cuối kỳ, trang 246–501 là giữa kỳ. `mips12` ở trang 93. Năm mục `vm1`–`vm5` tự soạn ghi rõ mã trong `src/extra.txt`. Có 89 mục tự soạn gồm 84 mục có thêm tài liệu tham khảo. Không đổi ID lưu tiến độ.
 - 1.3 thêm nút góp ý và thống kê tự nguyện. `reporting.js` chỉ gửi trên địa chỉ Pages chính thức. Máy quản lý lưu dữ liệu riêng. Phần quản lý, dữ liệu và khóa nằm ngoài Git và ZIP. Thiếu kết nối không ngăn học. Kiểm thử Edge tại 390 px đã chạy 500 màn hình xem lại và 2.500 phản hồi, kiểm tra ZIP ngoại tuyến, mở PDF tab mới và kiểm tra đồng ý, từ chối, gửi báo lỗi, đánh dấu đã xem và xuất JSON trên dữ liệu thử.

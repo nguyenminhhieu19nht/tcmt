@@ -388,6 +388,128 @@ progress::-webkit-progress-value {
 .resume b {
   flex-shrink: 0;
 }
+.sprint-link i,
+.topic i {
+  width: 2.3em;
+  height: 2.3em;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 650;
+}
+.sprint-link i,
+.topic i:not(.good) {
+  color: var(--accent);
+  background: var(--mark);
+}
+.sprint-link span,
+.topic span {
+  flex: 1;
+}
+.sprint-link:hover strong,
+.topic:hover strong,
+.topic svg {
+  color: var(--accent);
+}
+.sprint {
+  margin: auto;
+  max-width: 980px;
+  overflow-wrap: anywhere;
+}
+.sprint .intro {
+  margin-top: 0;
+}
+.sprint-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.sprint-controls label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.sprint-controls select {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  font-weight: 400;
+  background: var(--bg);
+}
+.sprint-controls small {
+  grid-column: 1/-1;
+}
+.day-block > .over {
+  display: block;
+  margin-bottom: 12px;
+}
+.day-start {
+  margin: 12px 0 0;
+}
+.day-topics {
+  display: grid;
+  gap: 0 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+}
+.day-block > .row:first-child {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sprint-next,
+.sprint-hint {
+  background: linear-gradient(125deg, var(--mark), var(--panel));
+}
+.sprint-next h2,
+.sprint .muted {
+  margin: 8px 0 12px;
+}
+.sprint-next p {
+  max-width: 66ch;
+}
+.sprint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.day-block {
+  padding: 20px;
+  margin: 0;
+}
+.day-block h3 {
+  margin: 4px 0 10px;
+}
+.topic,
+.sprint-test,
+.sprint-recap {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  text-align: left;
+  width: 100%;
+}
+.topic,
+.sprint-test {
+  font-size: 0.94rem;
+}
+.topic {
+  gap: 10px;
+}
+.topic:last-child {
+  padding-bottom: 2px;
+}
+.sprint-test .link {
+  display: block;
+  margin-bottom: 10px;
+}
+.sprint-recap {
+  margin-top: 18px;
+  padding-bottom: 0;
+}
+.sprint-hint p:last-child {
+  margin-bottom: 0;
+}
 .narrow {
   max-width: 800px;
   margin: auto;
@@ -659,7 +781,7 @@ dialog {
 footer {
   padding-bottom: 80px;
 }
-@media (min-width: 961px) and (max-width: 1080px) {
+@media (min-width: 961px) and (max-width: 1200px) {
   nav {
     gap: 14px;
   }
@@ -945,6 +1067,28 @@ output {
   nav {
     font-size: clamp(0.68rem, 3vw, 0.85rem);
     gap: 5px;
+    justify-content: center;
+    column-gap: 1.15em;
+  }
+  .sprint-controls {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+  .sprint-controls label {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 48%);
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+  .sprint-controls select {
+    margin: 0;
+    padding-inline: 6px;
+  }
+  .sprint-link {
+    padding: 15px;
+    gap: 10px;
   }
   .box h2 {
     font-size: 1.24rem;

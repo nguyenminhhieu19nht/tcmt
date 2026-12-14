@@ -40,6 +40,8 @@ const priority = ["Có thể bỏ qua", "Thấp", "Trung bình", "Cao", "Đáng 
 const key = "tcmt.502044.v1",
   db = {
     term: 1,
+    days: 3,
+    sprintMode: "guided",
     log: {},
     stars: [],
     results: [],
@@ -50,6 +52,7 @@ const key = "tcmt.502044.v1",
 try {
   Object.assign(db, JSON.parse(localStorage.getItem(key)));
 } catch {}
+db.remaining ??= db.days;
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(db));
@@ -85,10 +88,12 @@ function segment() {
   return `<div class="seg">${["Cuối kỳ", "Giữa kỳ"].map((l, i) => `<button data-term="${1 - i}" aria-pressed="${db.term === 1 - i}">${l}</button>`).join("")}</div>`;
 }
 function setup(view) {
-  const changedView = window.tcmtPage !== view;
+  const reportingPage = view === "sprint" ? "home" : view;
+  const changedView = window.tcmtPage !== reportingPage;
   page = view;
-  window.tcmtPage = view;
-  if (changedView) TCMTReporting.view(view);
+  // The reporting service groups study plans with the practice home.
+  window.tcmtPage = reportingPage;
+  if (changedView) TCMTReporting.view(window.tcmtPage);
   clearInterval(timer);
   document
     .querySelectorAll("nav [data-go]")
@@ -109,7 +114,8 @@ function home() {
   let list = pool(),
     done = list.filter((q) => db.log[q.id]).length;
   main.innerHTML = `<section class="hero">${chipArt()}<div class="copy"><div class="over">502044 &nbsp; / &nbsp; Ôn thi ${period().toLowerCase()}</div><h1>Tổ chức máy tính</h1><p>${db.term ? "Từ lệnh MIPS đến bộ nhớ cache" : "Từ hệ nhị phân đến mạch tuần tự"},<br>hiểu từng bước qua mỗi câu hỏi.</p><div class="actions"><button class="primary" data-act="quick">Luyện 10 câu ${icon("arrow")}</button><button class="link" data-go="exam">Thi thử ${db.term ? "45" : "30"} câu ›</button></div></div></section>
- ${resume()}<section class="row intro"><div><h2>Luyện theo chương</h2><small>Đã làm ${done} / ${list.length} câu · ${db.term ? "Chương 7–14" : "Chương 0–6"}</small></div>${segment()}</section>
+ ${resume()}<button class="resume row sprint-link" data-go="sprint"><i>${icon("clock")}</i><span><strong>Ôn cấp tốc từ mất gốc</strong><small>Còn 1–5 ngày? Chọn lịch học, luyện từng dạng rồi làm đề 15 câu.</small></span><b>${icon("arrow")}</b></button>
+ <section class="row intro"><div><h2>Luyện theo chương</h2><small>Đã làm ${done} / ${list.length} câu · ${db.term ? "Chương 7–14" : "Chương 0–6"}</small></div>${segment()}</section>
  <div class="row filter"><select aria-label="Mức ưu tiên" id="filter"><option value="-1">Tất cả mức ưu tiên</option>${[4, 3, 2, 1, 0].map((i) => `<option value="${i}" ${i === filter ? "selected" : ""}>${priority[i]}</option>`).join("")}</select><button class="link" data-ch="all" ${available().length ? "" : "disabled"}>Luyện cả ${available().length} câu ${icon("arrow")}</button></div>
  <div class="grid">${
    chapterList()
@@ -160,7 +166,7 @@ function examList(n) {
       if (s.length && list.length < n) list.push(s.shift());
   return mix(list);
 }
-function begin(list, label, minutes = 0) {
+function begin(list, label, minutes = 0, sprint = null) {
   if (
     !list.length ||
     (db.run &&
@@ -174,6 +180,7 @@ function begin(list, label, minutes = 0) {
     ids: list.map((q) => q.id),
     orders: list.map(() => [...mix([0, 1, 2, 3]), 4]),
     answers: {},
+    sprint,
     label: period() + " · " + label,
     i: 0,
     end: minutes ? Date.now() + minutes * 60000 : 0,
@@ -228,6 +235,10 @@ function summary() {
   review = true;
   let skipped = run.ids.length - Object.keys(run.answers).length;
   main.innerHTML = `<div class="narrow box"><div class="over">${run.timeout ? "Đã hết giờ · " : ""}${run.label}</div><h1>${run.score}/${run.ids.length} câu đúng</h1><p>${run.ids.length - skipped - run.score} câu sai · ${skipped} câu chưa làm · ${(+((run.score * 10) / run.ids.length).toFixed(2)).toLocaleString("vi-VN")}/10 điểm</p><div class="dots">${dots()}</div><p>Chọn số câu để đọc lời giải. Màu xanh là câu đúng, màu đỏ là câu cần xem lại.</p><div class="actions"><button class="primary" data-act="retry" ${run.score === run.ids.length ? "disabled" : ""}>Luyện câu sai và bỏ trống</button><button class="link" data-go="report">Xem báo cáo ›</button></div></div>`;
+  if (run.sprint) {
+    if (run.score === run.ids.length) $('[data-act="retry"]').remove();
+    $(".narrow").insertAdjacentHTML("beforeend", sprintSummary());
+  }
 }
 function dots() {
   return run.ids
@@ -272,7 +283,8 @@ function quiz(reveal = false) {
     order = run.orders[i],
     exam = run.end && !review,
     show = review || (!exam && a != null);
-  main.innerHTML = `<section class="narrow"><div class="row"><button class="link" data-go="${review ? "summary" : exam ? "exam" : "home"}">‹ ${review ? "Kết quả" : "Quay lại"}</button><b>${i + 1} / ${run.ids.length}</b>${exam ? '<strong id="time"></strong>' : `<button class="link" data-act="star">${db.stars.includes(q.id) ? "★ Đã lưu" : "☆ Lưu câu"}</button>`}</div><progress value="${i + 1}" max="${run.ids.length}"></progress>
+  main.innerHTML = `<section class="narrow"><div class="row"><button class="link" data-go="${review ? "summary" : run.sprint ? "sprint" : exam ? "exam" : "home"}">‹ ${review ? "Kết quả" : run.sprint ? "Lộ trình" : "Quay lại"}</button><b>${i + 1} / ${run.ids.length}</b>${exam ? '<strong id="time"></strong>' : `<button class="link" data-act="star">${db.stars.includes(q.id) ? "★ Đã lưu" : "☆ Lưu câu"}</button>`}</div><progress value="${i + 1}" max="${run.ids.length}"></progress>
+ ${run.sprint && !exam ? sprintHint(q, i, show) : ""}
  <article class="box"><div class="over">Chương ${q.c} · ${titles[q.c]} &nbsp; / &nbsp; ${priority[q.p]}</div><h2>${q.t}</h2>${order.map((v, j) => `<button data-a="${v}" class="opt ${show ? (v === q.a ? "good" : v === a ? "bad" : "") : v === a ? "marked" : ""}" ${show ? "disabled" : ""}><b>${"ABCDX"[j]}</b><span>${v === 4 ? xText : q.o[v]}</span>${show && v === q.a ? "✓" : v === a ? "●" : ""}</button>`).join("")}
  ${show ? feedback(q, a, order) : ""}<div class="row move"><button data-index="${i - 1}" ${i === 0 ? "disabled" : ""}>‹ Câu trước</button>${i < run.ids.length - 1 ? `<button class="primary" data-index="${i + 1}">Câu tiếp ${icon("arrow")}</button>` : `<button class="primary" data-act="${review ? "summary" : "finish"}">${review ? "Kết quả" : exam ? "Nộp bài" : "Tổng kết"}</button>`}</div>
  ${!exam ? '<section class="lab"></section>' : ""}${sourceLine(q)}</article><details><summary>Danh sách câu hỏi</summary><div class="dots">${dots()}</div></details>${!review ? `<button class="link" data-act="finish">${exam ? "Nộp bài" : "Kết thúc lượt luyện"}</button>` : ""}</section>`;
@@ -408,7 +420,7 @@ document.onchange = (e) => {
     save();
   }
 };
-const views = { home, library, exam: exams, report, summary, settings };
+const views = { home, sprint, library, exam: exams, report, summary, settings };
 document.addEventListener("click", (e) => {
   let b = e.target.closest("button");
   if (!b || b.disabled) return;
@@ -425,7 +437,12 @@ document.addEventListener("click", (e) => {
     $("#" + d.closeDialog).close();
     return;
   }
+  if ((d.go === "sprint" || d.sprint || d.act === "retry") && run?.sprint && ["quiz", "summary"].includes(page)) {
+    db.term = run.sprint.term;
+    save();
+  }
   if (d.go) return views[d.go]();
+  if (d.sprint) return startSprint(d.sprint, d.full);
   if (d.term) {
     db.term = +d.term;
     filter = -1;
@@ -499,6 +516,8 @@ document.addEventListener("click", (e) => {
           .map((id) => byId.get(id))
           .filter((q, i) => q.a !== run.answers[i]),
         "Ôn lại",
+        0,
+        run.sprint,
       );
     case "star": {
       let id = run.ids[run.i];
@@ -567,7 +586,7 @@ function openFeedback(id) {
     q = byId.get(id);
   if (form.dataset.questionId !== id) form.reset();
   form.dataset.questionId = id || "";
-  form.dataset.page = page;
+  form.dataset.page = window.tcmtPage;
   if (id) form.elements.category.value = "error";
   if (!TCMTReporting.enabled) {
     form.querySelector("[type=submit]").hidden = true;
@@ -588,4 +607,8 @@ function expired() {
   return false;
 }
 setInterval(expired, 1000);
-if (!expired()) location.hash === "#library" ? library() : home();
+if (!expired()) {
+  if (location.hash === "#library") library();
+  else if (location.hash === "#sprint") sprint();
+  else home();
+}
