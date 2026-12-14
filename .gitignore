@@ -1,0 +1,7 @@
+src/docs.json
+*.zip
+__pycache__/
+offline/
+*.pdf
+*.pptx
+*.docx

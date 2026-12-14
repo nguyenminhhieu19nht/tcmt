@@ -1,0 +1,159 @@
+# 1
+Có 10 chữ số|Có thêm 2 đến 7|Có cả chữ A đến F
+Đây là nhị phân|Đây là bát phân|Đây là hex
+Đây là nhị phân|Đây là bát phân|Đây là thập phân
+8 phải chuyển lên hàng kế|9 đã vượt 7|16 giá trị cần cơ số 16
+1000 thiếu bit 2|1100 dùng 4 thay vì 2|1110 thừa 4
+1011 đổi chỗ hai bit giữa|1100 thiếu 1|1110 dùng 2 thay 1
+Chỉ có 8+2=10|8+4=12|Thiếu bit đơn vị nên được 14
+16+4+1=21|16+8+4=28|16+2+1=19
+B là 11|C là 12|D là 13
+A là 10|E là 14|10 trong hex sang hàng mới, bằng 16
+Bỏ mất A|Đã tính A là 4|Đã tính A là 8
+Đã cộng 3 thay F|Đã cộng 13 tức D|Dư 2, giống 31 hex
+Một bó tám thêm một là 9|Một bó tám thêm hai là 10|Hàng thứ ba có trọng số 64
+13 tương ứng 15 bát phân|14 tương ứng 16 bát phân|Đã đọc như hệ mười
+1010 chỉ chứa bit hợp lệ và bằng 10|1101 hợp lệ và bằng 13|1001 hợp lệ và bằng 9
+100 là 4, bé hơn số hạng 5|111 là 7, thiếu một đơn vị|1010 là 10, dư hai
+1110 là 14, thiếu 2|10001 là 17, dư 1|10100 là 20, dư 4
+A là 10|B là 11|D là 13
+Hex có 16 ký hiệu, chỉ viết ngắn hơn|Cách ghi không làm tăng xung nhịp|Mã bit số âm cũng viết được bằng hex
+4 bit là nửa byte|16 bit là 2 byte|32 bit là 4 byte
+LSB cho biết chẵn lẻ|Bit giữa góp phần vào giá trị|Carry phát sinh từ phép cộng
+Bảy bit thấp mới cho độ lớn|Chẵn lẻ nhìn bit cuối|Carry là bit nhớ của phép cộng
+Chỉ biểu diễn −127 ở 8 bit|Biến 5 thành 6 chứ chưa tạo −5|Có thể nhân đôi và làm mất bit cao
+Đây là bù hai vì đã cộng 1|Đã cộng một vào số ban đầu|Bit đầu vẫn là 1, chưa đảo
+Mới đảo bit, thiếu cộng 1|Cộng một trực tiếp ra 6|Chỉ đổi dấu theo sign-magnitude
+Giảm thay vì tăng sẽ lệch 2|Nhân hai làm dịch trái|Dịch phải sẽ làm mất bit thấp
+Đây là +5|Theo bù hai đây là −123|Đây là −6, mới đảo bit
+0 phải toàn bit 0|1 phải là 00000001|255 là cách đọc không dấu
+−3 là 11111101|−4 là 11111100|−6 là 11111010
+Thiếu mẫu 10000000 tức −128|128 cần thêm bit|Có 511 giá trị nhưng chỉ có 256 mã
+Hai số 0 là nhược điểm của bù một|MSB đã nằm trong độ rộng cho trước|MSB mang trọng số âm nên biểu diễn được số âm
+Mẫu toàn 0 vẫn hợp lệ|Mẫu toàn 1 bằng −1 chứ không phải −0|Bốn mẫu sẽ lãng phí ba mã
+Bù hai dùng 10000000 cho −128|Không dấu không có −0|Gray chuẩn chỉ đổi cách sắp mã, không tách dấu
+# 2
+Một mức không thể phân biệt đúng sai|Ba mức cần logic đa trị|Mười mức thuộc hệ thập phân
+2 không phải mức bit, thiếu 0|Đây là cách mã hóa lưỡng cực|2 vượt miền và thiếu 1
+OR bật cả khi 10|NOT đảo một ngõ|XOR tắt ở 11
+Một đầu 0 đã ngắt AND|Đây là ghép bit thành chuỗi|Bảng AND có hàng 10 rõ ràng
+OR chỉ tắt ở 00|OR không ghép hai bit|Hàng 10 của OR xác định
+Thử A=0 thì vế trái vẫn bật|OR có 1 không thể tắt|Thử A=1 thì A′=0 nhưng tổng bằng 1
+Thử A=1 thì tích vẫn 0|Một ngõ 0 luôn chặn|Thử A=0 thì A′ bật nhưng tích tắt
+A=1 cho tổng 1|Nhân 0 luôn triệt tiêu|OR với 1 luôn bật
+A=0 vẫn cho tổng 1|Nhân 1 giữ nguyên A|Nhân 0 cho 0 kể cả khi A=1
+Hai phần bù luôn có một bên bật|Hai phần bù không cùng bật|A=0 làm hai vế khác nhau
+Hai điều kiện trái ngược không cùng đúng|A=1 vẫn bị A′ chặn|A′=1 vẫn bị A chặn
+A=1 đảo hai lần vẫn là 1|A=0 đảo hai lần vẫn là 0|Đây mới đảo một lần
+Thử A=1,B=0 thì B bỏ sót|AB bỏ sót 10|A+B nhận thừa 01
+Cần đổi AND sang OR|Cần đổi OR sang AND|Đã bỏ mất phép đảo, thử 00
+Thiếu đảo toàn bộ|11 cho 1 trong khi NOR cho 0|Đây là NAND, bật cả ở 01
+1 cần cả A và B bật|10 là chuỗi hai bit|AND đã xác định cho cặp 10
+Có A=1 thì OR bật|Phép logic chỉ xuất một bit|OR đã xác định cho cặp 10
+00 là hai bit giống nhau|11 cũng giống nhau|Điều kiện này nhận thừa 00
+0 chỉ khi hai bit bằng nhau|XOR trả một bit|XOR có quy tắc rõ cho 10
+A′B bật khi A=0,B=1|AB′ bỏ sót 11|B đứng riêng nhận thừa 01
+Phần bù cần A′|Hấp thụ dạng A+AB|Lũy đẳng lặp A+A
+Nhân 0 mới triệt tiêu|Phần bù cần A′|Kết hợp thay cách đặt ngoặc
+A=0 vẫn cho 1|1 đã buộc OR bật|A=1 thì A′ lại tắt
+A=1 vẫn cho 0|0 đã buộc AND tắt|A=0 thì A′ lại bật
+Đơn vị dùng hằng 0 hoặc 1|Thiếu A′ để thành phần bù|Phân phối cần hai loại phép toán
+Kết hợp đổi cách nhóm|Hấp thụ dạng A(A+B)|Phần tử không cần hằng 0
+Phép AND hai phần bù mới ra 0|Khi A=0 tổng vẫn 1|Khi A=1 tổng vẫn 1
+OR hai phần bù mới ra 1|Khi A=1 tích vẫn 0|Tổng hai phần bù luôn 1
+Không đổi thứ tự toán hạng|Không có nhánh con như AB|Không khai triển tích hay tổng
+Không đổi ngoặc|Không nhân qua một tổng|Không loại nhóm con
+Vị trí A,B,C vẫn giữ nguyên|Không xuất hiện A′|Không có hằng đơn vị
+Đổi thứ tự là giao hoán|Lặp A là lũy đẳng|A với A′ là phần bù
+Đây là OR phân phối qua AND, đúng nhưng ngược yêu cầu|Chỉ đổi chỗ trong tổng|Chỉ đổi chỗ trong tích
+B bỏ sót 10|AB cũng bỏ sót 10 vì buộc B bật|A+B nhận thừa 01
+Không có hằng đơn vị viết trực tiếp|Không có biến đảo|Đổi ngoặc không bỏ được AB
+B bỏ sót 10|AB đòi thêm B nên bỏ sót 10|A+B bật cả khi A=0,B=1
+Chưa đổi AND thành OR|Đây là công thức cho phủ định tổng|Bỏ đảo sẽ sai tại 11
+Chưa đổi OR thành AND|Thiếu đảo trên từng biến|Đã bỏ phủ định, thử 00
+Đơn vị cần hằng như A+0|Thống trị cần hằng như A+1|Đổi thứ tự chưa làm mất AB
+Chia lấy dư thuộc số học|Đây là các hệ đếm|Đây là các phép toán và cổng, thiếu luật biến đổi
+# 3
+OR bật cả ở 01|NOT chỉ đảo một bit|XOR tắt ở 11
+AND tắt ở 01|NOT chỉ có một đầu vào|XNOR còn bật ở 00
+Cộng logic thường ký hiệu OR|Nhân logic là AND|So sánh bằng có thể dùng XNOR
+Giữ 1 là bộ đệm|NOT chỉ có một bit ra|NOT có quy tắc xác định
+AND cần cả hai ngõ bật|10 là hai bit|AND có kết quả rõ khi 10
+Không có ngõ nào bật|10 là chuỗi hai bit|OR có hàng 00 rõ ràng
+XOR tắt ở 00, NAND bật|NOR đảo OR|XNOR bật ở 11, NAND tắt
+NAND đảo AND|XOR tắt ở 00, NOR bật|AND bật ở 11, NOR tắt
+1 là kết quả trước khi đảo|10 là chuỗi hai bit|NAND có hàng 11 rõ ràng
+0 là trước khi đảo|10 có hai bit|NOR có hàng 00 rõ ràng
+00 giống nhau nên tắt|11 giống nhau nên tắt|Nhận thừa 00
+OR mới bật với 11|10 là chuỗi hai bit|Hai bit giống nhau luôn cho XOR 0
+Khác nhau là XOR|Thiếu 11|Điều kiện OR này nhận thừa 10 và bỏ sót 00
+1 cần hai ngõ giống nhau|10 là cặp đầu vào|XNOR xác định cho mọi cặp bit
+Chỉ XOR không tạo được AND|Chỉ AND không tạo được NOT|Chỉ NOT không kết hợp hai biến
+Cả hai riêng lẻ đều thiếu đảo|Chỉ tạo được hàm affine, thiếu AND|Từng loại riêng không tạo được mọi hàm
+OR bật thừa ở 10|NAND đảo tích|NOR đảo tổng
+NAND đảo tích|XOR tắt ở 00|AND chỉ bật ở 11
+Mới tính AND, thiếu NOT|10 có hai bit|Cả AND và NOT đều xác định
+Nhánh A đã bật và C cũng bật|Không ghép hai kết quả|Đã có đủ ba đầu vào
+# 4
+Đổi cơ số dùng trọng số|Cộng số cần xử lý nhớ|Thiết kế mạng không dùng nhóm minterm cho mục đích này
+Số học có phép cộng nhớ|Thập phân là hệ đếm|K-map không biên dịch mã
+Chỉ đủ một biến|Đây là ba biến|Đây là bốn biến
+Chỉ đủ hai biến|Nhân 3×2 thay vì 2³|Đây là bốn biến
+Chỉ đủ hai biến|Chỉ đủ ba biến|Thiếu bốn tổ hợp
+Ba ô không tạo nhóm chuẩn|Bốn ô hợp lệ dù không nguyên tố|Hai ô chẵn vẫn hợp lệ
+3 nằm giữa 2 và 4|5 vượt 4 nhưng chưa đủ 8|6 phải tách thành nhóm hợp lệ
+Một ô còn bốn biến|Hai ô còn ba biến|Bốn ô còn hai biến
+Biến thay đổi được khử|Đổi cơ số không thay số biến|Hàm giữ nguyên tập minterm bật
+Đường chéo đổi hai bit|Có thể kề dọc và không phải mọi ô cùng hàng đều kề|Hai mã khác nhiều bit không kề
+A đổi giữa 01 và 11|B′ tắt ở cả hai ô|A+B nhận thừa 10
+A bằng 0 ở cả hai ô|B đổi giữa 00 và 01|B′ bỏ sót 01
+A đổi từ 001 sang 101|B đổi từ 001 sang 011|C′ chỉ bật ở số chẵn
+A đổi từ 000 sang 100|B đổi từ 000 sang 010|C chỉ bật ở số lẻ
+Một biến ứng với hai ô|Ba biến cần tám ô|Bốn biến cần mười sáu ô
+Một biến ứng với hai ô|Hai biến ứng với bốn ô|Bốn biến cần mười sáu ô
+Ô đơn chỉ cần khi không ghép được|Nhóm ba không hợp lệ|Có thể dùng chung ô để tạo nhóm lớn
+Mã Gray cho phép nối mép|Bốn biến cũng có thể nối mép|Chỉ cần nhóm đang xét hợp lệ
+Đổi hệ đếm không phải mục đích|Thường có thể giảm số cổng|Vẫn cần biết hàm đúng ở các tổ hợp nào
+A=0 ở mọi ô đang xét|B đổi từ 000 sang 010|B′ bỏ sót 010
+# 5
+Phụ thuộc quá khứ cần nhớ|MUX tổ hợp không cần clock|Lưu lâu dài cần bộ nhớ
+Có trạng thái là mạch tuần tự|Cổng AND hoạt động không cần clock|Nhớ trạng thái đòi phần tử lưu
+Thanh ghi giữ từ dữ liệu|Bộ đếm giữ số đang đếm|Flip-flop lưu một bit
+Ba bit cần Full Adder|Phải dùng bộ trừ|Cần phần tử nhớ
+Đây là hai ngõ của bộ trừ|Input là ngõ vào chứ không phải kết quả|Đây là tín hiệu điều khiển chọn và cho phép
+AND tạo Carry|OR tính sai ở 11|NAND cho 1 sai ở 00
+XOR tạo Sum|OR tạo nhớ thừa khi 01|NOT không xét cả hai bit
+Giá trị 0 thiếu bit nhớ|Giá trị 1 thiếu một đơn vị|Giá trị 3 thừa một đơn vị
+Full Adder có Sum và Carry|Half Adder không giữ trạng thái|Cả hai là mạch tổ hợp
+Thiếu cả B và Cin|Mới đủ Half Adder|Đã tính thừa một ngõ
+Decoder chọn đường theo mã|Encoder trả mã của dây bật|DEMUX chọn đích thay vì nguồn
+Cấu hình DEMUX|Một bit chọn chỉ phân biệt hai nguồn|Số đầu vào và số đường chọn đều sai
+Đây là MUX|Cộng cần Adder|Không đổi hệ đếm của dữ liệu
+Hai là số đường vào|Ba bỏ sót một tổ hợp|Tám cần ba bit
+Cần Adder|Cần phần tử nhớ|Đây là MUX
+Đây là Decoder|Cần Adder|Cần phần tử nhớ
+Hai bit chỉ mã được bốn đường|Tám là số dây vào|Đã cộng cả hai phía
+Decoder chỉ kích hoạt đường theo mã|Half Adder tính tổng|Encoder tạo mã thay vì chọn giá trị nguồn
+Giá trị 1 thiếu một đơn vị|Giá trị 3 thừa một đơn vị|Giá trị 0 làm mất cả bit nhớ
+MUX chỉ chọn dữ liệu hiện tại|Decoder chỉ giải mã đầu vào hiện tại|Full Adder dùng Cin hiện tại chứ không tự lưu nó
+# 6
+Đây là mô tả mạch tổ hợp|Mạch tuần tự vẫn dùng các cổng|Không lưu sẽ mất trạng thái
+Vẫn có thể nhận D hay T|MUX không cần clock|Tổ hợp không lưu lịch sử
+MUX chọn nguồn|Decoder giải mã|Encoder tạo mã
+Nguồn điện nằm riêng|Clock không lưu dữ liệu|Cần bộ chuyển đổi ADC
+MUX không giữ nguồn cũ|Decoder không giữ mã cũ|Adder không giữ kết quả cũ
+Một trạng thái không lưu được hai giá trị|Ba trạng thái cần hơn một bit|Bốn trạng thái cần hai bit
+D có một đường dữ liệu|T có một đường đảo|SR dùng Set và Reset
+Reset cần J=0,K=1|Set cần J=1,K=0|Giữ cần J=K=0
+Đây là Adder|Đây là MUX|Đây là Decoder
+Giữ cần T=0|Từ 0 sẽ lên 1, không luôn reset|Từ 1 sẽ xuống 0, không luôn set
+Đảo cần T=1|Nếu Q=1 vẫn giữ 1|Nếu Q=0 vẫn giữ 0
+Decoder không giữ trạng thái|MUX chỉ chọn nguồn|Một cổng cơ bản không lưu nhiều bit
+Một bit không mô tả chức năng đếm|Chuyển tín hiệu cần ADC|Chọn dữ liệu cần MUX
+Bất đồng bộ không cấp clock chung cho mọi tầng|Ripple kích tầng sau từ tầng trước|Không chỉ bộ đếm vòng mới đồng bộ
+Đó là đếm đồng bộ|Tầng đầu vẫn cần xung|Phải bắt đầu ở tầng đầu
+Đây là cổng OR|Tạo analog cần DAC|Đổi cơ số cần xử lý giá trị
+Nguồn không liên quan cửa sổ lấy mẫu|Reset riêng với chốt dữ liệu|Chu kỳ là khoảng giữa hai cạnh cùng loại
+Khởi tạo khác giữ sau cạnh|Độ rộng xung đo thời gian mức cao hoặc thấp|Không liên quan ngắt nguồn
+Flip-flop thường dùng để giữ trạng thái|Mạch tuần tự có phần tử nhớ|Bỏ qua trạng thái là mô hình tổ hợp
+Thanh ghi giữ dữ liệu qua chu kỳ|Bộ đếm nhớ giá trị cũ|Flip-flop giữ một bit
