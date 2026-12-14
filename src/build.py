@@ -35,10 +35,19 @@ for chunk in (src/'mid.notes').read_text('utf8').split('# ')[1:]:
 for line in (src/'extra.txt').read_text('utf8').splitlines():
     if line.startswith('#'):
         _,group,c,ref=line.split(' ',3);i=0;continue
-    i+=1;t,*data=line[2:].split('|');add(group+str(i),int(c),int(line[0]),t,data[:4],0,data[4],data[5],data[6:],'Bài tự soạn · '+ref)
+    i+=1;t,*data=line[2:].split('|')
+    citation=f'Bài tự soạn · src/extra.txt · {group}{i}'
+    if group!='vm':
+        if group=='digits':
+            part=['25, bài 3','25, bài 3','25, bài 8','26, bài 12a','26, bài 12b','26, bài 14a','26, bài 14b','26, bài 14c','26, bài 15'][i-1]
+            ref=ref.split(' · ')[0]+' · Trang '+part
+        if group=='addr':ref=ref.split(' · ')[0]+' · Trang 26, bài 16'+'abc'[i-1]
+        citation+=' · Tham khảo '+ref
+    add(group+str(i),int(c),int(line[0]),t,data[:4],0,data[4],data[5],data[6:],citation)
 from radix import generate
 generate(add)
 assert len(set(q['id'] for q in bank))==len(bank)
+assert all(re.search(r'\.(docx|pptx|pdf|txt) · ',q['ref']) for q in bank)
 text=json.dumps(bank,ensure_ascii=False,indent=1)
 assert not re.search(r'(?i)@|mssv|họ và tên|lomoarc|student\.|\b[0-9]{8}\b(?![₂₁])(?<![01]{8})',text)
 (src.parent/'bank.js').write_text('const bank='+text+';\n','utf8')

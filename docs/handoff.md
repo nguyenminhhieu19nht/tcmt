@@ -1,8 +1,11 @@
-# Bàn giao TCMT 1.2
+# Bàn giao TCMT 1.3
 
 Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản công khai [ở đây](https://nguyenminhhieu19nht.github.io/tcmt/). Trên máy tác giả, repo là thư mục con `tcmt` ngay dưới thư mục môn học. Chạy lệnh dưới đây từ gốc repo. Chỉ `tcmt` là repo.
 
 ## Nhật ký và phạm vi
+
+- 1.3 mở `#library`, ghi tệp và vị trí nguồn ở cuối mỗi câu. `app.js` dùng `libraryChapters` và thứ tự trong `bank.js` để ánh xạ mã sang trang PDF. Trang 1 là mục lục, trang 2–245 là cuối kỳ, trang 246–501 là giữa kỳ. `mips12` ở trang 93. Năm mục `vm1`–`vm5` tự soạn ghi rõ mã trong `src/extra.txt`. Có 89 mục tự soạn gồm 84 mục có thêm tài liệu tham khảo. Không đổi ID lưu tiến độ.
+- 1.3 thêm nút góp ý và thống kê tự nguyện. `reporting.js` chỉ gửi trên địa chỉ Pages chính thức. Máy quản lý lưu dữ liệu riêng. Phần quản lý, dữ liệu và khóa nằm ngoài Git và ZIP. Thiếu kết nối không ngăn học. Kiểm thử Edge tại 390 px đã chạy 500 màn hình xem lại và 2.500 phản hồi, kiểm tra ZIP ngoại tuyến, mở PDF tab mới và kiểm tra đồng ý, từ chối, gửi báo lỗi, đánh dấu đã xem và xuất JSON trên dữ liệu thử.
 
 - Bản 1.2 hiện có 500 mục gồm 244 cuối kỳ và 256 giữa kỳ. Thêm 79 bài đổi hệ đếm trong `src/radix.py` có kiểm tra ngược từng giá trị, 18 câu về số, mạch, thanh ghi và bộ đếm trong `src/extra.txt`. Ba câu về hấp thụ nay có tình huống khác nhau. Đã đổi dữ kiện một số bài tham khảo slide. Bộ này không phải bộ PDF 500 câu có dấu tải về. Gói triển khai và ZIP dùng chung bảy tệp. Mỗi bản cần kiểm tra 2.500 trường hợp phản hồi.
 
@@ -18,12 +21,15 @@ Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản cô
 ```powershell
 python -X utf8 src/import_docs.py ..
 python -X utf8 src/build.py
+python -X utf8 src/export_library.py
 python -X utf8 src/pack.py
 python -X utf8 src/test_web.py TCMT-offline.zip
 python -X utf8 src/test_web.py https://nguyenminhhieu19nht.github.io/tcmt/
 ```
 
 Hai lệnh đầu chỉ dùng với tài liệu cục bộ. `src/extra.txt` dùng tiêu đề nhóm `# mã chương nguồn`, mỗi dòng đặt đáp án đúng đầu tiên, sau đó ba đáp án sai, lời giải, ví dụ và ba phản hồi theo thứ tự. Các tệp cuối kỳ khác theo khóa Word. Kiểm tra `git diff --stat` và so lựa chọn sau khi biên tập. Script kiểm thử cần Python Playwright và Edge. Đã chạy trên Edge với ZIP giải nén khi tắt mạng, làm nhanh, tiếp tục sau tải lại, lưu câu, đổi đáp án, hết giờ sau đóng trang, nộp đủ điểm, mạch AND, vòng lặp và lưu/đọc word MIPS, đổi theme. Đã dựng 403 màn hình ôn ở 390 px và kiểm tra nội dung HTML của 2.015 phản hồi. Các kiểm thử kiểm tra hiển thị và luồng, việc thẩm định học thuật vẫn cần đọc đề và tự giải.
+
+Sau khi sửa dữ liệu, chạy `export_library.py` trước khi đóng gói. Cần Playwright, Edge và PyMuPDF. Kiểm tra số trang, mã câu và các phần lời giải từng trang trước khi ghi PDF. Gói 1.3 thêm `reporting.js` và PDF vào danh sách bảy tệp cũ. Chạy thử khi giải nén, đối chiếu bản web và cập nhật bản sao ngân hàng trên máy quản lý khi đổi ID.
 
 ## Tiếp tục
 

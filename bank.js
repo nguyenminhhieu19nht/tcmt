@@ -7656,7 +7656,7 @@ const bank=[
    "Quy ước hệ đếm áp dụng cho mọi người.",
    "Đề đủ dữ kiện để chọn «Cơ số đang dùng». Cơ số quyết định trọng số của từng vị trí."
   ],
-  "ref": "Bài tự soạn · Nội dung ôn tập giữa kỳ_TCMT.docx · Phần tổng quan"
+  "ref": "Bài tự soạn · src/extra.txt · intro1 · Tham khảo Nội dung ôn tập giữa kỳ_TCMT.docx · Phần tổng quan"
  },
  {
   "id": "org1",
@@ -7679,7 +7679,7 @@ const bank=[
    "Nén tệp cần thuật toán riêng.",
    "Đề đủ dữ kiện để chọn «Số transistor tích hợp trên chip tăng gần gấp đôi sau khoảng hai năm». Đây là quan sát về mức tích hợp transistor qua các thế hệ."
   ],
-  "ref": "Bài tự soạn · Chapter 7 - Computer Organisation.pptx · Slide 12, 20"
+  "ref": "Bài tự soạn · src/extra.txt · org1 · Tham khảo Chapter 7 - Computer Organisation.pptx · Slide 12, 20"
  },
  {
   "id": "org2",
@@ -7702,7 +7702,7 @@ const bank=[
    "Lệnh có thể phụ thuộc kết quả trước.",
    "Đề đủ dữ kiện để chọn «Lệnh và dữ liệu dùng chung bộ nhớ». CPU đọc cả lệnh và dữ liệu trong không gian nhớ chung."
   ],
-  "ref": "Bài tự soạn · Chapter 7 - Computer Organisation.pptx · Slide 12, 20"
+  "ref": "Bài tự soạn · src/extra.txt · org2 · Tham khảo Chapter 7 - Computer Organisation.pptx · Slide 12, 20"
  },
  {
   "id": "calc1",
@@ -7725,7 +7725,7 @@ const bank=[
    "400 ns là 2,5 MHz.",
    "Đề đủ dữ kiện để chọn «0,4 ns». T = 1/f. Lấy 1 chia số GHz để ra ns."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · calc1 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
  },
  {
   "id": "calc2",
@@ -7748,7 +7748,7 @@ const bank=[
    "Dịch sai dấu phẩy một hàng.",
    "Đề đủ dữ kiện để chọn «0,4 s». 600 triệu × 2 / 3 tỷ = 0,4 giây."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · calc2 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
  },
  {
   "id": "calc3",
@@ -7771,7 +7771,7 @@ const bank=[
    "Thiếu đóng góp một nhóm.",
    "Đề đủ dữ kiện để chọn «1,6». CPI là trung bình theo số lần xuất hiện, 0,8×1 + 0,2×4."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · calc3 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
  },
  {
   "id": "calc4",
@@ -7794,7 +7794,7 @@ const bank=[
    "5 là giới hạn khi phần cải thiện nhanh vô hạn.",
    "Đề đủ dữ kiện để chọn «2,5 lần». Tỷ lệ thời gian mới là 0,2 + 0,8/4 = 0,4. Nghịch đảo được 2,5."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · calc4 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
  },
  {
   "id": "calc5",
@@ -7817,7 +7817,7 @@ const bank=[
    "Hai khoảng nối tiếp phải cộng.",
    "Đề đủ dữ kiện để chọn «10 s». Wall time tính cả thời gian chờ."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · calc5 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 6–16, 28"
  },
  {
   "id": "fmt1",
@@ -7840,7 +7840,7 @@ const bank=[
    "26 là trường đích J.",
    "Đề đủ dữ kiện để chọn «16». Còn 32−6−5−5=16 bit sau opcode, rs và rt."
   ],
-  "ref": "Bài tự soạn · Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
+  "ref": "Bài tự soạn · src/extra.txt · fmt1 · Tham khảo Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
  },
  {
   "id": "fmt2",
@@ -7863,7 +7863,7 @@ const bank=[
    "Đây là đường tuần tự.",
    "Đề đủ dữ kiện để chọn «116». PC + 4 + (3 × 4) = 116. Offset đếm theo lệnh."
   ],
-  "ref": "Bài tự soạn · Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
+  "ref": "Bài tự soạn · src/extra.txt · fmt2 · Tham khảo Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
  },
  {
   "id": "fmt3",
@@ -7886,7 +7886,7 @@ const bank=[
    "Tăng một byte sẽ lệch hàng.",
    "Đề đủ dữ kiện để chọn «104». MIPS32 cơ bản có lệnh dài bốn byte."
   ],
-  "ref": "Bài tự soạn · Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
+  "ref": "Bài tự soạn · src/extra.txt · fmt3 · Tham khảo Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
  },
  {
   "id": "fmt4",
@@ -7909,7 +7909,7 @@ const bank=[
    "Immediate 16 bit thuộc I-type.",
    "Đề đủ dữ kiện để chọn «4 bit cao PC+4, trường 26 bit, rồi 00». Ghép 4+26+2=32 bit. Hai bit thấp bằng 0 để căn hàng word."
   ],
-  "ref": "Bài tự soạn · Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
+  "ref": "Bài tự soạn · src/extra.txt · fmt4 · Tham khảo Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
  },
  {
   "id": "fmt5",
@@ -7932,7 +7932,7 @@ const bank=[
    "Trường hữu hạn chỉ bao phủ vùng gần.",
    "Đề đủ dữ kiện để chọn «−131072 đến +131068, bước 4». Miền bù hai 16 bit nhân 4 vì nhánh đếm theo word."
   ],
-  "ref": "Bài tự soạn · Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
+  "ref": "Bài tự soạn · src/extra.txt · fmt5 · Tham khảo Chapter 9.3 - MIPS III - Format & Encoding.pptx · Slide 9–36"
  },
  {
   "id": "ctl1",
@@ -7955,7 +7955,7 @@ const bank=[
    "OR là 0001.",
    "Đề đủ dữ kiện để chọn «Trừ». Bảng mã dùng 4 bit, 0110 là subtract."
   ],
-  "ref": "Bài tự soạn · Chapter 11.2 - Processor Control.pptx · Slide 12–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · ctl1 · Tham khảo Chapter 11.2 - Processor Control.pptx · Slide 12–16, 28"
  },
  {
   "id": "ctl2",
@@ -7978,7 +7978,7 @@ const bank=[
    "PC chỉ vị trí lệnh.",
    "Đề đủ dữ kiện để chọn «rd». MUX đích chọn rd của R-type thay cho rt."
   ],
-  "ref": "Bài tự soạn · Chapter 11.2 - Processor Control.pptx · Slide 12–16, 28"
+  "ref": "Bài tự soạn · src/extra.txt · ctl2 · Tham khảo Chapter 11.2 - Processor Control.pptx · Slide 12–16, 28"
  },
  {
   "id": "hazard1",
@@ -8001,7 +8001,7 @@ const bank=[
    "Hai lệnh có thể chỉ dùng thanh ghi.",
    "Đề đủ dữ kiện để chọn «RAW, đọc sau ghi». Lệnh sau cần giá trị mới do lệnh trước đang tạo."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 48–76"
+  "ref": "Bài tự soạn · src/extra.txt · hazard1 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 48–76"
  },
  {
   "id": "hazard2",
@@ -8024,7 +8024,7 @@ const bank=[
    "Load-use vẫn có thể cần chờ.",
    "Đề đủ dữ kiện để chọn «Chuyển kết quả thẳng tới nơi đang cần». Dùng đường tắt trước lúc ghi trả thông thường."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 48–76"
+  "ref": "Bài tự soạn · src/extra.txt · hazard2 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 48–76"
  },
  {
   "id": "map1",
@@ -8047,7 +8047,7 @@ const bank=[
    "Không có dòng số 19.",
    "Đề đủ dữ kiện để chọn «3». Chỉ số dòng = số block mod 8 = 3."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
+  "ref": "Bài tự soạn · src/extra.txt · map1 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
  },
  {
   "id": "map2",
@@ -8070,7 +8070,7 @@ const bank=[
    "Chưa chia cho kích thước block.",
    "Đề đủ dữ kiện để chọn «128». 4096/16 = 256 dòng, mỗi tập hai dòng nên có 128 tập."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
+  "ref": "Bài tự soạn · src/extra.txt · map2 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
  },
  {
   "id": "map3",
@@ -8093,7 +8093,7 @@ const bank=[
    "Chưa bỏ offset.",
    "Đề đủ dữ kiện để chọn «22 bit». Offset cần 4 bit, index cần 6, tag còn 32−4−6=22."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
+  "ref": "Bài tự soạn · src/extra.txt · map3 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
  },
  {
   "id": "map4",
@@ -8116,7 +8116,7 @@ const bank=[
    "Có thể chọn dòng trống hoặc thay dòng khác.",
    "Đề đủ dữ kiện để chọn «Bất kỳ dòng nào». Không có chỉ số tập bắt buộc ngoài tập duy nhất."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
+  "ref": "Bài tự soạn · src/extra.txt · map4 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 24–32 và Chapter 13.2 - Cache Part II.pptx · Slide 8–32"
  },
  {
   "id": "vm1",
@@ -8139,7 +8139,7 @@ const bank=[
    "D là trang cần nạp.",
    "Đề đủ dữ kiện để chọn «B». Loại trang lâu nhất chưa dùng. A vừa được chạm lại nên B cũ nhất."
   ],
-  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
+  "ref": "Bài tự soạn · src/extra.txt · vm1"
  },
  {
   "id": "vm2",
@@ -8162,7 +8162,7 @@ const bank=[
    "D mới tới.",
    "Đề đủ dữ kiện để chọn «A». Trang vào đầu tiên ra đầu tiên, lần đọc lại không đổi hàng đợi."
   ],
-  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
+  "ref": "Bài tự soạn · src/extra.txt · vm2"
  },
  {
   "id": "vm3",
@@ -8185,7 +8185,7 @@ const bank=[
    "16 bit chọn 64 KiB.",
    "Đề đủ dữ kiện để chọn «12». 4096 byte = 2¹² vị trí."
   ],
-  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
+  "ref": "Bài tự soạn · src/extra.txt · vm3"
  },
  {
   "id": "vm4",
@@ -8208,7 +8208,7 @@ const bank=[
    "1 byte chỉ dùng 8 đường bit.",
    "Đề đủ dữ kiện để chọn «4». Tám bit tạo một byte, 32/8=4."
   ],
-  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
+  "ref": "Bài tự soạn · src/extra.txt · vm4"
  },
  {
   "id": "vm5",
@@ -8231,7 +8231,7 @@ const bank=[
    "Máy in chỉ đưa nội dung ra giấy.",
    "Đề đủ dữ kiện để chọn «Màn hình cảm ứng». Hiển thị đưa hình ra, cảm ứng nhận vị trí chạm vào."
   ],
-  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
+  "ref": "Bài tự soạn · src/extra.txt · vm5"
  },
  {
   "id": "cost1",
@@ -8254,7 +8254,7 @@ const bank=[
    "Quên đổi kHz thành Hz.",
    "Đề đủ dữ kiện để chọn «2 s». 0,25 kHz bằng 250 Hz. Chia 500 cho 250 được 2 giây."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
+  "ref": "Bài tự soạn · src/extra.txt · cost1 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 10–12"
  },
  {
   "id": "cost2",
@@ -8277,7 +8277,7 @@ const bank=[
    "Đã dùng GHz thay MHz.",
    "Đề đủ dữ kiện để chọn «600 µs». 1,2 MHz tức 1,2 nhịp mỗi micro giây. Lấy 720 chia 1,2 được 600 µs."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
+  "ref": "Bài tự soạn · src/extra.txt · cost2 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 10–12"
  },
  {
   "id": "cost3",
@@ -8300,7 +8300,7 @@ const bank=[
    "Bỏ qua hệ số 1,25.",
    "Đề đủ dữ kiện để chọn «1 GHz». Máy cũ cần 4 tỷ nhịp. Máy mới cần 5 tỷ nhịp nên mỗi giây phải có một tỷ nhịp."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
+  "ref": "Bài tự soạn · src/extra.txt · cost3 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 10–12"
  },
  {
   "id": "cmp1",
@@ -8323,7 +8323,7 @@ const bank=[
    "Nhanh gấp đôi đòi B chỉ mất 5 nhịp.",
    "Đề đủ dữ kiện để chọn «B, nhanh gấp 10/9 lần». A dùng 2+2+6=10 nhịp, B dùng 4+2+3=9 nhịp."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 19–21"
+  "ref": "Bài tự soạn · src/extra.txt · cmp1 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 19–21"
  },
  {
   "id": "cmp2",
@@ -8346,7 +8346,7 @@ const bank=[
    "Đã chia cho 5 thay vì 6.",
    "Đề đủ dữ kiện để chọn «1,5». 9 nhịp cho 6 lệnh nên CPI bằng 1,5."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 19–21"
+  "ref": "Bài tự soạn · src/extra.txt · cmp2 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 19–21"
  },
  {
   "id": "cmp3",
@@ -8369,7 +8369,7 @@ const bank=[
    "Chỉ so CPI.",
    "Đề đủ dữ kiện để chọn «A nhanh gấp 1,2 lần B». A cần 20 ns/lệnh, B cần 24 ns/lệnh. Tốc độ A so với B là 24/20."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 19–21"
+  "ref": "Bài tự soạn · src/extra.txt · cmp3 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 19–21"
  },
  {
   "id": "mixcost1",
@@ -8392,7 +8392,7 @@ const bank=[
    "Đã cho lớp cuối chi phí bằng 0.",
    "Đề đủ dữ kiện để chọn «2,125». Mỗi nhóm tám lệnh dùng 3+4+6+4=17 nhịp. Chia cho 8."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+  "ref": "Bài tự soạn · src/extra.txt · mixcost1 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 22–25"
  },
  {
   "id": "mixcost2",
@@ -8415,7 +8415,7 @@ const bank=[
    "Đây là tổng nhịp.",
    "Đề đủ dữ kiện để chọn «2,5». Tổng 180 nhịp chia cho 72 lệnh."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+  "ref": "Bài tự soạn · src/extra.txt · mixcost2 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 22–25"
  },
  {
   "id": "mixcost3",
@@ -8438,7 +8438,7 @@ const bank=[
    "Là lệnh trên nhịp, tức IPC.",
    "Đề đủ dữ kiện để chọn «13/7». Lệnh bị xóa không xuất hiện ở mẫu số."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+  "ref": "Bài tự soạn · src/extra.txt · mixcost3 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 22–25"
  },
  {
   "id": "mixcost4",
@@ -8461,7 +8461,7 @@ const bank=[
    "Chỉ lệnh cuối miễn phí.",
    "Đề đủ dữ kiện để chọn «1,625». Tổng 13 nhịp cho 8 lệnh."
   ],
-  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+  "ref": "Bài tự soạn · src/extra.txt · mixcost4 · Tham khảo Chapter 8 - Computer Performance.pptx · Slide 22–25"
  },
  {
   "id": "zipcpu1",
@@ -8484,7 +8484,7 @@ const bank=[
    "Thiếu 100 nhịp của nhánh.",
    "Đề đủ dữ kiện để chọn «675 ns». 500 + 750 + 100 = 1350 nhịp. Mỗi nhịp 0,5 ns."
   ],
-  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+  "ref": "Bài tự soạn · src/extra.txt · zipcpu1 · Tham khảo IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
  },
  {
   "id": "zipcpu2",
@@ -8507,7 +8507,7 @@ const bank=[
    "Tỷ lệ tần số trên CPI khác nhau.",
    "Đề đủ dữ kiện để chọn «P2». Chia GHz cho CPI, lần lượt được 1,33, 1,5 và 1,2 tỷ lệnh mỗi giây."
   ],
-  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+  "ref": "Bài tự soạn · src/extra.txt · zipcpu2 · Tham khảo IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
  },
  {
   "id": "zipcpu3",
@@ -8530,7 +8530,7 @@ const bank=[
    "Chỉ tính thay đổi CPI.",
    "Đề đủ dữ kiện để chọn «8,89 s». Số lệnh là 10 × 2/1,5 tỷ. Chia cho tốc độ P2 là 1,5 tỷ lệnh/s."
   ],
-  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+  "ref": "Bài tự soạn · src/extra.txt · zipcpu3 · Tham khảo IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
  },
  {
   "id": "zipcpu4",
@@ -8553,7 +8553,7 @@ const bank=[
    "1600 là số chu kỳ P2.",
    "Đề đủ dữ kiện để chọn «Cùng mất 800 ns». P1 cần 1200/1,5=800 ns. P2 cần 1600/2=800 ns."
   ],
-  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+  "ref": "Bài tự soạn · src/extra.txt · zipcpu4 · Tham khảo IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
  },
  {
   "id": "isaexp1",
@@ -8576,7 +8576,7 @@ const bank=[
    "Chưa nhân 16 hậu tố.",
    "Đề đủ dữ kiện để chọn «112». Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 3 bit cho dạng này. 7 tiền tố còn lại mở rộng thêm 4 bit thành 7 × 16 mã."
   ],
-  "ref": "Bài tự soạn · Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
+  "ref": "Bài tự soạn · src/extra.txt · isaexp1 · Tham khảo Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
  },
  {
   "id": "isaexp2",
@@ -8599,7 +8599,7 @@ const bank=[
    "Tất cả một địa chỉ thì thiếu dạng hai địa chỉ.",
    "Đề đủ dữ kiện để chọn «23». Dùng 7 tiền tố cho 7 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ."
   ],
-  "ref": "Bài tự soạn · Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
+  "ref": "Bài tự soạn · src/extra.txt · isaexp2 · Tham khảo Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
  },
  {
   "id": "bitops1",
@@ -8622,7 +8622,7 @@ const bank=[
    "Đã tính thừa một phép gán khi có thể ghi thẳng đích.",
    "Đề đủ dữ kiện để chọn «3». Mỗi phép cộng giảm số kết quả cần gộp đi một."
   ],
-  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+  "ref": "Bài tự soạn · src/extra.txt · bitops1 · Tham khảo Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
  },
  {
   "id": "bitops2",
@@ -8645,7 +8645,7 @@ const bank=[
    "Giữ thừa 4 bit.",
    "Đề đủ dữ kiện để chọn «0x00000FFF». Mỗi F là bốn bit 1. Ba F thấp giữ 12 bit, các số 0 xóa phần cao."
   ],
-  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+  "ref": "Bài tự soạn · src/extra.txt · bitops2 · Tham khảo Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
  },
  {
   "id": "bitops3",
@@ -8668,7 +8668,7 @@ const bank=[
    "Chỉ đảo nửa thấp.",
    "Đề đủ dữ kiện để chọn «0xFFFFFFFF». Một bit XOR 1 sẽ đảo, XOR 0 giữ nguyên."
   ],
-  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+  "ref": "Bài tự soạn · src/extra.txt · bitops3 · Tham khảo Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
  },
  {
   "id": "bitops4",
@@ -8691,7 +8691,7 @@ const bank=[
    "Làm mất nửa cao khi OR với 0, trong khi OR 0 phải giữ nguyên.",
    "Đề đủ dữ kiện để chọn «0xAAAAF0F0». lui đặt nửa cao, ori lấy OR với hằng được thêm 0 phía trên."
   ],
-  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+  "ref": "Bài tự soạn · src/extra.txt · bitops4 · Tham khảo Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
  },
  {
   "id": "loops1",
@@ -8714,7 +8714,7 @@ const bank=[
    "Hai nguồn khác nhau là phản ví dụ.",
    "Đề đủ dữ kiện để chọn «Khi $s1 khác $s2». beq khi bằng nhau sẽ bỏ qua add. Khác nhau mới đi tiếp xuống add."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops1 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops2",
@@ -8737,7 +8737,7 @@ const bank=[
    "Chạy thừa một lượt.",
    "Đề đủ dữ kiện để chọn «53». Mười lượt thêm 50 vào giá trị gốc 3."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops2 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops3",
@@ -8760,7 +8760,7 @@ const bank=[
    "Đây là byte cuối chứ không phải byte đầu.",
    "Đề đủ dữ kiện để chọn «1156». Mỗi word chiếm 4 byte, lấy 1000 + 39 × 4."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops3 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops4",
@@ -8783,7 +8783,7 @@ const bank=[
    "Đếm sai số lượt và quên giá trị gốc.",
    "Đề đủ dữ kiện để chọn «20». Sau một lượt, $t1=19 khác 0 nên beq không quay lại."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops4 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops5",
@@ -8806,7 +8806,7 @@ const bank=[
    "Đây là số hạng cuối.",
    "Đề đủ dữ kiện để chọn «6». Cộng 0+1+2+3 rồi thoát khi i tăng đến 4."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops5 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops6",
@@ -8829,7 +8829,7 @@ const bank=[
    "Quên lần kiểm tra cuối.",
    "Đề đủ dữ kiện để chọn «15». 3 + 4 × 3 = 15. Nhánh cuối không quay lại nhưng vẫn chạy."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops6 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops7",
@@ -8852,7 +8852,7 @@ const bank=[
    "Đây là tổng chu kỳ.",
    "Đề đủ dữ kiện để chọn «1,8». 11 + 4 × 4 = 27 chu kỳ cho 15 lệnh."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops7 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops8",
@@ -8875,7 +8875,7 @@ const bank=[
    "Đã kiểm tra thêm trước khi vào thân vòng.",
    "Đề đủ dữ kiện để chọn «10 lần chạy, 9 lần lấy». Sau khi giảm, độ dời lần lượt là 9, 8,…, 0. Chỉ 0 không thỏa."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops8 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops9",
@@ -8898,7 +8898,7 @@ const bank=[
    "Chỉ đếm số dòng tĩnh.",
    "Đề đủ dữ kiện để chọn «42». Hai lệnh ngoài vòng cộng với 4 × 10 trong vòng."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops9 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "loops10",
@@ -8921,7 +8921,7 @@ const bank=[
    "Trừ hai đầu mút mà chưa cộng 1.",
    "Đề đủ dữ kiện để chọn «13». Lần đầu đọc 4 byte, mỗi lần lùi chỉ bổ sung 1 byte mới. Tổng 4+9=13."
   ],
-  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+  "ref": "Bài tự soạn · src/extra.txt · loops10 · Tham khảo Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
  },
  {
   "id": "stages1",
@@ -8944,7 +8944,7 @@ const bank=[
    "Giả sử pipeline không chồng lấp.",
    "Đề đủ dữ kiện để chọn «40 ns và 16 ns». Đơn chu kỳ cần 4 × 10 ns. Pipeline cần (5+4−1) × 2 ns."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+  "ref": "Bài tự soạn · src/extra.txt · stages1 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
  },
  {
   "id": "stages2",
@@ -8967,7 +8967,7 @@ const bank=[
    "Chưa thực hiện số học nào.",
    "Đề đủ dữ kiện để chọn «Xung đột cấu trúc». Hai yêu cầu cùng cần một tài nguyên không đủ cổng."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+  "ref": "Bài tự soạn · src/extra.txt · stages2 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
  },
  {
   "id": "stages3",
@@ -8990,7 +8990,7 @@ const bank=[
    "12 giả định phải đợi tới nhịp sau WB.",
    "Đề đủ dữ kiện để chọn «11». ID của lệnh 2 đáng lẽ ở nhịp 3, phải đợi WB nhịp 5. Thêm 2 vào 9 nhịp lý tưởng."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+  "ref": "Bài tự soạn · src/extra.txt · stages3 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
  },
  {
   "id": "stages4",
@@ -9013,7 +9013,7 @@ const bank=[
    "Không hề cho lệnh chồng lấp.",
    "Đề đủ dữ kiện để chọn «9». Kết quả ALU có thể chuyển tới EX của lệnh kế mà không stall. 5+5−1=9."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+  "ref": "Bài tự soạn · src/extra.txt · stages4 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
  },
  {
   "id": "stages5",
@@ -9036,7 +9036,7 @@ const bank=[
    "Đây là chạy nối tiếp.",
    "Đề đủ dữ kiện để chọn «10». Load-use cần chờ một nhịp để dữ liệu tới EX. 9+1=10."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+  "ref": "Bài tự soạn · src/extra.txt · stages5 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
  },
  {
   "id": "stages6",
@@ -9059,7 +9059,7 @@ const bank=[
    "Thiếu một lần kiểm tra hoặc một lệnh ngoài vòng.",
    "Đề đủ dữ kiện để chọn «26». 1+10 × 2+1=22 lệnh. Thêm 4 nhịp làm đầy."
   ],
-  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+  "ref": "Bài tự soạn · src/extra.txt · stages6 · Tham khảo Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
  },
  {
   "id": "trace1",
@@ -9082,7 +9082,7 @@ const bank=[
    "Coi như ánh xạ đầy đủ.",
    "Đề đủ dữ kiện để chọn «27, 2, 3». Có 4 dòng nên cần 2 bit index. 8 byte trong block cần 3 bit offset. Tag còn 27 bit."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+  "ref": "Bài tự soạn · src/extra.txt · trace1 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
  },
  {
   "id": "trace2",
@@ -9105,7 +9105,7 @@ const bank=[
    "Sau lần đầu block vẫn còn.",
    "Đề đủ dữ kiện để chọn «Miss rồi hit». Cả hai ở block 0, lần đọc đầu kéo luôn các byte 0–7 vào cache."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+  "ref": "Bài tự soạn · src/extra.txt · trace2 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
  },
  {
   "id": "trace3",
@@ -9128,7 +9128,7 @@ const bank=[
    "Bỏ cả hai lần thay nhau ở dòng 2.",
    "Đề đủ dữ kiện để chọn «3». Dãy block là 2,2,0,0,6,2,2. Kết quả M H M H M M H. Block 6 đẩy block 2 khỏi dòng 2."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+  "ref": "Bài tự soạn · src/extra.txt · trace3 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
  },
  {
   "id": "trace4",
@@ -9151,7 +9151,7 @@ const bank=[
    "Không liên quan trang vắng mặt trong RAM.",
    "Đề đủ dữ kiện để chọn «Conflict miss». Hai block 0 và 4 cùng vào dòng 0. Những dòng khác không thể chứa chúng theo quy tắc ánh xạ."
   ],
-  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+  "ref": "Bài tự soạn · src/extra.txt · trace4 · Tham khảo Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
  },
  {
   "id": "addr1",
@@ -9174,7 +9174,7 @@ const bank=[
    "Đây là địa chỉ lớn nhất, chưa tính ô 0.",
    "Đề đủ dữ kiện để chọn «1 048 576». Mỗi bit có hai lựa chọn độc lập, nên có 2²⁰ mã."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26"
+  "ref": "Bài tự soạn · src/extra.txt · addr1 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 16a"
  },
  {
   "id": "addr2",
@@ -9197,7 +9197,7 @@ const bank=[
    "Đây là số chữ số nếu viết nhị phân.",
    "Đề đủ dữ kiện để chọn «5». Mỗi chữ số hex thay được bốn bit. 20/4=5."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26"
+  "ref": "Bài tự soạn · src/extra.txt · addr2 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 16b"
  },
  {
   "id": "addr3",
@@ -9220,7 +9220,7 @@ const bank=[
    "Đã ghép chữ số thập phân với tiền tố hex.",
    "Đề đủ dữ kiện để chọn «0xFF». Số thứ tự 256 tương ứng chỉ số 255. 15 × 16+15=255."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26"
+  "ref": "Bài tự soạn · src/extra.txt · addr3 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 16c"
  },
  {
   "id": "gray1",
@@ -9243,7 +9243,7 @@ const bank=[
    "Không tăng độ dài mã.",
    "Đề đủ dữ kiện để chọn «Thêm 0 trước dãy gốc và thêm 1 trước dãy đảo thứ tự, rồi ghép». Hai mã ở chỗ nối chỉ khác tiền tố mới. Trong mỗi nửa, quan hệ kề vẫn giữ."
   ],
-  "ref": "Bài tự soạn · Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
+  "ref": "Bài tự soạn · src/extra.txt · gray1 · Tham khảo Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
  },
  {
   "id": "gray2",
@@ -9266,7 +9266,7 @@ const bank=[
    "Đây là Excess-3 của 9.",
    "Đề đủ dữ kiện để chọn «1001». Cộng 3 trước khi viết nhị phân 4 bit. 6+3=9."
   ],
-  "ref": "Bài tự soạn · Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
+  "ref": "Bài tự soạn · src/extra.txt · gray2 · Tham khảo Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
  },
  {
   "id": "digits1",
@@ -9289,7 +9289,7 @@ const bank=[
    "128 là giá trị khi chỉ bật bit cao nhất.",
    "Đề đủ dữ kiện để chọn «255». 2⁸ mã tính cả 0, nên số lớn nhất là 2⁸−1."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits1 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 3"
  },
  {
   "id": "digits2",
@@ -9312,7 +9312,7 @@ const bank=[
    "Chỉ sử dụng tám bit.",
    "Đề đủ dữ kiện để chọn «65535». Lấy 2¹⁶ trừ 1 vì bắt đầu đếm từ 0."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits2 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 3"
  },
  {
   "id": "digits3",
@@ -9335,7 +9335,7 @@ const bank=[
    "1000₈ bằng 512, vượt quá xa.",
    "Đề đủ dữ kiện để chọn «200». Cộng 1 vào 7 tạo 0 và nhớ 1. Hai hàng 7 đều chuyển nhớ."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits3 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 8"
  },
  {
   "id": "digits4",
@@ -9358,7 +9358,7 @@ const bank=[
    "Đây là số giá trị, không phải số bit.",
    "Đề đủ dữ kiện để chọn «10». 2⁹ chỉ là 512, còn 2¹⁰ bằng 1024 đủ chỗ."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits4 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 12a"
  },
  {
   "id": "digits5",
@@ -9381,7 +9381,7 @@ const bank=[
    "16 bit đủ chỗ bốn chữ số.",
    "Đề đủ dữ kiện để chọn «12». Bốn bit mỗi chữ số, nhân ba bằng 12."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits5 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 12b"
  },
  {
   "id": "digits6",
@@ -9404,7 +9404,7 @@ const bank=[
    "256 là số mẫu của một byte.",
    "Đề đủ dữ kiện để chọn «64». Mỗi byte gồm 8 bit, lấy 8 × 8."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits6 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 14a"
  },
  {
   "id": "digits7",
@@ -9427,7 +9427,7 @@ const bank=[
    "Mẫu này cần 33 bit.",
    "Đề đủ dữ kiện để chọn «FFFFFFFF». 32 bit tương ứng tám chữ số hex, mỗi chữ số tối đa F."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits7 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 14b"
  },
  {
   "id": "digits8",
@@ -9450,7 +9450,7 @@ const bank=[
    "F không hợp lệ trong BCD 8421.",
    "Đề đủ dữ kiện để chọn «999999». 24 bit chứa sáu nhóm bốn bit. Mỗi nhóm cao nhất là 9."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits8 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 14c"
  },
  {
   "id": "digits9",
@@ -9473,7 +9473,7 @@ const bank=[
    "Đó là các giá trị thập phân, đề yêu cầu hex.",
    "Đề đủ dữ kiện để chọn «48 45 4C 4C 4F». Chữ H là 0x48, E là 0x45, L là 0x4C và O là 0x4F."
   ],
-  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+  "ref": "Bài tự soạn · src/extra.txt · digits9 · Tham khảo Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 15"
  },
  {
   "id": "latch1",
@@ -9496,7 +9496,7 @@ const bank=[
    "Mười là số trạng thái, chỉ mã one-hot mới cần từng ấy bit.",
    "Đề đủ dữ kiện để chọn «4». Ba bit chỉ cho 8 trạng thái. Bốn bit cho 16 trạng thái, dùng 10 và xử lý 6 trạng thái dư."
   ],
-  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+  "ref": "Bài tự soạn · src/extra.txt · latch1 · Tham khảo chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
  },
  {
   "id": "latch2",
@@ -9519,7 +9519,7 @@ const bank=[
    "10 nằm ngoài dãy 0 đến 9.",
    "Đề đủ dữ kiện để chọn «1001». Đếm lùi từ 0 sẽ quay về 9 trong chu trình 10 trạng thái."
   ],
-  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+  "ref": "Bài tự soạn · src/extra.txt · latch2 · Tham khảo chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
  },
  {
   "id": "latch3",
@@ -9542,7 +9542,7 @@ const bank=[
    "Đây là giảm một.",
    "Đề đủ dữ kiện để chọn «000». Sau 7 quay lại 0. Bộ đếm 3 bit chỉ giữ ba bit thấp."
   ],
-  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+  "ref": "Bài tự soạn · src/extra.txt · latch3 · Tham khảo chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
  },
  {
   "id": "latch4",
@@ -9565,7 +9565,7 @@ const bank=[
    "Năm là số trạng thái đã dùng.",
    "Đề đủ dữ kiện để chọn «3». Ba bit cho 8 trạng thái, dùng 5 nên còn 3."
   ],
-  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+  "ref": "Bài tự soạn · src/extra.txt · latch4 · Tham khảo chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
  },
  {
   "id": "latch5",
@@ -9588,7 +9588,7 @@ const bank=[
    "Đây là sau ba nhịp.",
    "Đề đủ dữ kiện để chọn «100». Trạng thái sau từng nhịp là 100, 110, 011, 001, 100."
   ],
-  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+  "ref": "Bài tự soạn · src/extra.txt · latch5 · Tham khảo chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
  },
  {
   "id": "latch6",
@@ -9611,7 +9611,7 @@ const bank=[
    "Đây là nhịp đầu tiên.",
    "Đề đủ dữ kiện để chọn «1101». 1101 đi qua 1110, 0111, 1011 rồi trở lại 1101."
   ],
-  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+  "ref": "Bài tự soạn · src/extra.txt · latch6 · Tham khảo chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
  },
  {
   "id": "combex1",
@@ -9634,7 +9634,7 @@ const bank=[
    "Đã đảo hai mức điều khiển.",
    "Đề đủ dữ kiện để chọn «A·B′·C». Để cho A đi qua, điều kiện cho phép phải bằng 1. Điều kiện ấy là B′·C."
   ],
-  "ref": "Bài tự soạn · Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
+  "ref": "Bài tự soạn · src/extra.txt · combex1 · Tham khảo Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
  },
  {
   "id": "combex2",
@@ -9657,7 +9657,7 @@ const bank=[
    "Khi 010 cần 1 nhưng tích cho 0.",
    "Đề đủ dữ kiện để chọn «A+(B⊕C)». B XOR C tạo 1 khi hai tín hiệu khác nhau. OR với A sẽ buộc Y lên 1, còn OR 0 giữ A."
   ],
-  "ref": "Bài tự soạn · Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
+  "ref": "Bài tự soạn · src/extra.txt · combex2 · Tham khảo Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
  },
  {
   "id": "combex3",
@@ -9680,7 +9680,7 @@ const bank=[
    "0000 là số 0 hợp lệ.",
    "Đề đủ dữ kiện để chọn «1010». Mỗi nhóm 4 bit chỉ biểu diễn một chữ số từ 0 đến 9. 1010 có giá trị 10."
   ],
-  "ref": "Bài tự soạn · Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
+  "ref": "Bài tự soạn · src/extra.txt · combex3 · Tham khảo Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
  },
  {
   "id": "base1-0",

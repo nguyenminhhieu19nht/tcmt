@@ -85,7 +85,10 @@ function segment() {
   return `<div class="seg">${["Cuối kỳ", "Giữa kỳ"].map((l, i) => `<button data-term="${1 - i}" aria-pressed="${db.term === 1 - i}">${l}</button>`).join("")}</div>`;
 }
 function setup(view) {
+  const changedView = window.tcmtPage !== view;
   page = view;
+  window.tcmtPage = view;
+  if (changedView) TCMTReporting.view(view);
   clearInterval(timer);
   document
     .querySelectorAll("nav [data-go]")
@@ -176,6 +179,10 @@ function begin(list, label, minutes = 0) {
     end: minutes ? Date.now() + minutes * 60000 : 0,
   };
   save();
+  window.TCMTReporting?.track("session_started", {
+    page: minutes ? "exam" : "practice",
+    total: list.length,
+  });
   quiz();
 }
 function record(q, a) {
@@ -201,6 +208,12 @@ function finish(timeout = false) {
       a = run.answers[i];
     if (a === q.a) run.score++;
     if (run.end && a != null) record(q, a);
+  });
+  window.TCMTReporting.track("finished", {
+    page: run.end ? "exam" : "practice",
+    answered: Object.keys(run.answers).length,
+    total: run.ids.length,
+    correct: run.score,
   });
   if (run.end) {
     db.results.unshift(run);
@@ -232,9 +245,18 @@ function feedback(q, a, order) {
  <details ${db.detailed ? "open" : ""}><summary>Hiểu sâu hơn và đối chiếu từng lựa chọn</summary>${order
    .filter((i) => i !== q.a)
    .map((i) => `<p><b>${letter(i)} · ${opt(i)}</b><br>${q.d[i]}</p>`)
-   .join(
-     "",
-   )}<p>${lesson(q)}</p><small>Chương ${q.c} · ${titles[q.c]}<br>${q.ref}</small></details>`;
+   .join("")}<p>${lesson(q)}</p></details>`;
+}
+// The PDF has a contents page followed by one question per page.
+const libraryPdf = "docs/thu-vien-cau-hoi-va-loi-giai.pdf";
+const libraryChapters = [7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6];
+const pdfPages = new Map(
+  libraryChapters.flatMap((c) => bank.filter((q) => q.c === c))
+    .map((q, i) => [q.id, i + 2]),
+);
+function sourceLine(q) {
+  const n = pdfPages.get(q.id);
+  return `<div class="source-line"><a href="${libraryPdf}#page=${n}" target="_blank" rel="noopener" title="Mở câu ${q.id} và lời giải trong tab mới"><b>Nguồn · ${q.id}</b> — ${q.ref} <span>PDF · trang ${n} ↗</span></a><button class="link question-report" data-feedback="${q.id}">Báo lỗi câu này</button></div>`;
 }
 function tick() {
   const left = Math.ceil((run.end - Date.now()) / 1000);
@@ -253,7 +275,7 @@ function quiz(reveal = false) {
   main.innerHTML = `<section class="narrow"><div class="row"><button class="link" data-go="${review ? "summary" : exam ? "exam" : "home"}">‹ ${review ? "Kết quả" : "Quay lại"}</button><b>${i + 1} / ${run.ids.length}</b>${exam ? '<strong id="time"></strong>' : `<button class="link" data-act="star">${db.stars.includes(q.id) ? "★ Đã lưu" : "☆ Lưu câu"}</button>`}</div><progress value="${i + 1}" max="${run.ids.length}"></progress>
  <article class="box"><div class="over">Chương ${q.c} · ${titles[q.c]} &nbsp; / &nbsp; ${priority[q.p]}</div><h2>${q.t}</h2>${order.map((v, j) => `<button data-a="${v}" class="opt ${show ? (v === q.a ? "good" : v === a ? "bad" : "") : v === a ? "marked" : ""}" ${show ? "disabled" : ""}><b>${"ABCDX"[j]}</b><span>${v === 4 ? xText : q.o[v]}</span>${show && v === q.a ? "✓" : v === a ? "●" : ""}</button>`).join("")}
  ${show ? feedback(q, a, order) : ""}<div class="row move"><button data-index="${i - 1}" ${i === 0 ? "disabled" : ""}>‹ Câu trước</button>${i < run.ids.length - 1 ? `<button class="primary" data-index="${i + 1}">Câu tiếp ${icon("arrow")}</button>` : `<button class="primary" data-act="${review ? "summary" : "finish"}">${review ? "Kết quả" : exam ? "Nộp bài" : "Tổng kết"}</button>`}</div>
- ${!exam ? '<section class="lab"></section>' : ""}</article><details><summary>Danh sách câu hỏi</summary><div class="dots">${dots()}</div></details>${!review ? `<button class="link" data-act="finish">${exam ? "Nộp bài" : "Kết thúc lượt luyện"}</button>` : ""}</section>`;
+ ${!exam ? '<section class="lab"></section>' : ""}${sourceLine(q)}</article><details><summary>Danh sách câu hỏi</summary><div class="dots">${dots()}</div></details>${!review ? `<button class="link" data-act="finish">${exam ? "Nộp bài" : "Kết thúc lượt luyện"}</button>` : ""}</section>`;
   if (exam) {
     timer = setInterval(tick, 500);
     tick();
@@ -297,6 +319,55 @@ function report() {
     .sort((a, b) => a.p - b.p)[0];
   main.innerHTML = `<div class="row intro"><h1>Báo cáo</h1>${segment()}</div><section class="box"><h2>${seen.length} / ${list.length} câu đã học</h2><progress value="${seen.length}" max="${list.length}"></progress><p>Lần trả lời gần nhất · ${seen.length - miss.length} đúng · ${miss.length} sai</p><p>${weak ? `Bạn trả lời đúng ${weak.ok}/${weak.n} lượt ở chương ${weak.c}. Hãy thử lại phần ${titles[weak.c]} và tự giải thích từng bước trước khi xem lời giải.` : seen.length ? "Hãy quay lại các câu đã lưu và thử giải mà không nhìn ghi chú." : "Bắt đầu với 10 câu. Sau 5 lượt trong một chương, bạn sẽ có gợi ý nếu tỷ lệ đúng dưới 85%."}</p><div class="actions"><button class="primary" data-act="wrong" ${miss.length ? "" : "disabled"}>Ôn ${miss.length} câu sai</button><button class="link" data-act="saved" ${stars.length ? "" : "disabled"}>★ ${stars.length} câu đã lưu</button></div></section><h2>Độ chính xác theo chương</h2><div class="box">${stats.map((s) => `<button class="stat" data-study="${s.c}"><span>${s.c}. ${titles[s.c]}</span><progress value="${s.p}" max="100"></progress><small>${s.n ? s.ok + "/" + s.n + " lượt · " + s.p + "%" : "Chưa học"} ›</small></button>`).join("")}</div><details><summary>Xem lại ${seen.length} câu đã làm</summary>${seen.map((q) => `<button class="history" data-id="${q.id}">${wrong(q) ? "✗" : "✓"} ${q.t}</button>`).join("")}</details>`;
 }
+function libraryCard(q) {
+  const options = [...q.o, xText];
+  const letter = (i) => "ABCDX"[i];
+  return `<article class="box library-question" id="q-${q.id}">
+    <div class="over">Chương ${q.c} · ${titles[q.c]} · ${q.id}</div>
+    <h2>${q.t}</h2>
+    <ol>${options.map((o, i) => `<li class="${i === q.a ? "answer-key" : ""}"><b>${letter(i)}.</b> ${o}</li>`).join("")}</ol>
+    <p class="key"><b>Đáp án ${letter(q.a)}</b> · ${options[q.a]}</p>
+    <p><b>Cách giải.</b> ${q.e}</p>
+    <p><b>Ví dụ.</b> ${q.ex || midExample(q)}</p>
+    <details><summary>Vì sao loại các phương án còn lại?</summary>${q.d.map((d, i) => (i === q.a ? "" : `<p><b>${letter(i)}.</b> ${d}</p>`)).join("")}<p><b>Ghi nhớ.</b> ${lesson(q)}</p></details>
+    ${sourceLine(q)}</article>`;
+}
+function library() {
+  setup("library");
+  let qlist = bank.filter((q) => (db.term ? q.c >= 7 : q.c < 7));
+  main.innerHTML = `<div class="row intro"><div><h1>Thư viện câu hỏi</h1><small>${qlist.length} câu ${period().toLowerCase()} · Nhấn dòng nguồn để mở đúng trang PDF.</small></div>${segment()}</div><div class="actions"><a class="link" href="${libraryPdf}" target="_blank" rel="noopener">Mở PDF · ${bank.length} câu và hướng dẫn giải ↗</a><a class="link" href="${libraryPdf}" download="Thư viện câu hỏi.pdf">Tải PDF ↓</a></div><div class="row library-controls"><input id="library-search" type="search" placeholder="Tìm theo mã, câu hỏi hoặc nguồn…" aria-label="Tìm trong thư viện"><select id="library-chapter" aria-label="Lọc chương"><option value="-1">Tất cả chương</option>${[
+    ...new Set(qlist.map((q) => q.c)),
+  ]
+    .sort((a, b) => a - b)
+    .map((c) => `<option value="${c}">Chương ${c} · ${titles[c]}</option>`)
+    .join(
+      "",
+    )}</select></div><p id="library-count" class="muted"></p><div id="library-list" class="library-list"></div>`;
+  const list = $("#library-list");
+  const render = () => {
+    let term = $("#library-search").value.trim().toLocaleLowerCase("vi"),
+      chapter = +$("#library-chapter").value;
+    let matches = qlist.filter(
+      (q) =>
+        (chapter < 0 || q.c === chapter) &&
+        (!term ||
+          `${q.id} ${q.t} ${q.o.join(" ")} ${q.e} ${q.ref} ${titles[q.c]}`
+            .toLocaleLowerCase("vi")
+            .includes(term)),
+    );
+    $("#library-count").textContent =
+      `Hiển thị ${matches.length} / ${qlist.length} câu`;
+    list.innerHTML =
+      matches
+        .sort((a, b) => a.c - b.c)
+        .map(libraryCard)
+        .join("") ||
+      `<div class="box"><p>Không tìm thấy câu phù hợp. Thử từ khóa khác.</p></div>`;
+  };
+  $("#library-search").oninput = render;
+  $("#library-chapter").onchange = render;
+  render();
+}
 function settings() {
   let d = $("dialog");
   $("#preferences").innerHTML =
@@ -306,31 +377,54 @@ function settings() {
       [
         "detailed",
         "Mở sẵn giải thích chi tiết",
-        "Xem luôn các đáp án khác và nguồn sau khi chọn.",
+        "Xem luôn giải thích từng phương án sau khi chọn.",
+      ],
+      [
+        "analytics",
+        "Chia sẻ thống kê truy cập",
+        "Tùy chọn; chỉ gửi số liệu tổng hợp về máy quản lý.",
       ],
     ]
+      .filter(([k]) => k !== "analytics" || TCMTReporting.enabled)
       .map(
         ([k, l, h]) =>
-          `<label class="row"><span><b>${l}</b><small>${h}</small></span><input type="checkbox" data-pref="${k}" ${db[k] ? "checked" : ""}></label>`,
+          `<label class="row"><span><b>${l}</b><small>${h}</small></span><input type="checkbox" data-pref="${k}" ${(k === "analytics" ? TCMTReporting.allowed() : db[k]) ? "checked" : ""}></label>`,
       )
       .join("") +
-    `<details open><summary>Hướng dẫn nhanh</summary><p>Chọn kỳ thi và chương. Lúc luyện, dùng phím A–D hoặc X khi đề thiếu dữ kiện. Chọn ngôi sao để lưu câu vào Báo cáo.</p><p>Bộ đề có đồng hồ chạy cả khi rời trang. Chỉ xem đáp án sau khi nộp. Lịch sử giữ 30 lần thi gần nhất.</p><p>Hai công cụ mini mô phỏng một phần Logisim và MARS. Kéo thanh tiêu đề để di chuyển, kéo góc dưới để đổi cỡ.</p></details><p>Tiến độ chỉ lưu trong trình duyệt này. Bản offline có vùng lưu riêng.</p><button class="link" data-act="reset">Xóa tiến độ trên máy này</button>`;
+    `<details open><summary>Hướng dẫn nhanh</summary><p>Chọn kỳ thi và chương. Lúc luyện, dùng phím A–D hoặc X khi đề thiếu dữ kiện. Chọn ngôi sao để lưu câu vào Báo cáo.</p><p>Bộ đề có đồng hồ chạy cả khi rời trang. Chỉ xem đáp án sau khi nộp. Lịch sử giữ 30 lần thi gần nhất.</p><p>Hai công cụ mini mô phỏng một phần Logisim và MARS. Kéo thanh tiêu đề để di chuyển, kéo góc dưới để đổi cỡ.</p></details><p>Tiến độ chỉ lưu trong trình duyệt này. Bản offline có vùng lưu riêng.</p><p><button class="link" data-act="privacy">Đổi lựa chọn thống kê chia sẻ</button></p><button class="link" data-act="reset">Xóa tiến độ trên máy này</button>`;
+  if (!TCMTReporting.enabled) $("[data-act=privacy]").remove();
   d.showModal();
 }
 $("#dismiss").onclick = () => $("dialog").close();
 document.onchange = (e) => {
   let k = e.target.dataset.pref;
+  if (k === "analytics") {
+    window.setAnalyticsConsent(e.target.checked);
+    return;
+  }
   if (k) {
     db[k] = e.target.checked;
     theme();
     save();
   }
 };
-const views = { home, exam: exams, report, summary, settings };
+const views = { home, library, exam: exams, report, summary, settings };
 document.addEventListener("click", (e) => {
   let b = e.target.closest("button");
   if (!b || b.disabled) return;
   let d = b.dataset;
+  if (d.feedback !== undefined) {
+    openFeedback(d.feedback);
+    return;
+  }
+  if (d.analyticsConsent) {
+    setAnalyticsConsent(d.analyticsConsent === "yes");
+    return;
+  }
+  if (d.closeDialog) {
+    $("#" + d.closeDialog).close();
+    return;
+  }
   if (d.go) return views[d.go]();
   if (d.term) {
     db.term = +d.term;
@@ -419,6 +513,11 @@ document.addEventListener("click", (e) => {
         localStorage.removeItem(key);
         location.reload();
       }
+      break;
+    case "privacy":
+      $("dialog").close();
+      window.setAnalyticsConsent(null);
+      break;
   }
 });
 document.onkeydown = (e) => {
@@ -426,13 +525,60 @@ document.onkeydown = (e) => {
     e.ctrlKey ||
     e.altKey ||
     e.metaKey ||
-    $("dialog").open ||
+    $("dialog[open]") ||
     e.target.closest("aside,input,select,textarea")
   )
     return;
   let i = "abcdx".indexOf(e.key.toLowerCase());
   if (page === "quiz" && i >= 0) answer(run.orders[run.i][i]);
 };
+$("#feedback-open").onclick = () =>
+  openFeedback(page === "quiz" ? run.ids[run.i] : "");
+$("#feedback-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget,
+    status = $("#feedback-status"),
+    data = Object.fromEntries(new FormData(form));
+  data.questionId = form.dataset.questionId || "";
+  data.page = form.dataset.page;
+  data.message = data.message.trim();
+  if (!data.message) {
+    status.textContent = "Hãy nhập nội dung trước khi gửi.";
+    return;
+  }
+  status.textContent = "Gửi phản hồi…";
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
+  try {
+    await reportFeedback(data);
+    form.reset();
+    status.textContent = "Đã gửi góp ý về máy người quản lý. Cảm ơn bạn!";
+  } catch (error) {
+    status.textContent =
+      error.message === "429"
+        ? "Đã nhận nhiều phản hồi. Vui lòng gửi lại sau."
+        : "Chưa gửi được. Hãy sao chép nội dung hoặc thử lại khi máy quản lý trực tuyến.";
+  } finally {
+    button.disabled = false;
+  }
+};
+function openFeedback(id) {
+  const form = $("#feedback-form"),
+    q = byId.get(id);
+  if (form.dataset.questionId !== id) form.reset();
+  form.dataset.questionId = id || "";
+  form.dataset.page = page;
+  if (id) form.elements.category.value = "error";
+  if (!TCMTReporting.enabled) {
+    form.querySelector("[type=submit]").hidden = true;
+    $("#feedback-status").innerHTML =
+      '<a href="https://nguyenminhhieu19nht.github.io/tcmt/" target="_blank" rel="noopener">Mở bản web để gửi góp ý</a>';
+  } else $("#feedback-status").textContent = "";
+  $("#feedback-context").textContent = q
+    ? `Câu liên quan: ${q.id} · ${q.t} · Nguồn: ${q.ref}`
+    : "";
+  $("#feedback-dialog").showModal();
+}
 function expired() {
   if (db.run?.end && db.run.end <= Date.now()) {
     run = db.run;
@@ -442,4 +588,4 @@ function expired() {
   return false;
 }
 setInterval(expired, 1000);
-if (!expired()) home();
+if (!expired()) location.hash === "#library" ? library() : home();

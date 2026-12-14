@@ -1,7 +1,14 @@
 src/docs.json
+reports.sqlite3
+reports.sqlite3-*
+admin.token
+access.key
+tcmt-*.json
+/manager/
 *.zip
 __pycache__/
 offline/
 *.pdf
+!docs/thu-vien-cau-hoi-va-loi-giai.pdf
 *.pptx
 *.docx

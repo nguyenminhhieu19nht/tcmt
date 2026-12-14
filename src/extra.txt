@@ -26,7 +26,7 @@
 4 Cache dữ liệu 4 KiB, block 16 byte, 2-way. Có mấy tập?|128|256|64|2048|4096/16 = 256 dòng, mỗi tập hai dòng nên có 128 tập.|Hãy chia 256 cuốn sách vào kệ hai chỗ.|Đây là số dòng.|Đã chia cho 2 hai lần.|Chưa chia cho kích thước block.
 4 Địa chỉ byte 32 bit, cache trực tiếp 64 dòng, mỗi block 16 byte. Tag rộng bao nhiêu?|22 bit|6 bit|4 bit|26 bit|Offset cần 4 bit, index cần 6, tag còn 32−4−6=22.|Tách địa chỉ thành nhãn, số ngăn và vị trí trong ngăn.|6 là index.|4 là offset.|Chưa bỏ offset.
 4 Trong cache fully associative, một block mới có thể đặt ở đâu?|Bất kỳ dòng nào|Chỉ dòng 0|Chỉ dòng block mod số dòng|Chỉ cùng vị trí với block trước|Không có chỉ số tập bắt buộc ngoài tập duy nhất.|Giống bãi xe cho chọn mọi ô còn trống.|Dồn một ô làm phí chỗ.|Đây là ánh xạ trực tiếp.|Có thể chọn dòng trống hoặc thay dòng khác.
-# vm 14 Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra
+# vm 14 src/extra.txt · Nhóm vm, bộ nhớ ảo và vào ra
 4 Ba khung trang rỗng, lần lượt đọc A, B, C, A, D. LRU loại trang nào?|B|A|C|D|Loại trang lâu nhất chưa dùng. A vừa được chạm lại nên B cũ nhất.|Nhìn từ cuối về trước D, thứ tự vừa dùng là A, C, B.|A vừa dùng lại.|C được dùng sau B.|D là trang cần nạp.
 4 Ba khung rỗng đọc A, B, C, A, D. FIFO loại trang nào?|A|B|C|D|Trang vào đầu tiên ra đầu tiên, lần đọc lại không đổi hàng đợi.|A đến trước B rồi C, dù vừa được hỏi lại.|B sẽ bị loại theo LRU.|C vào cuối trong ba trang đầu.|D mới tới.
 4 Trang 4 KiB, địa chỉ theo byte. Độ dời trong trang cần mấy bit?|12|4|10|16|4096 byte = 2¹² vị trí.|Byte đầu có offset 0, cuối là 4095.|4 bit chỉ chọn 16 byte.|10 bit chỉ chọn 1 KiB.|16 bit chọn 64 KiB.
