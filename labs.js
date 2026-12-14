@@ -24,6 +24,88 @@ function lesson(q) {
     return "Hãy hình dung cây mã. Khi một tiền tố đã dùng cho lệnh hai địa chỉ, toàn bộ nhánh con của nó dành cho toán hạng. Khi mở rộng tiền tố, 4 bit tiếp theo mới có thể phân biệt 16 mã thao tác khác nhau.";
   return lessons[q.c];
 }
+function practiceCircuit(el, q, show, flow, btn) {
+  if (q.id.startsWith("latch")) {
+    const id = Number(q.id.slice(5)),
+      shift = id >= 5,
+      mod = [0, 10, 10, 8, 5, 8, 16][id];
+    let v = id === 6 ? 13 : 0;
+    function draw() {
+      show(
+        shift
+          ? "Dịch phải · chọn bit đưa vào bên trái"
+          : "Bộ đếm modulo " + mod,
+        flow([bits(v, Math.ceil(Math.log2(mod))), String(v)]) +
+          (shift
+            ? btn("0", "Đưa 0 vào") + btn("1", "Đưa 1 vào")
+            : btn("prev", "− 1") + btn("next", "+ 1")) +
+          btn("reset", "Đặt lại"),
+        (k) => {
+          v =
+            k === "reset"
+              ? id === 6
+                ? 13
+                : 0
+              : shift
+                ? (v >> 1) + (Number(k) * mod) / 2
+                : (v + mod + (k === "next" ? 1 : -1)) % mod;
+          draw();
+        },
+      );
+    }
+    draw();
+  } else if (q.id.startsWith("combex")) {
+    let v = 0;
+    function draw() {
+      let a = v >> 2,
+        b = (v >> 1) & 1,
+        c = v & 1;
+      show(
+        "Đổi từng bit để kiểm tra đầu ra",
+        q.id === "combex3"
+          ? [3, 2, 1, 0]
+              .map((i) => btn(i, (v >> i) & 1, v & (1 << i)))
+              .join("") + flow([v, v < 10 ? "BCD hợp lệ" : "Ngoài 0–9"])
+          : [2, 1, 0]
+              .map((i) =>
+                btn(i, "CBA"[i] + " = " + ((v >> i) & 1), v & (1 << i)),
+              )
+              .join("") +
+              flow([
+                "Y = " + (q.id === "combex1" ? a & (1 - b) & c : a | (b ^ c)),
+              ]),
+        (i) => {
+          v ^= 1 << i;
+          draw();
+        },
+      );
+    }
+    draw();
+  } else if (q.id.startsWith("base") || q.id.startsWith("digits")) {
+    show(
+      "Nhập một số nguyên thập phân để so sánh các cách viết",
+      '<label>Số <input type="number" value="12" min="0" max="99999999"></label><output></output>',
+    );
+    const field = el.querySelector("input"),
+      answer = el.querySelector("output");
+    field.oninput = () => {
+      const v = field.valueAsNumber;
+      if (!Number.isInteger(v) || v < 0 || v > 99999999) {
+        answer.textContent = "Chọn số từ 0 đến 99 999 999.";
+        return;
+      }
+      answer.innerHTML =
+        flow([
+          v.toString(2) + "₂",
+          v.toString(8) + "₈",
+          v.toString(16).toUpperCase() + "₁₆",
+        ]) +
+        "BCD " +
+        Array.from(String(v), (d) => bits(+d, 4)).join(" ");
+    };
+    field.oninput();
+  }
+}
 function midExample(q) {
   return [
     "",
@@ -79,15 +161,17 @@ function mountLab(el, q) {
     inputs.forEach((i) => (i.oninput = update));
     update();
   };
+  if (/^(latch|combex|base|digits)/.test(q.id))
+    return practiceCircuit(el,q,show,flow,btn);
   if (q.id.startsWith("isaexp"))
     range(
-      "Lệnh 12 bit, mỗi địa chỉ 4 bit",
-      [["Số mã hai địa chỉ", 8, 15]],
+      "Lệnh 11 bit, mỗi địa chỉ 4 bit",
+      [["Số mã hai địa chỉ", 4, 7]],
       (x) =>
         flow([
           x + " mã ngắn",
-          (16 - x) * 16 + " mã dài",
-          x + (16 - x) * 16 + " mã tất cả",
+          (8 - x) * 16 + " mã dài",
+          x + (8 - x) * 16 + " mã tất cả",
         ]),
     );
   else if (q.id.startsWith("trace")) {
@@ -104,7 +188,9 @@ function mountLab(el, q) {
           "</p>" +
           btn(
             "next",
-            i === 7 ? "Làm lại" : "Đọc địa chỉ " + [4, 0, 8, 12, 36, 0, 4][i],
+            i === 7
+              ? "Làm lại"
+              : "Đọc địa chỉ " + [20, 16, 0, 4, 52, 16, 20][i],
           ) +
           ` Trúng ${hits}/${i}`,
         () => {
@@ -113,7 +199,7 @@ function mountLab(el, q) {
             i = hits = 0;
             log = [];
           } else {
-            let addr = [4, 0, 8, 12, 36, 0, 4][i++],
+            let addr = [20, 16, 0, 4, 52, 16, 20][i++],
               b = addr >> 3,
               hit = lines[b % 4] === b;
             lines[b % 4] = b;

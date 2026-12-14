@@ -26,6 +26,8 @@ for chunk in (src/'mid.notes').read_text('utf8').split('# ')[1:]:
         t,o,e=doc['items'][str(i)];a='ABCD'.index(doc['keys'][str(i)])
         if (c==2 and i==16) or (c==3 and i in (5,9,10,12,19)):o=['0','1','10','Không xác định'];a=int(doc['items'][str(i)][1][a])
         if c==2 and i==37:t='Dạng De Morgan nào khai triển phủ định của một tích AND?'
+        if c==2 and i==20:t='Đèn bật khi A bật hoặc khi cả A và B cùng bật. Có thể thay mạch bằng biểu thức nào?'
+        if c==2 and i==34:t='Hai nhánh song song lần lượt cho A và A·B. Tín hiệu OR tối giản ở đầu ra là gì?'
         if c==2 and i==33:e='AND được phân phối lên từng số hạng của OR, nên A·(B+C)=A·B+A·C.'
         if c==2 and i==40:e='Luật Boole cho phép đổi cách viết mà vẫn giữ kết quả ở mọi hàng của bảng chân trị.'
         if c==1 and i==19:o[0]='Bảng chữ số hex có ít ký hiệu khác nhau hơn bảng chữ số nhị phân'
@@ -34,6 +36,8 @@ for line in (src/'extra.txt').read_text('utf8').splitlines():
     if line.startswith('#'):
         _,group,c,ref=line.split(' ',3);i=0;continue
     i+=1;t,*data=line[2:].split('|');add(group+str(i),int(c),int(line[0]),t,data[:4],0,data[4],data[5],data[6:],'Bài tự soạn · '+ref)
+from radix import generate
+generate(add)
 assert len(set(q['id'] for q in bank))==len(bank)
 text=json.dumps(bank,ensure_ascii=False,indent=1)
 assert not re.search(r'(?i)@|mssv|họ và tên|lomoarc|student\.|\b[0-9]{8}\b(?![₂₁])(?<![01]{8})',text)

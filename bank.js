@@ -5316,7 +5316,7 @@ const bank=[
   "id": "b2-20",
   "c": 2,
   "p": 3,
-  "t": "Rút gọn biểu thức A+AB.",
+  "t": "Đèn bật khi A bật hoặc khi cả A và B cùng bật. Có thể thay mạch bằng biểu thức nào?",
   "o": [
    "A",
    "A′B",
@@ -5638,7 +5638,7 @@ const bank=[
   "id": "b2-34",
   "c": 2,
   "p": 3,
-  "t": "Rút gọn biểu thức A+AB.",
+  "t": "Hai nhánh song song lần lượt cho A và A·B. Tín hiệu OR tối giản ở đầu ra là gì?",
   "o": [
    "A",
    "B",
@@ -8237,7 +8237,7 @@ const bank=[
   "id": "cost1",
   "c": 8,
   "p": 3,
-  "t": "Máy dùng 200 chu kỳ ở 0,1 kHz. Thời gian chạy?",
+  "t": "Mạch hẹn giờ đếm 500 chu kỳ ở 0,25 kHz. Đèn sáng sau bao lâu?",
   "o": [
    "2 s",
    "0,5 s",
@@ -8245,14 +8245,14 @@ const bank=[
    "2000 s"
   ],
   "a": 0,
-  "e": "0,1 kHz bằng 100 Hz. Chia 200 cho 100 được 2 giây.",
-  "ex": "Một giây đi được 100 bước, hai giây đi được 200 bước.",
+  "e": "0,25 kHz bằng 250 Hz. Chia 500 cho 250 được 2 giây.",
+  "ex": "Một giây đi được 250 bước, hai giây đi được 500 bước.",
   "d": [
-   "0,1 kHz bằng 100 Hz. Chia 200 cho 100 được 2 giây.",
+   "0,25 kHz bằng 250 Hz. Chia 500 cho 250 được 2 giây.",
    "Đã lấy tần số chia số chu kỳ.",
-   "Đã coi tần số là 10 Hz.",
+   "Đã coi tần số là 25 Hz.",
    "Quên đổi kHz thành Hz.",
-   "Đề đủ dữ kiện để chọn «2 s». 0,1 kHz bằng 100 Hz. Chia 200 cho 100 được 2 giây."
+   "Đề đủ dữ kiện để chọn «2 s». 0,25 kHz bằng 250 Hz. Chia 500 cho 250 được 2 giây."
   ],
   "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
  },
@@ -8260,22 +8260,22 @@ const bank=[
   "id": "cost2",
   "c": 8,
   "p": 4,
-  "t": "Máy dùng 300 chu kỳ ở 0,5 MHz. Thời gian chạy?",
+  "t": "Đọc một cảm biến cần 720 chu kỳ ở 1,2 MHz. Thời gian đọc?",
   "o": [
    "600 µs",
    "600 ms",
-   "150 µs",
+   "864 µs",
    "0,6 µs"
   ],
   "a": 0,
-  "e": "0,5 triệu nhịp mỗi giây tức 2 µs mỗi nhịp. Nhân 300 được 600 µs.",
+  "e": "1,2 MHz tức 1,2 nhịp mỗi micro giây. Lấy 720 chia 1,2 được 600 µs.",
   "ex": "600 µs cũng là 0,6 ms.",
   "d": [
-   "0,5 triệu nhịp mỗi giây tức 2 µs mỗi nhịp. Nhân 300 được 600 µs.",
+   "1,2 MHz tức 1,2 nhịp mỗi micro giây. Lấy 720 chia 1,2 được 600 µs.",
    "Nhầm mili với micro.",
-   "Đã nhân với 0,5 thay vì chia.",
+   "Đã nhân với 1,2 thay vì chia.",
    "Đã dùng GHz thay MHz.",
-   "Đề đủ dữ kiện để chọn «600 µs». 0,5 triệu nhịp mỗi giây tức 2 µs mỗi nhịp. Nhân 300 được 600 µs."
+   "Đề đủ dữ kiện để chọn «600 µs». 1,2 MHz tức 1,2 nhịp mỗi micro giây. Lấy 720 chia 1,2 được 600 µs."
   ],
   "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
  },
@@ -8283,22 +8283,22 @@ const bank=[
   "id": "cost3",
   "c": 8,
   "p": 4,
-  "t": "A chạy 10 s ở 400 MHz. B cần số nhịp gấp 1,2 lần A. Để chạy trong 6 s, B cần tần số nào?",
+  "t": "Mã hóa âm thanh mất 8 s ở 500 MHz. Bộ xử lý mới cần số nhịp gấp 1,25 lần. Để chạy trong 5 s, cần tần số nào?",
   "o": [
-   "800 MHz",
-   "400 MHz",
-   "480 MHz",
-   "667 MHz"
+   "1 GHz",
+   "500 MHz",
+   "625 MHz",
+   "800 MHz"
   ],
   "a": 0,
-  "e": "A cần 4 tỷ nhịp. B cần 4,8 tỷ nhịp nên mỗi giây phải có 800 triệu nhịp.",
-  "ex": "Ở 400 MHz, B phải mất 12 s. Muốn còn 6 s cần gấp đôi xung.",
+  "e": "Máy cũ cần 4 tỷ nhịp. Máy mới cần 5 tỷ nhịp nên mỗi giây phải có một tỷ nhịp.",
+  "ex": "Ở 500 MHz, máy mới mất 10 s. Muốn còn 5 s cần gấp đôi xung.",
   "d": [
-   "A cần 4 tỷ nhịp. B cần 4,8 tỷ nhịp nên mỗi giây phải có 800 triệu nhịp.",
+   "Máy cũ cần 4 tỷ nhịp. Máy mới cần 5 tỷ nhịp nên mỗi giây phải có một tỷ nhịp.",
    "Chưa cải thiện tốc độ.",
-   "Mới bù được 20% nhịp tăng thêm.",
-   "Bỏ qua hệ số 1,2.",
-   "Đề đủ dữ kiện để chọn «800 MHz». A cần 4 tỷ nhịp. B cần 4,8 tỷ nhịp nên mỗi giây phải có 800 triệu nhịp."
+   "Mới bù được 25% nhịp tăng thêm.",
+   "Bỏ qua hệ số 1,25.",
+   "Đề đủ dữ kiện để chọn «1 GHz». Máy cũ cần 4 tỷ nhịp. Máy mới cần 5 tỷ nhịp nên mỗi giây phải có một tỷ nhịp."
   ],
   "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
  },
@@ -8559,22 +8559,22 @@ const bank=[
   "id": "isaexp1",
   "c": 10,
   "p": 4,
-  "t": "Lệnh 12 bit có một hoặc hai địa chỉ 4 bit, cả hai dạng phải tồn tại. Tối đa bao nhiêu mã thao tác một địa chỉ?",
+  "t": "Máy đồ chơi có lệnh 11 bit, một hoặc hai địa chỉ 4 bit, cả hai dạng phải tồn tại. Tối đa bao nhiêu mã thao tác một địa chỉ?",
   "o": [
-   "240",
-   "256",
+   "112",
+   "128",
    "16",
-   "15"
+   "7"
   ],
   "a": 0,
-  "e": "Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 4 bit cho dạng này. 15 tiền tố còn lại mở rộng thêm 4 bit thành 15 × 16 mã.",
+  "e": "Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 3 bit cho dạng này. 7 tiền tố còn lại mở rộng thêm 4 bit thành 7 × 16 mã.",
   "ex": "Mỗi nhánh của cây mã còn 16 nhánh con.",
   "d": [
-   "Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 4 bit cho dạng này. 15 tiền tố còn lại mở rộng thêm 4 bit thành 15 × 16 mã.",
+   "Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 3 bit cho dạng này. 7 tiền tố còn lại mở rộng thêm 4 bit thành 7 × 16 mã.",
    "Không còn chỗ cho dạng hai địa chỉ.",
    "Mới tính một tiền tố mở rộng.",
    "Chưa nhân 16 hậu tố.",
-   "Đề đủ dữ kiện để chọn «240». Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 4 bit cho dạng này. 15 tiền tố còn lại mở rộng thêm 4 bit thành 15 × 16 mã."
+   "Đề đủ dữ kiện để chọn «112». Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 3 bit cho dạng này. 7 tiền tố còn lại mở rộng thêm 4 bit thành 7 × 16 mã."
   ],
   "ref": "Bài tự soạn · Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
  },
@@ -8582,22 +8582,22 @@ const bank=[
   "id": "isaexp2",
   "c": 10,
   "p": 4,
-  "t": "Lệnh 12 bit có một hoặc hai địa chỉ 4 bit, phải có cả hai dạng. Dùng hết không gian mã. Tổng số thao tác ít nhất?",
+  "t": "Máy đồ chơi có lệnh 11 bit, một hoặc hai địa chỉ 4 bit, phải có cả hai dạng. Dùng hết không gian mã. Tổng số thao tác ít nhất?",
   "o": [
-   "31",
-   "16",
-   "32",
-   "256"
+   "23",
+   "8",
+   "24",
+   "128"
   ],
   "a": 0,
-  "e": "Dùng 15 tiền tố cho 15 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ.",
-  "ex": "15+16=31 loại thao tác, mỗi loại còn có các toán hạng khác nhau.",
+  "e": "Dùng 7 tiền tố cho 7 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ.",
+  "ex": "7+16=23 loại thao tác, mỗi loại còn có các toán hạng khác nhau.",
   "d": [
-   "Dùng 15 tiền tố cho 15 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ.",
+   "Dùng 7 tiền tố cho 7 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ.",
    "Không còn đủ cả hai dạng khi lấp đầy.",
    "Đã đếm cả tiền tố dành để mở rộng như lệnh riêng.",
    "Tất cả một địa chỉ thì thiếu dạng hai địa chỉ.",
-   "Đề đủ dữ kiện để chọn «31». Dùng 15 tiền tố cho 15 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ."
+   "Đề đủ dữ kiện để chọn «23». Dùng 7 tiền tố cho 7 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ."
   ],
   "ref": "Bài tự soạn · Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
  },
@@ -9111,7 +9111,7 @@ const bank=[
   "id": "trace3",
   "c": 13,
   "p": 4,
-  "t": "Cache trực tiếp 4 dòng, block 8 byte, lúc đầu rỗng. Đọc 4, 0, 8, 12, 36, 0, 4 theo địa chỉ byte. Có bao nhiêu hit?",
+  "t": "Cache trực tiếp 4 dòng, block 8 byte, lúc đầu rỗng. Đọc 20, 16, 0, 4, 52, 16, 20 theo địa chỉ byte. Có bao nhiêu hit?",
   "o": [
    "3",
    "2",
@@ -9119,14 +9119,14 @@ const bank=[
    "5"
   ],
   "a": 0,
-  "e": "Dãy block là 0,0,1,1,4,0,0. Kết quả M H M H M M H. Block 4 đẩy block 0 khỏi dòng 0.",
-  "ex": "Đọc lại 0 sau 36 phải nạp lại cả block.",
+  "e": "Dãy block là 2,2,0,0,6,2,2. Kết quả M H M H M M H. Block 6 đẩy block 2 khỏi dòng 2.",
+  "ex": "Đọc lại 16 sau 52 phải nạp lại cả block.",
   "d": [
-   "Dãy block là 0,0,1,1,4,0,0. Kết quả M H M H M M H. Block 4 đẩy block 0 khỏi dòng 0.",
+   "Dãy block là 2,2,0,0,6,2,2. Kết quả M H M H M M H. Block 6 đẩy block 2 khỏi dòng 2.",
    "Bỏ sót hit ở lần cuối.",
    "Đếm nhầm bốn miss thành hit.",
-   "Bỏ cả hai lần thay nhau ở dòng 0.",
-   "Đề đủ dữ kiện để chọn «3». Dãy block là 0,0,1,1,4,0,0. Kết quả M H M H M M H. Block 4 đẩy block 0 khỏi dòng 0."
+   "Bỏ cả hai lần thay nhau ở dòng 2.",
+   "Đề đủ dữ kiện để chọn «3». Dãy block là 2,2,0,0,6,2,2. Kết quả M H M H M M H. Block 6 đẩy block 2 khỏi dòng 2."
   ],
   "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
  },
@@ -9267,5 +9267,2236 @@ const bank=[
    "Đề đủ dữ kiện để chọn «1001». Cộng 3 trước khi viết nhị phân 4 bit. 6+3=9."
   ],
   "ref": "Bài tự soạn · Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
+ },
+ {
+  "id": "digits1",
+  "c": 1,
+  "p": 3,
+  "t": "Giá trị không dấu lớn nhất với 8 bit là bao nhiêu?",
+  "o": [
+   "255",
+   "256",
+   "127",
+   "128"
+  ],
+  "a": 0,
+  "e": "2⁸ mã tính cả 0, nên số lớn nhất là 2⁸−1.",
+  "ex": "Có 256 ghế đánh số 0 đến 255.",
+  "d": [
+   "2⁸ mã tính cả 0, nên số lớn nhất là 2⁸−1.",
+   "Đây là số mẫu khác nhau.",
+   "127 là giới hạn dương nếu dùng bù hai.",
+   "128 là giá trị khi chỉ bật bit cao nhất.",
+   "Đề đủ dữ kiện để chọn «255». 2⁸ mã tính cả 0, nên số lớn nhất là 2⁸−1."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits2",
+  "c": 1,
+  "p": 3,
+  "t": "Thanh ghi không dấu 16 bit chứa số lớn nhất nào?",
+  "o": [
+   "65535",
+   "65536",
+   "32767",
+   "255"
+  ],
+  "a": 0,
+  "e": "Lấy 2¹⁶ trừ 1 vì bắt đầu đếm từ 0.",
+  "ex": "Viết hex là FFFF.",
+  "d": [
+   "Lấy 2¹⁶ trừ 1 vì bắt đầu đếm từ 0.",
+   "Đây là số lượng mã.",
+   "Đây là giới hạn dương của bù hai 16 bit.",
+   "Chỉ sử dụng tám bit.",
+   "Đề đủ dữ kiện để chọn «65535». Lấy 2¹⁶ trừ 1 vì bắt đầu đếm từ 0."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits3",
+  "c": 1,
+  "p": 3,
+  "t": "Sau 177 trong hệ bát phân là số nào?",
+  "o": [
+   "200",
+   "178",
+   "180",
+   "1000"
+  ],
+  "a": 0,
+  "e": "Cộng 1 vào 7 tạo 0 và nhớ 1. Hai hàng 7 đều chuyển nhớ.",
+  "ex": "177₈ = 127₁₀, tăng một thành 128₁₀.",
+  "d": [
+   "Cộng 1 vào 7 tạo 0 và nhớ 1. Hai hàng 7 đều chuyển nhớ.",
+   "Không có chữ số 8 trong bát phân.",
+   "Hàng thứ hai cũng không thể có 8.",
+   "1000₈ bằng 512, vượt quá xa.",
+   "Đề đủ dữ kiện để chọn «200». Cộng 1 vào 7 tạo 0 và nhớ 1. Hai hàng 7 đều chuyển nhớ."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits4",
+  "c": 1,
+  "p": 3,
+  "t": "Cần tối thiểu mấy bit nhị phân không dấu để ghi mọi số từ 0 tới 999?",
+  "o": [
+   "10",
+   "9",
+   "12",
+   "1000"
+  ],
+  "a": 0,
+  "e": "2⁹ chỉ là 512, còn 2¹⁰ bằng 1024 đủ chỗ.",
+  "ex": "Còn dư 24 mã từ 1000 tới 1023.",
+  "d": [
+   "2⁹ chỉ là 512, còn 2¹⁰ bằng 1024 đủ chỗ.",
+   "Chỉ ghi đến 511.",
+   "Đủ chỗ nhưng chưa tối thiểu.",
+   "Đây là số giá trị, không phải số bit.",
+   "Đề đủ dữ kiện để chọn «10». 2⁹ chỉ là 512, còn 2¹⁰ bằng 1024 đủ chỗ."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits5",
+  "c": 1,
+  "p": 3,
+  "t": "Dùng BCD 8421 cố định cho ba chữ số từ 000 tới 999 cần mấy bit?",
+  "o": [
+   "12",
+   "10",
+   "9",
+   "16"
+  ],
+  "a": 0,
+  "e": "Bốn bit mỗi chữ số, nhân ba bằng 12.",
+  "ex": "999 chuyển thành 1001 1001 1001.",
+  "d": [
+   "Bốn bit mỗi chữ số, nhân ba bằng 12.",
+   "10 bit đủ cho nhị phân thuần.",
+   "Ba bit không biểu diễn được chữ số 9.",
+   "16 bit đủ chỗ bốn chữ số.",
+   "Đề đủ dữ kiện để chọn «12». Bốn bit mỗi chữ số, nhân ba bằng 12."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits6",
+  "c": 1,
+  "p": 2,
+  "t": "8 byte chứa mấy bit?",
+  "o": [
+   "64",
+   "8",
+   "16",
+   "256"
+  ],
+  "a": 0,
+  "e": "Mỗi byte gồm 8 bit, lấy 8 × 8.",
+  "ex": "Tám hàng, mỗi hàng tám bóng đèn.",
+  "d": [
+   "Mỗi byte gồm 8 bit, lấy 8 × 8.",
+   "8 bit chỉ là một byte.",
+   "16 bit là hai byte.",
+   "256 là số mẫu của một byte.",
+   "Đề đủ dữ kiện để chọn «64». Mỗi byte gồm 8 bit, lấy 8 × 8."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits7",
+  "c": 1,
+  "p": 3,
+  "t": "Bốn byte không dấu có giá trị hex lớn nhất nào?",
+  "o": [
+   "FFFFFFFF",
+   "FFFF",
+   "FFFFFFFFFFFFFFFF",
+   "100000000"
+  ],
+  "a": 0,
+  "e": "32 bit tương ứng tám chữ số hex, mỗi chữ số tối đa F.",
+  "ex": "Một byte FF, bốn byte ghép bốn nhóm FF.",
+  "d": [
+   "32 bit tương ứng tám chữ số hex, mỗi chữ số tối đa F.",
+   "Đây là hai byte.",
+   "Đây là tám byte.",
+   "Mẫu này cần 33 bit.",
+   "Đề đủ dữ kiện để chọn «FFFFFFFF». 32 bit tương ứng tám chữ số hex, mỗi chữ số tối đa F."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits8",
+  "c": 1,
+  "p": 3,
+  "t": "Ba byte BCD 8421 đóng gói, không bit dấu, chứa số lớn nhất nào?",
+  "o": [
+   "999999",
+   "999",
+   "16 777 215",
+   "FFFFFF"
+  ],
+  "a": 0,
+  "e": "24 bit chứa sáu nhóm bốn bit. Mỗi nhóm cao nhất là 9.",
+  "ex": "Byte 10011001 chứa hai chữ số 9.",
+  "d": [
+   "24 bit chứa sáu nhóm bốn bit. Mỗi nhóm cao nhất là 9.",
+   "Chỉ dùng một chữ số mỗi byte nên lãng phí nửa dung lượng.",
+   "Đây là tối đa của nhị phân thuần 24 bit.",
+   "F không hợp lệ trong BCD 8421.",
+   "Đề đủ dữ kiện để chọn «999999». 24 bit chứa sáu nhóm bốn bit. Mỗi nhóm cao nhất là 9."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "digits9",
+  "c": 1,
+  "p": 2,
+  "t": "Chuỗi HELLO trong ASCII, viết từng byte theo hệ hex, là gì?",
+  "o": [
+   "48 45 4C 4C 4F",
+   "68 65 6C 6C 6F",
+   "48 45 4C 4F",
+   "72 69 76 76 79"
+  ],
+  "a": 0,
+  "e": "Chữ H là 0x48, E là 0x45, L là 0x4C và O là 0x4F.",
+  "ex": "Hai chữ L liên tiếp nên 4C xuất hiện hai lần.",
+  "d": [
+   "Chữ H là 0x48, E là 0x45, L là 0x4C và O là 0x4F.",
+   "Đây là hello viết thường.",
+   "Đã thiếu một chữ L.",
+   "Đó là các giá trị thập phân, đề yêu cầu hex.",
+   "Đề đủ dữ kiện để chọn «48 45 4C 4C 4F». Chữ H là 0x48, E là 0x45, L là 0x4C và O là 0x4F."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25–26, bài 3, 8, 12, 14, 15"
+ },
+ {
+  "id": "latch1",
+  "c": 6,
+  "p": 4,
+  "t": "Bộ đếm nhị phân từ 0 đến 9 cần tối thiểu mấy flip-flop?",
+  "o": [
+   "4",
+   "3",
+   "9",
+   "10"
+  ],
+  "a": 0,
+  "e": "Ba bit chỉ cho 8 trạng thái. Bốn bit cho 16 trạng thái, dùng 10 và xử lý 6 trạng thái dư.",
+  "ex": "Đồng hồ đếm hàng đơn vị giây từ 0 tới 9.",
+  "d": [
+   "Ba bit chỉ cho 8 trạng thái. Bốn bit cho 16 trạng thái, dùng 10 và xử lý 6 trạng thái dư.",
+   "Không biểu diễn được 8 và 9.",
+   "Nhầm giá trị lớn nhất với số bit.",
+   "Mười là số trạng thái, chỉ mã one-hot mới cần từng ấy bit.",
+   "Đề đủ dữ kiện để chọn «4». Ba bit chỉ cho 8 trạng thái. Bốn bit cho 16 trạng thái, dùng 10 và xử lý 6 trạng thái dư."
+  ],
+  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+ },
+ {
+  "id": "latch2",
+  "c": 6,
+  "p": 3,
+  "t": "Bộ đếm xuống modulo 10 đang ở 0000. Sau xung tiếp theo, mã nhị phân hợp lệ là gì?",
+  "o": [
+   "1001",
+   "1111",
+   "0001",
+   "1010"
+  ],
+  "a": 0,
+  "e": "Đếm lùi từ 0 sẽ quay về 9 trong chu trình 10 trạng thái.",
+  "ex": "Như vòng số cơ, xoay lùi sau số 0 sẽ gặp số 9.",
+  "d": [
+   "Đếm lùi từ 0 sẽ quay về 9 trong chu trình 10 trạng thái.",
+   "Đó là quay vòng theo modulo 16.",
+   "Đây là đếm lên.",
+   "10 nằm ngoài dãy 0 đến 9.",
+   "Đề đủ dữ kiện để chọn «1001». Đếm lùi từ 0 sẽ quay về 9 trong chu trình 10 trạng thái."
+  ],
+  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+ },
+ {
+  "id": "latch3",
+  "c": 6,
+  "p": 3,
+  "t": "Bộ đếm lên modulo 8 đang ở 111. Sau một cạnh kích hoạt sẽ thành gì?",
+  "o": [
+   "000",
+   "001",
+   "1000",
+   "110"
+  ],
+  "a": 0,
+  "e": "Sau 7 quay lại 0. Bộ đếm 3 bit chỉ giữ ba bit thấp.",
+  "ex": "Cộng 1 vào 111 được 1000, bỏ bit nhớ ra ngoài.",
+  "d": [
+   "Sau 7 quay lại 0. Bộ đếm 3 bit chỉ giữ ba bit thấp.",
+   "Phải thêm hai nhịp mới đến 1.",
+   "Không có bit thứ tư để giữ.",
+   "Đây là giảm một.",
+   "Đề đủ dữ kiện để chọn «000». Sau 7 quay lại 0. Bộ đếm 3 bit chỉ giữ ba bit thấp."
+  ],
+  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+ },
+ {
+  "id": "latch4",
+  "c": 6,
+  "p": 3,
+  "t": "Bộ đếm nhị phân modulo 5 dùng số bit tối thiểu. Còn dư bao nhiêu trạng thái?",
+  "o": [
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "a": 0,
+  "e": "Ba bit cho 8 trạng thái, dùng 5 nên còn 3.",
+  "ex": "Nếu đếm từ 0 đến 4, các mã 101, 110, 111 chưa dùng.",
+  "d": [
+   "Ba bit cho 8 trạng thái, dùng 5 nên còn 3.",
+   "Hai bit thậm chí không đủ đếm.",
+   "Bốn là giá trị cuối trong dãy.",
+   "Năm là số trạng thái đã dùng.",
+   "Đề đủ dữ kiện để chọn «3». Ba bit cho 8 trạng thái, dùng 5 nên còn 3."
+  ],
+  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+ },
+ {
+  "id": "latch5",
+  "c": 6,
+  "p": 4,
+  "t": "Thanh ghi dịch phải ba bit ban đầu 000. Nạp vào bên trái lần lượt 1,1,0,0,1. Sau năm nhịp có gì?",
+  "o": [
+   "100",
+   "001",
+   "110",
+   "011"
+  ],
+  "a": 0,
+  "e": "Trạng thái sau từng nhịp là 100, 110, 011, 001, 100.",
+  "ex": "Mỗi nhịp, bit bên phải rời hàng và một bit mới vào bên trái.",
+  "d": [
+   "Trạng thái sau từng nhịp là 100, 110, 011, 001, 100.",
+   "Mới tới nhịp thứ tư.",
+   "Đây là sau hai nhịp.",
+   "Đây là sau ba nhịp.",
+   "Đề đủ dữ kiện để chọn «100». Trạng thái sau từng nhịp là 100, 110, 011, 001, 100."
+  ],
+  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+ },
+ {
+  "id": "latch6",
+  "c": 6,
+  "p": 4,
+  "t": "Thanh ghi bốn bit bắt đầu 1101. Mỗi lần dịch phải, bit mới vào bên trái. Nạp lần lượt 1,0,1,1. Kết quả?",
+  "o": [
+   "1101",
+   "1011",
+   "0111",
+   "1110"
+  ],
+  "a": 0,
+  "e": "1101 đi qua 1110, 0111, 1011 rồi trở lại 1101.",
+  "ex": "Sau bốn nhịp thì cả bốn bit cũ đã ra khỏi thanh ghi dù mẫu cuối tình cờ giống mẫu đầu.",
+  "d": [
+   "1101 đi qua 1110, 0111, 1011 rồi trở lại 1101.",
+   "Đây là nhịp thứ ba.",
+   "Đây là nhịp thứ hai.",
+   "Đây là nhịp đầu tiên.",
+   "Đề đủ dữ kiện để chọn «1101». 1101 đi qua 1110, 0111, 1011 rồi trở lại 1101."
+  ],
+  "ref": "Bài tự soạn · chuong5_Mach-tuan-tu_.pdf · Trang 97–98, bài 11–12 và 17–23"
+ },
+ {
+  "id": "combex1",
+  "c": 5,
+  "p": 4,
+  "t": "Chỉ cho A đi qua khi B=0 và C=1. Các trường hợp khác đầu ra bằng 0. Chọn biểu thức.",
+  "o": [
+   "A·B′·C",
+   "A·B·C",
+   "A+B′+C",
+   "A·B·C′"
+  ],
+  "a": 0,
+  "e": "Để cho A đi qua, điều kiện cho phép phải bằng 1. Điều kiện ấy là B′·C.",
+  "ex": "Thử 101, đầu ra bằng 1. Đổi B thành 1 thì đầu ra bị chặn.",
+  "d": [
+   "Để cho A đi qua, điều kiện cho phép phải bằng 1. Điều kiện ấy là B′·C.",
+   "Nhánh này mở khi B=1.",
+   "OR có thể tự bật ngay khi A=0.",
+   "Đã đảo hai mức điều khiển.",
+   "Đề đủ dữ kiện để chọn «A·B′·C». Để cho A đi qua, điều kiện cho phép phải bằng 1. Điều kiện ấy là B′·C."
+  ],
+  "ref": "Bài tự soạn · Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
+ },
+ {
+  "id": "combex2",
+  "c": 5,
+  "p": 4,
+  "t": "Nếu B=C, Y bằng A. Nếu B khác C, Y luôn bằng 1. Biểu thức đúng?",
+  "o": [
+   "A+(B⊕C)",
+   "A·(B⊕C)",
+   "A+(B XNOR C)",
+   "A·B·C"
+  ],
+  "a": 0,
+  "e": "B XOR C tạo 1 khi hai tín hiệu khác nhau. OR với A sẽ buộc Y lên 1, còn OR 0 giữ A.",
+  "ex": "A=0, B=1, C=0 vẫn phải cho 1.",
+  "d": [
+   "B XOR C tạo 1 khi hai tín hiệu khác nhau. OR với A sẽ buộc Y lên 1, còn OR 0 giữ A.",
+   "AND buộc Y bằng 0 nếu A=0.",
+   "XNOR bật khi B=C, ngược điều kiện.",
+   "Khi 010 cần 1 nhưng tích cho 0.",
+   "Đề đủ dữ kiện để chọn «A+(B⊕C)». B XOR C tạo 1 khi hai tín hiệu khác nhau. OR với A sẽ buộc Y lên 1, còn OR 0 giữ A."
+  ],
+  "ref": "Bài tự soạn · Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
+ },
+ {
+  "id": "combex3",
+  "c": 5,
+  "p": 3,
+  "t": "Trong bốn nhóm bit dưới đây, nhóm nào không biểu diễn được một chữ số BCD 8421?",
+  "o": [
+   "1010",
+   "1001",
+   "0101",
+   "0000"
+  ],
+  "a": 0,
+  "e": "Mỗi nhóm 4 bit chỉ biểu diễn một chữ số từ 0 đến 9. 1010 có giá trị 10.",
+  "ex": "Muốn ghi số mười ở BCD, dùng 0001 0000.",
+  "d": [
+   "Mỗi nhóm 4 bit chỉ biểu diễn một chữ số từ 0 đến 9. 1010 có giá trị 10.",
+   "1001 biểu diễn chữ số 9.",
+   "0101 biểu diễn chữ số 5.",
+   "0000 là số 0 hợp lệ.",
+   "Đề đủ dữ kiện để chọn «1010». Mỗi nhóm 4 bit chỉ biểu diễn một chữ số từ 0 đến 9. 1010 có giá trị 10."
+  ],
+  "ref": "Bài tự soạn · Chuong-4_Mach-logic-to-hop.pdf · Trang 48, 51–52, bài 9, 10, 19"
+ },
+ {
+  "id": "base1-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 10110 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "22",
+   "21",
+   "23",
+   "24"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×16 + 1×4 + 1×2 = 22 trong hệ mười.",
+  "ex": "Với 22 viên bi, chia theo nhóm 2 được 11 nhóm và dư 0. Chữ số cuối trong hệ 2 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×16 + 1×4 + 1×2 = 22 trong hệ mười.",
+   "Giá trị này là 21 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 23, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 24 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «22». Tính từ hàng đơn vị bên phải. 1×16 + 1×4 + 1×2 = 22 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1a"
+ },
+ {
+  "id": "base1-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 10001101 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "141",
+   "140",
+   "142",
+   "143"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×8 + 1×4 + 1×1 = 141 trong hệ mười.",
+  "ex": "Với 141 viên bi, chia theo nhóm 2 được 70 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×8 + 1×4 + 1×1 = 141 trong hệ mười.",
+   "Giá trị này là 140 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 142, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 143 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «141». Tính từ hàng đơn vị bên phải. 1×128 + 1×8 + 1×4 + 1×1 = 141 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1b"
+ },
+ {
+  "id": "base1-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 100100001001 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "2313",
+   "2312",
+   "2314",
+   "2315"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười.",
+  "ex": "Với 2313 viên bi, chia theo nhóm 2 được 1156 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười.",
+   "Giá trị này là 2312 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2314, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2315 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «2313». Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1c"
+ },
+ {
+  "id": "base1-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 01011011 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "91",
+   "90",
+   "92",
+   "93"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 1×16 + 1×8 + 1×2 + 1×1 = 91 trong hệ mười.",
+  "ex": "Với 91 viên bi, chia theo nhóm 2 được 45 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 1×16 + 1×8 + 1×2 + 1×1 = 91 trong hệ mười.",
+   "Giá trị này là 90 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 92, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 93 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «91». Tính từ hàng đơn vị bên phải. 1×64 + 1×16 + 1×8 + 1×2 + 1×1 = 91 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1d"
+ },
+ {
+  "id": "base1-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 11111111 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "255",
+   "254",
+   "256",
+   "257"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 255 trong hệ mười.",
+  "ex": "Với 255 viên bi, chia theo nhóm 2 được 127 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 255 trong hệ mười.",
+   "Giá trị này là 254 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 256, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 257 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «255». Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 255 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1e"
+ },
+ {
+  "id": "base1-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 01110111 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "119",
+   "118",
+   "120",
+   "121"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 1×32 + 1×16 + 1×4 + 1×2 + 1×1 = 119 trong hệ mười.",
+  "ex": "Với 119 viên bi, chia theo nhóm 2 được 59 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 1×32 + 1×16 + 1×4 + 1×2 + 1×1 = 119 trong hệ mười.",
+   "Giá trị này là 118 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 120, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 121 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «119». Tính từ hàng đơn vị bên phải. 1×64 + 1×32 + 1×16 + 1×4 + 1×2 + 1×1 = 119 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1f"
+ },
+ {
+  "id": "base1-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1111010111 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "983",
+   "982",
+   "984",
+   "985"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×512 + 1×256 + 1×128 + 1×64 + 1×16 + 1×4 + 1×2 + 1×1 = 983 trong hệ mười.",
+  "ex": "Với 983 viên bi, chia theo nhóm 2 được 491 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×512 + 1×256 + 1×128 + 1×64 + 1×16 + 1×4 + 1×2 + 1×1 = 983 trong hệ mười.",
+   "Giá trị này là 982 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 984, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 985 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «983». Tính từ hàng đơn vị bên phải. 1×512 + 1×256 + 1×128 + 1×64 + 1×16 + 1×4 + 1×2 + 1×1 = 983 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1g"
+ },
+ {
+  "id": "base1-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 10111111 (cơ số 2) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "191",
+   "190",
+   "192",
+   "193"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 191 trong hệ mười.",
+  "ex": "Với 191 viên bi, chia theo nhóm 2 được 95 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 191 trong hệ mười.",
+   "Giá trị này là 190 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 192, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 193 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «191». Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 191 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 24, bài 1h"
+ },
+ {
+  "id": "base2-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 37 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "100101",
+   "100100",
+   "100110",
+   "100111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×32 + 1×4 + 1×1 = 37 trong hệ mười.",
+  "ex": "Với 37 viên bi, chia theo nhóm 2 được 18 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×32 + 1×4 + 1×1 = 37 trong hệ mười.",
+   "Giá trị này là 36 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 38, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 39 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «100101». Tính từ hàng đơn vị bên phải. 1×32 + 1×4 + 1×1 = 37 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2a"
+ },
+ {
+  "id": "base2-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 14 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "1110",
+   "1101",
+   "1111",
+   "10000"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×8 + 1×4 + 1×2 = 14 trong hệ mười.",
+  "ex": "Với 14 viên bi, chia theo nhóm 2 được 7 nhóm và dư 0. Chữ số cuối trong hệ 2 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×8 + 1×4 + 1×2 = 14 trong hệ mười.",
+   "Giá trị này là 13 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 15, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 16 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1110». Tính từ hàng đơn vị bên phải. 1×8 + 1×4 + 1×2 = 14 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2b"
+ },
+ {
+  "id": "base2-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 189 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "10111101",
+   "10111100",
+   "10111110",
+   "10111111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×1 = 189 trong hệ mười.",
+  "ex": "Với 189 viên bi, chia theo nhóm 2 được 94 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×1 = 189 trong hệ mười.",
+   "Giá trị này là 188 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 190, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 191 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «10111101». Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×1 = 189 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2c"
+ },
+ {
+  "id": "base2-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1024 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "10000000000",
+   "1111111111",
+   "10000000001",
+   "10000000010"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×1024 = 1024 trong hệ mười.",
+  "ex": "Với 1024 viên bi, chia theo nhóm 2 được 512 nhóm và dư 0. Chữ số cuối trong hệ 2 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×1024 = 1024 trong hệ mười.",
+   "Giá trị này là 1023 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 1025, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 1026 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «10000000000». Tính từ hàng đơn vị bên phải. 1×1024 = 1024 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2d"
+ },
+ {
+  "id": "base2-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 77 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "1001101",
+   "1001100",
+   "1001110",
+   "1001111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 1×8 + 1×4 + 1×1 = 77 trong hệ mười.",
+  "ex": "Với 77 viên bi, chia theo nhóm 2 được 38 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 1×8 + 1×4 + 1×1 = 77 trong hệ mười.",
+   "Giá trị này là 76 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 78, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 79 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1001101». Tính từ hàng đơn vị bên phải. 1×64 + 1×8 + 1×4 + 1×1 = 77 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2e"
+ },
+ {
+  "id": "base2-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 405 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "110010101",
+   "110010100",
+   "110010110",
+   "110010111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×256 + 1×128 + 1×16 + 1×4 + 1×1 = 405 trong hệ mười.",
+  "ex": "Với 405 viên bi, chia theo nhóm 2 được 202 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×256 + 1×128 + 1×16 + 1×4 + 1×1 = 405 trong hệ mười.",
+   "Giá trị này là 404 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 406, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 407 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «110010101». Tính từ hàng đơn vị bên phải. 1×256 + 1×128 + 1×16 + 1×4 + 1×1 = 405 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2f"
+ },
+ {
+  "id": "base2-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 205 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "11001101",
+   "11001100",
+   "11001110",
+   "11001111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×8 + 1×4 + 1×1 = 205 trong hệ mười.",
+  "ex": "Với 205 viên bi, chia theo nhóm 2 được 102 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×8 + 1×4 + 1×1 = 205 trong hệ mười.",
+   "Giá trị này là 204 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 206, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 207 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «11001101». Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×8 + 1×4 + 1×1 = 205 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2g"
+ },
+ {
+  "id": "base2-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 2313 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "100100001001",
+   "100100001000",
+   "100100001010",
+   "100100001011"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười.",
+  "ex": "Với 2313 viên bi, chia theo nhóm 2 được 1156 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười.",
+   "Giá trị này là 2312 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2314, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2315 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «100100001001». Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2h"
+ },
+ {
+  "id": "base2-8",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 511 (cơ số 10) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "111111111",
+   "111111110",
+   "1000000000",
+   "1000000001"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×256 + 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 511 trong hệ mười.",
+  "ex": "Với 511 viên bi, chia theo nhóm 2 được 255 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×256 + 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 511 trong hệ mười.",
+   "Giá trị này là 510 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 512, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 513 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «111111111». Tính từ hàng đơn vị bên phải. 1×256 + 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 511 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 2i"
+ },
+ {
+  "id": "base4-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 743 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "483",
+   "482",
+   "484",
+   "491"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 7×64 + 4×8 + 3×1 = 483 trong hệ mười.",
+  "ex": "Với 483 viên bi, chia theo nhóm 8 được 60 nhóm và dư 3. Chữ số cuối trong hệ 8 phải là 3.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 7×64 + 4×8 + 3×1 = 483 trong hệ mười.",
+   "Giá trị này là 482 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 484, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 491 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «483». Tính từ hàng đơn vị bên phải. 7×64 + 4×8 + 3×1 = 483 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4a"
+ },
+ {
+  "id": "base4-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 36 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "30",
+   "29",
+   "31",
+   "38"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 3×8 + 6×1 = 30 trong hệ mười.",
+  "ex": "Với 30 viên bi, chia theo nhóm 8 được 3 nhóm và dư 6. Chữ số cuối trong hệ 8 phải là 6.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 3×8 + 6×1 = 30 trong hệ mười.",
+   "Giá trị này là 29 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 31, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 38 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «30». Tính từ hàng đơn vị bên phải. 3×8 + 6×1 = 30 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4b"
+ },
+ {
+  "id": "base4-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 3777 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "2047",
+   "2046",
+   "2048",
+   "2055"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 3×512 + 7×64 + 7×8 + 7×1 = 2047 trong hệ mười.",
+  "ex": "Với 2047 viên bi, chia theo nhóm 8 được 255 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 3×512 + 7×64 + 7×8 + 7×1 = 2047 trong hệ mười.",
+   "Giá trị này là 2046 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2048, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2055 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «2047». Tính từ hàng đơn vị bên phải. 3×512 + 7×64 + 7×8 + 7×1 = 2047 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4c"
+ },
+ {
+  "id": "base4-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 2000 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "1024",
+   "1023",
+   "1025",
+   "1032"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười.",
+  "ex": "Với 1024 viên bi, chia theo nhóm 8 được 128 nhóm và dư 0. Chữ số cuối trong hệ 8 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười.",
+   "Giá trị này là 1023 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 1025, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 1032 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1024». Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4d"
+ },
+ {
+  "id": "base4-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 165 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "117",
+   "116",
+   "118",
+   "125"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 6×8 + 5×1 = 117 trong hệ mười.",
+  "ex": "Với 117 viên bi, chia theo nhóm 8 được 14 nhóm và dư 5. Chữ số cuối trong hệ 8 phải là 5.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 6×8 + 5×1 = 117 trong hệ mười.",
+   "Giá trị này là 116 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 118, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 125 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «117». Tính từ hàng đơn vị bên phải. 1×64 + 6×8 + 5×1 = 117 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4e"
+ },
+ {
+  "id": "base4-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 5 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "5",
+   "4",
+   "6",
+   "13"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 5×1 = 5 trong hệ mười.",
+  "ex": "Với 5 viên bi, chia theo nhóm 8 được 0 nhóm và dư 5. Chữ số cuối trong hệ 8 phải là 5.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 5×1 = 5 trong hệ mười.",
+   "Giá trị này là 4 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 6, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 13 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «5». Tính từ hàng đơn vị bên phải. 5×1 = 5 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4f"
+ },
+ {
+  "id": "base4-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 257 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "175",
+   "174",
+   "176",
+   "183"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×64 + 5×8 + 7×1 = 175 trong hệ mười.",
+  "ex": "Với 175 viên bi, chia theo nhóm 8 được 21 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×64 + 5×8 + 7×1 = 175 trong hệ mười.",
+   "Giá trị này là 174 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 176, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 183 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «175». Tính từ hàng đơn vị bên phải. 2×64 + 5×8 + 7×1 = 175 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4g"
+ },
+ {
+  "id": "base4-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1204 (cơ số 8) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "644",
+   "643",
+   "645",
+   "652"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×512 + 2×64 + 4×1 = 644 trong hệ mười.",
+  "ex": "Với 644 viên bi, chia theo nhóm 8 được 80 nhóm và dư 4. Chữ số cuối trong hệ 8 phải là 4.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×512 + 2×64 + 4×1 = 644 trong hệ mười.",
+   "Giá trị này là 643 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 645, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 652 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «644». Tính từ hàng đơn vị bên phải. 1×512 + 2×64 + 4×1 = 644 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 4h"
+ },
+ {
+  "id": "base5-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 59 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "73",
+   "72",
+   "74",
+   "103"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 7×8 + 3×1 = 59 trong hệ mười.",
+  "ex": "Với 59 viên bi, chia theo nhóm 8 được 7 nhóm và dư 3. Chữ số cuối trong hệ 8 phải là 3.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 7×8 + 3×1 = 59 trong hệ mười.",
+   "Giá trị này là 58 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 60, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 67 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «73». Tính từ hàng đơn vị bên phải. 7×8 + 3×1 = 59 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5a"
+ },
+ {
+  "id": "base5-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 372 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "564",
+   "563",
+   "565",
+   "574"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 5×64 + 6×8 + 4×1 = 372 trong hệ mười.",
+  "ex": "Với 372 viên bi, chia theo nhóm 8 được 46 nhóm và dư 4. Chữ số cuối trong hệ 8 phải là 4.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 5×64 + 6×8 + 4×1 = 372 trong hệ mười.",
+   "Giá trị này là 371 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 373, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 380 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «564». Tính từ hàng đơn vị bên phải. 5×64 + 6×8 + 4×1 = 372 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5b"
+ },
+ {
+  "id": "base5-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 919 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "1627",
+   "1626",
+   "1630",
+   "1637"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×512 + 6×64 + 2×8 + 7×1 = 919 trong hệ mười.",
+  "ex": "Với 919 viên bi, chia theo nhóm 8 được 114 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×512 + 6×64 + 2×8 + 7×1 = 919 trong hệ mười.",
+   "Giá trị này là 918 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 920, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 927 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1627». Tính từ hàng đơn vị bên phải. 1×512 + 6×64 + 2×8 + 7×1 = 919 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5c"
+ },
+ {
+  "id": "base5-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1024 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "2000",
+   "1777",
+   "2001",
+   "2010"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười.",
+  "ex": "Với 1024 viên bi, chia theo nhóm 8 được 128 nhóm và dư 0. Chữ số cuối trong hệ 8 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười.",
+   "Giá trị này là 1023 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 1025, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 1032 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «2000». Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5d"
+ },
+ {
+  "id": "base5-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 771 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "1403",
+   "1402",
+   "1404",
+   "1413"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×512 + 4×64 + 3×1 = 771 trong hệ mười.",
+  "ex": "Với 771 viên bi, chia theo nhóm 8 được 96 nhóm và dư 3. Chữ số cuối trong hệ 8 phải là 3.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×512 + 4×64 + 3×1 = 771 trong hệ mười.",
+   "Giá trị này là 770 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 772, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 779 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1403». Tính từ hàng đơn vị bên phải. 1×512 + 4×64 + 3×1 = 771 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5e"
+ },
+ {
+  "id": "base5-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 2313 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "4411",
+   "4410",
+   "4412",
+   "4421"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 4×512 + 4×64 + 1×8 + 1×1 = 2313 trong hệ mười.",
+  "ex": "Với 2313 viên bi, chia theo nhóm 8 được 289 nhóm và dư 1. Chữ số cuối trong hệ 8 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 4×512 + 4×64 + 1×8 + 1×1 = 2313 trong hệ mười.",
+   "Giá trị này là 2312 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2314, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2321 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «4411». Tính từ hàng đơn vị bên phải. 4×512 + 4×64 + 1×8 + 1×1 = 2313 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5f"
+ },
+ {
+  "id": "base5-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 65536 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "200000",
+   "177777",
+   "200001",
+   "200010"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×32768 = 65536 trong hệ mười.",
+  "ex": "Với 65536 viên bi, chia theo nhóm 8 được 8192 nhóm và dư 0. Chữ số cuối trong hệ 8 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×32768 = 65536 trong hệ mười.",
+   "Giá trị này là 65535 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 65537, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 65544 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «200000». Tính từ hàng đơn vị bên phải. 2×32768 = 65536 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5g"
+ },
+ {
+  "id": "base5-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 255 (cơ số 10) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "377",
+   "376",
+   "400",
+   "407"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 3×64 + 7×8 + 7×1 = 255 trong hệ mười.",
+  "ex": "Với 255 viên bi, chia theo nhóm 8 được 31 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 3×64 + 7×8 + 7×1 = 255 trong hệ mười.",
+   "Giá trị này là 254 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 256, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 263 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «377». Tính từ hàng đơn vị bên phải. 3×64 + 7×8 + 7×1 = 255 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 5h"
+ },
+ {
+  "id": "base6-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 743 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "111100011",
+   "111100010",
+   "111100100",
+   "111100101"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 7×64 + 4×8 + 3×1 = 483 trong hệ mười. Đổi ngược để kiểm tra, 1×256 + 1×128 + 1×64 + 1×32 + 1×2 + 1×1 = 483.",
+  "ex": "Với 483 viên bi, chia theo nhóm 2 được 241 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 7×64 + 4×8 + 3×1 = 483 trong hệ mười. Đổi ngược để kiểm tra, 1×256 + 1×128 + 1×64 + 1×32 + 1×2 + 1×1 = 483.",
+   "Giá trị này là 482 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 484, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 485 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «111100011». Tính từ hàng đơn vị bên phải. 7×64 + 4×8 + 3×1 = 483 trong hệ mười. Đổi ngược để kiểm tra, 1×256 + 1×128 + 1×64 + 1×32 + 1×2 + 1×1 = 483."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6a"
+ },
+ {
+  "id": "base6-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 36 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "11110",
+   "11101",
+   "11111",
+   "100000"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 3×8 + 6×1 = 30 trong hệ mười. Đổi ngược để kiểm tra, 1×16 + 1×8 + 1×4 + 1×2 = 30.",
+  "ex": "Với 30 viên bi, chia theo nhóm 2 được 15 nhóm và dư 0. Chữ số cuối trong hệ 2 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 3×8 + 6×1 = 30 trong hệ mười. Đổi ngược để kiểm tra, 1×16 + 1×8 + 1×4 + 1×2 = 30.",
+   "Giá trị này là 29 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 31, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 32 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «11110». Tính từ hàng đơn vị bên phải. 3×8 + 6×1 = 30 trong hệ mười. Đổi ngược để kiểm tra, 1×16 + 1×8 + 1×4 + 1×2 = 30."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6b"
+ },
+ {
+  "id": "base6-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 3777 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "11111111111",
+   "11111111110",
+   "100000000000",
+   "100000000001"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 3×512 + 7×64 + 7×8 + 7×1 = 2047 trong hệ mười. Đổi ngược để kiểm tra, 1×1024 + 1×512 + 1×256 + 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 2047.",
+  "ex": "Với 2047 viên bi, chia theo nhóm 2 được 1023 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 3×512 + 7×64 + 7×8 + 7×1 = 2047 trong hệ mười. Đổi ngược để kiểm tra, 1×1024 + 1×512 + 1×256 + 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 2047.",
+   "Giá trị này là 2046 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2048, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2049 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «11111111111». Tính từ hàng đơn vị bên phải. 3×512 + 7×64 + 7×8 + 7×1 = 2047 trong hệ mười. Đổi ngược để kiểm tra, 1×1024 + 1×512 + 1×256 + 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 2047."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6c"
+ },
+ {
+  "id": "base6-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 2000 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "10000000000",
+   "1111111111",
+   "10000000001",
+   "10000000010"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười. Đổi ngược để kiểm tra, 1×1024 = 1024.",
+  "ex": "Với 1024 viên bi, chia theo nhóm 2 được 512 nhóm và dư 0. Chữ số cuối trong hệ 2 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười. Đổi ngược để kiểm tra, 1×1024 = 1024.",
+   "Giá trị này là 1023 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 1025, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 1026 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «10000000000». Tính từ hàng đơn vị bên phải. 2×512 = 1024 trong hệ mười. Đổi ngược để kiểm tra, 1×1024 = 1024."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6d"
+ },
+ {
+  "id": "base6-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 165 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "1110101",
+   "1110100",
+   "1110110",
+   "1110111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 6×8 + 5×1 = 117 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 1×32 + 1×16 + 1×4 + 1×1 = 117.",
+  "ex": "Với 117 viên bi, chia theo nhóm 2 được 58 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 6×8 + 5×1 = 117 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 1×32 + 1×16 + 1×4 + 1×1 = 117.",
+   "Giá trị này là 116 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 118, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 119 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1110101». Tính từ hàng đơn vị bên phải. 1×64 + 6×8 + 5×1 = 117 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 1×32 + 1×16 + 1×4 + 1×1 = 117."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6e"
+ },
+ {
+  "id": "base6-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 5 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "101",
+   "100",
+   "110",
+   "111"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 5×1 = 5 trong hệ mười. Đổi ngược để kiểm tra, 1×4 + 1×1 = 5.",
+  "ex": "Với 5 viên bi, chia theo nhóm 2 được 2 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 5×1 = 5 trong hệ mười. Đổi ngược để kiểm tra, 1×4 + 1×1 = 5.",
+   "Giá trị này là 4 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 6, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 7 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «101». Tính từ hàng đơn vị bên phải. 5×1 = 5 trong hệ mười. Đổi ngược để kiểm tra, 1×4 + 1×1 = 5."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6f"
+ },
+ {
+  "id": "base6-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 257 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "10101111",
+   "10101110",
+   "10110000",
+   "10110001"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×64 + 5×8 + 7×1 = 175 trong hệ mười. Đổi ngược để kiểm tra, 1×128 + 1×32 + 1×8 + 1×4 + 1×2 + 1×1 = 175.",
+  "ex": "Với 175 viên bi, chia theo nhóm 2 được 87 nhóm và dư 1. Chữ số cuối trong hệ 2 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×64 + 5×8 + 7×1 = 175 trong hệ mười. Đổi ngược để kiểm tra, 1×128 + 1×32 + 1×8 + 1×4 + 1×2 + 1×1 = 175.",
+   "Giá trị này là 174 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 176, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 177 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «10101111». Tính từ hàng đơn vị bên phải. 2×64 + 5×8 + 7×1 = 175 trong hệ mười. Đổi ngược để kiểm tra, 1×128 + 1×32 + 1×8 + 1×4 + 1×2 + 1×1 = 175."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6g"
+ },
+ {
+  "id": "base6-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1204 (cơ số 8) sang hệ cơ số 2. Chọn kết quả không dấu.",
+  "o": [
+   "1010000100",
+   "1010000011",
+   "1010000101",
+   "1010000110"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×512 + 2×64 + 4×1 = 644 trong hệ mười. Đổi ngược để kiểm tra, 1×512 + 1×128 + 1×4 = 644.",
+  "ex": "Với 644 viên bi, chia theo nhóm 2 được 322 nhóm và dư 0. Chữ số cuối trong hệ 2 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×512 + 2×64 + 4×1 = 644 trong hệ mười. Đổi ngược để kiểm tra, 1×512 + 1×128 + 1×4 = 644.",
+   "Giá trị này là 643 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 645, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 646 dư một nhóm 2. Hàng đơn vị đúng nhưng phần có trọng số 2 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1010000100». Tính từ hàng đơn vị bên phải. 1×512 + 2×64 + 4×1 = 644 trong hệ mười. Đổi ngược để kiểm tra, 1×512 + 1×128 + 1×4 = 644."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 6h"
+ },
+ {
+  "id": "base7-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 10110 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "26",
+   "25",
+   "27",
+   "36"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×16 + 1×4 + 1×2 = 22 trong hệ mười. Đổi ngược để kiểm tra, 2×8 + 6×1 = 22.",
+  "ex": "Với 22 viên bi, chia theo nhóm 8 được 2 nhóm và dư 6. Chữ số cuối trong hệ 8 phải là 6.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×16 + 1×4 + 1×2 = 22 trong hệ mười. Đổi ngược để kiểm tra, 2×8 + 6×1 = 22.",
+   "Giá trị này là 21 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 23, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 30 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «26». Tính từ hàng đơn vị bên phải. 1×16 + 1×4 + 1×2 = 22 trong hệ mười. Đổi ngược để kiểm tra, 2×8 + 6×1 = 22."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7a"
+ },
+ {
+  "id": "base7-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 10001101 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "215",
+   "214",
+   "216",
+   "225"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×8 + 1×4 + 1×1 = 141 trong hệ mười. Đổi ngược để kiểm tra, 2×64 + 1×8 + 5×1 = 141.",
+  "ex": "Với 141 viên bi, chia theo nhóm 8 được 17 nhóm và dư 5. Chữ số cuối trong hệ 8 phải là 5.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×8 + 1×4 + 1×1 = 141 trong hệ mười. Đổi ngược để kiểm tra, 2×64 + 1×8 + 5×1 = 141.",
+   "Giá trị này là 140 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 142, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 149 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «215». Tính từ hàng đơn vị bên phải. 1×128 + 1×8 + 1×4 + 1×1 = 141 trong hệ mười. Đổi ngược để kiểm tra, 2×64 + 1×8 + 5×1 = 141."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7b"
+ },
+ {
+  "id": "base7-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 100100001001 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "4411",
+   "4410",
+   "4412",
+   "4421"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười. Đổi ngược để kiểm tra, 4×512 + 4×64 + 1×8 + 1×1 = 2313.",
+  "ex": "Với 2313 viên bi, chia theo nhóm 8 được 289 nhóm và dư 1. Chữ số cuối trong hệ 8 phải là 1.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười. Đổi ngược để kiểm tra, 4×512 + 4×64 + 1×8 + 1×1 = 2313.",
+   "Giá trị này là 2312 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2314, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2321 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «4411». Tính từ hàng đơn vị bên phải. 1×2048 + 1×256 + 1×8 + 1×1 = 2313 trong hệ mười. Đổi ngược để kiểm tra, 4×512 + 4×64 + 1×8 + 1×1 = 2313."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7c"
+ },
+ {
+  "id": "base7-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 01011011 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "133",
+   "132",
+   "134",
+   "143"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 1×16 + 1×8 + 1×2 + 1×1 = 91 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 3×8 + 3×1 = 91.",
+  "ex": "Với 91 viên bi, chia theo nhóm 8 được 11 nhóm và dư 3. Chữ số cuối trong hệ 8 phải là 3.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 1×16 + 1×8 + 1×2 + 1×1 = 91 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 3×8 + 3×1 = 91.",
+   "Giá trị này là 90 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 92, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 99 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «133». Tính từ hàng đơn vị bên phải. 1×64 + 1×16 + 1×8 + 1×2 + 1×1 = 91 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 3×8 + 3×1 = 91."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7d"
+ },
+ {
+  "id": "base7-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 11111111 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "377",
+   "376",
+   "400",
+   "407"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 255 trong hệ mười. Đổi ngược để kiểm tra, 3×64 + 7×8 + 7×1 = 255.",
+  "ex": "Với 255 viên bi, chia theo nhóm 8 được 31 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 255 trong hệ mười. Đổi ngược để kiểm tra, 3×64 + 7×8 + 7×1 = 255.",
+   "Giá trị này là 254 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 256, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 263 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «377». Tính từ hàng đơn vị bên phải. 1×128 + 1×64 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 255 trong hệ mười. Đổi ngược để kiểm tra, 3×64 + 7×8 + 7×1 = 255."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7e"
+ },
+ {
+  "id": "base7-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 01110111 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "167",
+   "166",
+   "170",
+   "177"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×64 + 1×32 + 1×16 + 1×4 + 1×2 + 1×1 = 119 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 6×8 + 7×1 = 119.",
+  "ex": "Với 119 viên bi, chia theo nhóm 8 được 14 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×64 + 1×32 + 1×16 + 1×4 + 1×2 + 1×1 = 119 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 6×8 + 7×1 = 119.",
+   "Giá trị này là 118 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 120, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 127 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «167». Tính từ hàng đơn vị bên phải. 1×64 + 1×32 + 1×16 + 1×4 + 1×2 + 1×1 = 119 trong hệ mười. Đổi ngược để kiểm tra, 1×64 + 6×8 + 7×1 = 119."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7f"
+ },
+ {
+  "id": "base7-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1111010111 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "1727",
+   "1726",
+   "1730",
+   "1737"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×512 + 1×256 + 1×128 + 1×64 + 1×16 + 1×4 + 1×2 + 1×1 = 983 trong hệ mười. Đổi ngược để kiểm tra, 1×512 + 7×64 + 2×8 + 7×1 = 983.",
+  "ex": "Với 983 viên bi, chia theo nhóm 8 được 122 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×512 + 1×256 + 1×128 + 1×64 + 1×16 + 1×4 + 1×2 + 1×1 = 983 trong hệ mười. Đổi ngược để kiểm tra, 1×512 + 7×64 + 2×8 + 7×1 = 983.",
+   "Giá trị này là 982 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 984, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 991 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1727». Tính từ hàng đơn vị bên phải. 1×512 + 1×256 + 1×128 + 1×64 + 1×16 + 1×4 + 1×2 + 1×1 = 983 trong hệ mười. Đổi ngược để kiểm tra, 1×512 + 7×64 + 2×8 + 7×1 = 983."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7g"
+ },
+ {
+  "id": "base7-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 10111111 (cơ số 2) sang hệ cơ số 8. Chọn kết quả không dấu.",
+  "o": [
+   "277",
+   "276",
+   "300",
+   "307"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 191 trong hệ mười. Đổi ngược để kiểm tra, 2×64 + 7×8 + 7×1 = 191.",
+  "ex": "Với 191 viên bi, chia theo nhóm 8 được 23 nhóm và dư 7. Chữ số cuối trong hệ 8 phải là 7.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 191 trong hệ mười. Đổi ngược để kiểm tra, 2×64 + 7×8 + 7×1 = 191.",
+   "Giá trị này là 190 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 192, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 199 dư một nhóm 8. Hàng đơn vị đúng nhưng phần có trọng số 8 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «277». Tính từ hàng đơn vị bên phải. 1×128 + 1×32 + 1×16 + 1×8 + 1×4 + 1×2 + 1×1 = 191 trong hệ mười. Đổi ngược để kiểm tra, 2×64 + 7×8 + 7×1 = 191."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 7h"
+ },
+ {
+  "id": "base9-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 92 (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "146",
+   "145",
+   "147",
+   "162"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 9×16 + 2×1 = 146 trong hệ mười.",
+  "ex": "Với 146 viên bi, chia theo nhóm 16 được 9 nhóm và dư 2. Chữ số cuối trong hệ 16 phải là 2.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 9×16 + 2×1 = 146 trong hệ mười.",
+   "Giá trị này là 145 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 147, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 162 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «146». Tính từ hàng đơn vị bên phải. 9×16 + 2×1 = 146 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9a"
+ },
+ {
+  "id": "base9-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1A6 (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "422",
+   "421",
+   "423",
+   "438"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×256 + 10×16 + 6×1 = 422 trong hệ mười.",
+  "ex": "Với 422 viên bi, chia theo nhóm 16 được 26 nhóm và dư 6. Chữ số cuối trong hệ 16 phải là 6.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×256 + 10×16 + 6×1 = 422 trong hệ mười.",
+   "Giá trị này là 421 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 423, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 438 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «422». Tính từ hàng đơn vị bên phải. 1×256 + 10×16 + 6×1 = 422 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9b"
+ },
+ {
+  "id": "base9-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 37FD (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "14333",
+   "14332",
+   "14334",
+   "14349"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 3×4096 + 7×256 + 15×16 + 13×1 = 14333 trong hệ mười.",
+  "ex": "Với 14333 viên bi, chia theo nhóm 16 được 895 nhóm và dư 13. Chữ số cuối trong hệ 16 phải là D.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 3×4096 + 7×256 + 15×16 + 13×1 = 14333 trong hệ mười.",
+   "Giá trị này là 14332 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 14334, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 14349 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «14333». Tính từ hàng đơn vị bên phải. 3×4096 + 7×256 + 15×16 + 13×1 = 14333 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9c"
+ },
+ {
+  "id": "base9-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi ABCD (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "43981",
+   "43980",
+   "43982",
+   "43997"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 10×4096 + 11×256 + 12×16 + 13×1 = 43981 trong hệ mười.",
+  "ex": "Với 43981 viên bi, chia theo nhóm 16 được 2748 nhóm và dư 13. Chữ số cuối trong hệ 16 phải là D.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 10×4096 + 11×256 + 12×16 + 13×1 = 43981 trong hệ mười.",
+   "Giá trị này là 43980 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 43982, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 43997 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «43981». Tính từ hàng đơn vị bên phải. 10×4096 + 11×256 + 12×16 + 13×1 = 43981 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9d"
+ },
+ {
+  "id": "base9-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 000F (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "15",
+   "14",
+   "16",
+   "31"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 15×1 = 15 trong hệ mười.",
+  "ex": "Với 15 viên bi, chia theo nhóm 16 được 0 nhóm và dư 15. Chữ số cuối trong hệ 16 phải là F.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 15×1 = 15 trong hệ mười.",
+   "Giá trị này là 14 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 16, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 31 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «15». Tính từ hàng đơn vị bên phải. 15×1 = 15 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9e"
+ },
+ {
+  "id": "base9-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 55 (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "85",
+   "84",
+   "86",
+   "101"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 5×16 + 5×1 = 85 trong hệ mười.",
+  "ex": "Với 85 viên bi, chia theo nhóm 16 được 5 nhóm và dư 5. Chữ số cuối trong hệ 16 phải là 5.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 5×16 + 5×1 = 85 trong hệ mười.",
+   "Giá trị này là 84 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 86, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 101 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «85». Tính từ hàng đơn vị bên phải. 5×16 + 5×1 = 85 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9f"
+ },
+ {
+  "id": "base9-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 2C0 (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "704",
+   "703",
+   "705",
+   "720"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 2×256 + 12×16 = 704 trong hệ mười.",
+  "ex": "Với 704 viên bi, chia theo nhóm 16 được 44 nhóm và dư 0. Chữ số cuối trong hệ 16 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 2×256 + 12×16 = 704 trong hệ mười.",
+   "Giá trị này là 703 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 705, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 720 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «704». Tính từ hàng đơn vị bên phải. 2×256 + 12×16 = 704 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9g"
+ },
+ {
+  "id": "base9-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 7FF (cơ số 16) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "2047",
+   "2046",
+   "2048",
+   "2063"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 7×256 + 15×16 + 15×1 = 2047 trong hệ mười.",
+  "ex": "Với 2047 viên bi, chia theo nhóm 16 được 127 nhóm và dư 15. Chữ số cuối trong hệ 16 phải là F.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 7×256 + 15×16 + 15×1 = 2047 trong hệ mười.",
+   "Giá trị này là 2046 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2048, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2063 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «2047». Tính từ hàng đơn vị bên phải. 7×256 + 15×16 + 15×1 = 2047 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 9h"
+ },
+ {
+  "id": "base10-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 75 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "4B",
+   "4A",
+   "4C",
+   "5B"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 4×16 + 11×1 = 75 trong hệ mười.",
+  "ex": "Với 75 viên bi, chia theo nhóm 16 được 4 nhóm và dư 11. Chữ số cuối trong hệ 16 phải là B.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 4×16 + 11×1 = 75 trong hệ mười.",
+   "Giá trị này là 74 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 76, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 91 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «4B». Tính từ hàng đơn vị bên phải. 4×16 + 11×1 = 75 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10a"
+ },
+ {
+  "id": "base10-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 314 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "13A",
+   "139",
+   "13B",
+   "14A"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×256 + 3×16 + 10×1 = 314 trong hệ mười.",
+  "ex": "Với 314 viên bi, chia theo nhóm 16 được 19 nhóm và dư 10. Chữ số cuối trong hệ 16 phải là A.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×256 + 3×16 + 10×1 = 314 trong hệ mười.",
+   "Giá trị này là 313 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 315, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 330 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «13A». Tính từ hàng đơn vị bên phải. 1×256 + 3×16 + 10×1 = 314 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10b"
+ },
+ {
+  "id": "base10-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 2048 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "800",
+   "7FF",
+   "801",
+   "810"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 8×256 = 2048 trong hệ mười.",
+  "ex": "Với 2048 viên bi, chia theo nhóm 16 được 128 nhóm và dư 0. Chữ số cuối trong hệ 16 phải là 0.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 8×256 = 2048 trong hệ mười.",
+   "Giá trị này là 2047 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 2049, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 2064 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «800». Tính từ hàng đơn vị bên phải. 8×256 = 2048 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10c"
+ },
+ {
+  "id": "base10-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 14 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "E",
+   "D",
+   "F",
+   "1E"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 14×1 = 14 trong hệ mười.",
+  "ex": "Với 14 viên bi, chia theo nhóm 16 được 0 nhóm và dư 14. Chữ số cuối trong hệ 16 phải là E.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 14×1 = 14 trong hệ mười.",
+   "Giá trị này là 13 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 15, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 30 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «E». Tính từ hàng đơn vị bên phải. 14×1 = 14 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10d"
+ },
+ {
+  "id": "base10-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 7245 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "1C4D",
+   "1C4C",
+   "1C4E",
+   "1C5D"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×4096 + 12×256 + 4×16 + 13×1 = 7245 trong hệ mười.",
+  "ex": "Với 7245 viên bi, chia theo nhóm 16 được 452 nhóm và dư 13. Chữ số cuối trong hệ 16 phải là D.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×4096 + 12×256 + 4×16 + 13×1 = 7245 trong hệ mười.",
+   "Giá trị này là 7244 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 7246, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 7261 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1C4D». Tính từ hàng đơn vị bên phải. 1×4096 + 12×256 + 4×16 + 13×1 = 7245 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10e"
+ },
+ {
+  "id": "base10-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 389 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "185",
+   "184",
+   "186",
+   "195"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 1×256 + 8×16 + 5×1 = 389 trong hệ mười.",
+  "ex": "Với 389 viên bi, chia theo nhóm 16 được 24 nhóm và dư 5. Chữ số cuối trong hệ 16 phải là 5.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 1×256 + 8×16 + 5×1 = 389 trong hệ mười.",
+   "Giá trị này là 388 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 390, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 405 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «185». Tính từ hàng đơn vị bên phải. 1×256 + 8×16 + 5×1 = 389 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10f"
+ },
+ {
+  "id": "base10-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 25619 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "6413",
+   "6412",
+   "6414",
+   "6423"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 6×4096 + 4×256 + 1×16 + 3×1 = 25619 trong hệ mười.",
+  "ex": "Với 25619 viên bi, chia theo nhóm 16 được 1601 nhóm và dư 3. Chữ số cuối trong hệ 16 phải là 3.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 6×4096 + 4×256 + 1×16 + 3×1 = 25619 trong hệ mười.",
+   "Giá trị này là 25618 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 25620, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 25635 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «6413». Tính từ hàng đơn vị bên phải. 6×4096 + 4×256 + 1×16 + 3×1 = 25619 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10g"
+ },
+ {
+  "id": "base10-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 4095 (cơ số 10) sang hệ cơ số 16. Chọn kết quả không dấu.",
+  "o": [
+   "FFF",
+   "FFE",
+   "1000",
+   "100F"
+  ],
+  "a": 0,
+  "e": "Tính từ hàng đơn vị bên phải. 15×256 + 15×16 + 15×1 = 4095 trong hệ mười.",
+  "ex": "Với 4095 viên bi, chia theo nhóm 16 được 255 nhóm và dư 15. Chữ số cuối trong hệ 16 phải là F.",
+  "d": [
+   "Tính từ hàng đơn vị bên phải. 15×256 + 15×16 + 15×1 = 4095 trong hệ mười.",
+   "Giá trị này là 4094 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 4096, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 4111 dư một nhóm 16. Hàng đơn vị đúng nhưng phần có trọng số 16 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «FFF». Tính từ hàng đơn vị bên phải. 15×256 + 15×16 + 15×1 = 4095 trong hệ mười."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 10h"
+ },
+ {
+  "id": "base11-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 47 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "0100 0111",
+   "0100 0110",
+   "0100 1000",
+   "0101 0111"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 0111 → 7.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 0111 → 7.",
+   "Giá trị này là 46 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 48, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 57 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «0100 0111». Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 0111 → 7."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 11a"
+ },
+ {
+  "id": "base11-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 962 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "1001 0110 0010",
+   "1001 0110 0001",
+   "1001 0110 0011",
+   "1001 0111 0010"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 1001 → 9 · 0110 → 6 · 0010 → 2.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 1001 → 9 · 0110 → 6 · 0010 → 2.",
+   "Giá trị này là 961 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 963, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 972 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1001 0110 0010». Đọc từng nhóm bốn bit như một chữ số thập phân. 1001 → 9 · 0110 → 6 · 0010 → 2."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 11b"
+ },
+ {
+  "id": "base11-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 187 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "0001 1000 0111",
+   "0001 1000 0110",
+   "0001 1000 1000",
+   "0001 1001 0111"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 1000 → 8 · 0111 → 7.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 1000 → 8 · 0111 → 7.",
+   "Giá trị này là 186 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 188, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 197 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «0001 1000 0111». Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 1000 → 8 · 0111 → 7."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 11c"
+ },
+ {
+  "id": "base11-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 6727 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "0110 0111 0010 0111",
+   "0110 0111 0010 0110",
+   "0110 0111 0010 1000",
+   "0110 0111 0011 0111"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0110 → 6 · 0111 → 7 · 0010 → 2 · 0111 → 7.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0110 → 6 · 0111 → 7 · 0010 → 2 · 0111 → 7.",
+   "Giá trị này là 6726 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 6728, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 6737 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «0110 0111 0010 0111». Đọc từng nhóm bốn bit như một chữ số thập phân. 0110 → 6 · 0111 → 7 · 0010 → 2 · 0111 → 7."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 11d"
+ },
+ {
+  "id": "base11-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 13 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "0001 0011",
+   "0001 0010",
+   "0001 0100",
+   "0010 0011"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 0011 → 3.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 0011 → 3.",
+   "Giá trị này là 12 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 14, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 23 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «0001 0011». Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 0011 → 3."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 11e"
+ },
+ {
+  "id": "base11-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 888 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "1000 1000 1000",
+   "1000 1000 0111",
+   "1000 1000 1001",
+   "1000 1001 1000"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 1000 → 8 · 1000 → 8 · 1000 → 8.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 1000 → 8 · 1000 → 8 · 1000 → 8.",
+   "Giá trị này là 887 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 889, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 898 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «1000 1000 1000». Đọc từng nhóm bốn bit như một chữ số thập phân. 1000 → 8 · 1000 → 8 · 1000 → 8."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 25, bài 11f"
+ },
+ {
+  "id": "base11-6",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 42 689 627 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "0100 0010 0110 1000 1001 0110 0010 0111",
+   "0100 0010 0110 1000 1001 0110 0010 0110",
+   "0100 0010 0110 1000 1001 0110 0010 1000",
+   "0100 0010 0110 1000 1001 0110 0011 0111"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 0010 → 2 · 0110 → 6 · 1000 → 8 · 1001 → 9 · 0110 → 6 · 0010 → 2 · 0111 → 7.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 0010 → 2 · 0110 → 6 · 1000 → 8 · 1001 → 9 · 0110 → 6 · 0010 → 2 · 0111 → 7.",
+   "Giá trị này là 42 689 626 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 42 689 628, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 42 689 637 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «0100 0010 0110 1000 1001 0110 0010 0111». Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 0010 → 2 · 0110 → 6 · 1000 → 8 · 1001 → 9 · 0110 → 6 · 0010 → 2 · 0111 → 7."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 11g"
+ },
+ {
+  "id": "base11-7",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1204 (cơ số 10) sang BCD 8421. Chọn kết quả không dấu.",
+  "o": [
+   "0001 0010 0000 0100",
+   "0001 0010 0000 0011",
+   "0001 0010 0000 0101",
+   "0001 0010 0001 0100"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 0010 → 2 · 0000 → 0 · 0100 → 4.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 0010 → 2 · 0000 → 0 · 0100 → 4.",
+   "Giá trị này là 1203 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 1205, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 1214 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «0001 0010 0000 0100». Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 0010 → 2 · 0000 → 0 · 0100 → 4."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 11h"
+ },
+ {
+  "id": "base13-0",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 1001 0111 0101 0010 (mã BCD 8421) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "9752",
+   "9751",
+   "9753",
+   "9762"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 1001 → 9 · 0111 → 7 · 0101 → 5 · 0010 → 2.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 1001 → 9 · 0111 → 7 · 0101 → 5 · 0010 → 2.",
+   "Giá trị này là 9751 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 9753, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 9762 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «9752». Đọc từng nhóm bốn bit như một chữ số thập phân. 1001 → 9 · 0111 → 7 · 0101 → 5 · 0010 → 2."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 13a"
+ },
+ {
+  "id": "base13-1",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 0001 1000 0100 (mã BCD 8421) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "184",
+   "183",
+   "185",
+   "194"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 1000 → 8 · 0100 → 4.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 1000 → 8 · 0100 → 4.",
+   "Giá trị này là 183 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 185, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 194 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «184». Đọc từng nhóm bốn bit như một chữ số thập phân. 0001 → 1 · 1000 → 8 · 0100 → 4."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 13b"
+ },
+ {
+  "id": "base13-2",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 0110 1001 0101 (mã BCD 8421) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "695",
+   "694",
+   "696",
+   "705"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0110 → 6 · 1001 → 9 · 0101 → 5.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0110 → 6 · 1001 → 9 · 0101 → 5.",
+   "Giá trị này là 694 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 696, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 705 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «695». Đọc từng nhóm bốn bit như một chữ số thập phân. 0110 → 6 · 1001 → 9 · 0101 → 5."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 13c"
+ },
+ {
+  "id": "base13-3",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 0111 0111 0111 0101 (mã BCD 8421) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "7775",
+   "7774",
+   "7776",
+   "7785"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0111 → 7 · 0111 → 7 · 0111 → 7 · 0101 → 5.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0111 → 7 · 0111 → 7 · 0111 → 7 · 0101 → 5.",
+   "Giá trị này là 7774 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 7776, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 7785 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «7775». Đọc từng nhóm bốn bit như một chữ số thập phân. 0111 → 7 · 0111 → 7 · 0111 → 7 · 0101 → 5."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 13d"
+ },
+ {
+  "id": "base13-4",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 0100 1001 0010 (mã BCD 8421) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "492",
+   "491",
+   "493",
+   "502"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 1001 → 9 · 0010 → 2.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 1001 → 9 · 0010 → 2.",
+   "Giá trị này là 491 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 493, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 502 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «492». Đọc từng nhóm bốn bit như một chữ số thập phân. 0100 → 4 · 1001 → 9 · 0010 → 2."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 13e"
+ },
+ {
+  "id": "base13-5",
+  "c": 1,
+  "p": 3,
+  "t": "Đổi 0101 0101 0101 (mã BCD 8421) sang hệ cơ số 10. Chọn kết quả không dấu.",
+  "o": [
+   "555",
+   "554",
+   "556",
+   "565"
+  ],
+  "a": 0,
+  "e": "Đọc từng nhóm bốn bit như một chữ số thập phân. 0101 → 5 · 0101 → 5 · 0101 → 5.",
+  "ex": "BCD của 12 là 0001 0010. Đọc cả chuỗi như nhị phân thuần sẽ ra 18, sai ngay ở hàng chục.",
+  "d": [
+   "Đọc từng nhóm bốn bit như một chữ số thập phân. 0101 → 5 · 0101 → 5 · 0101 → 5.",
+   "Giá trị này là 554 trong hệ mười, thiếu một đơn vị. Kiểm tra phép nhớ ở hàng cuối.",
+   "Đổi ngược được 556, thừa một đơn vị. Nếu đây là chỉ số, bạn sẽ chọn phần tử kế tiếp.",
+   "Giá trị 565 dư một nhóm 10. Hàng đơn vị đúng nhưng phần có trọng số 10 đã tăng thêm một.",
+   "Đề đủ dữ kiện để chọn «555». Đọc từng nhóm bốn bit như một chữ số thập phân. 0101 → 5 · 0101 → 5 · 0101 → 5."
+  ],
+  "ref": "Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26, bài 13f"
  }
 ];

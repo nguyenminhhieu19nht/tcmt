@@ -1,8 +1,10 @@
-# Bàn giao TCMT 1.1
+# Bàn giao TCMT 1.2
 
 Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản công khai [ở đây](https://nguyenminhhieu19nht.github.io/tcmt/). Trên máy tác giả, repo là thư mục con `tcmt` ngay dưới thư mục môn học. Chạy lệnh dưới đây từ gốc repo. Chỉ `tcmt` là repo.
 
 ## Nhật ký và phạm vi
+
+- Bản 1.2 hiện có 500 mục gồm 244 cuối kỳ và 256 giữa kỳ. Thêm 79 bài đổi hệ đếm trong `src/radix.py` có kiểm tra ngược từng giá trị, 18 câu về số, mạch, thanh ghi và bộ đếm trong `src/extra.txt`. Ba câu về hấp thụ nay có tình huống khác nhau. Đã đổi dữ kiện một số bài tham khảo slide. Bộ này không phải bộ PDF 500 câu có dấu tải về. Gói triển khai và ZIP dùng chung bảy tệp. Mỗi bản cần kiểm tra 2.500 trường hợp phản hồi.
 
 - Phiên cũ để lại bộ đọc DOCX và dữ liệu cục bộ. Đã kiểm kê 17 DOCX trong bộ 502044 và 6 DOCX tiếng Việt. 8 bản tiếng Anh giữa kỳ trong OTGKLTTN trùng byte với bộ 502044. Các bản chuyển ngữ theo nhóm số câu tương ứng được đại diện bằng bộ 6 chương, chưa chứng nhận tương đương từng chữ. RAR chính có 17 DOCX và 22 PPTX trùng tên bản giải nén. RAR phần mềm có hướng dẫn và ứng dụng. Đã xem danh mục và nội dung chọn lọc của hai ZIP học kỳ.
 - Bản 1.0 có 358 mục. Bản 1.1 bổ sung 45 bài về CPI, mã lệnh, vòng lặp, pipeline, cache và hệ đếm. Có 244 mục cuối kỳ, 159 mục giữa kỳ. 179 mục theo bộ Word cuối kỳ, 153 mục theo sáu chương và 71 bài bổ sung. Có 401 chuỗi đề khác nhau vì ba mục Boole cùng hỏi A+AB. Bộ đề lọc trùng chuỗi. Điểm ưu tiên do người biên soạn đặt. Các slide có bài tự luận, hình vẽ và tham chiếu sách chưa chuyển hết thành câu trắc nghiệm.
