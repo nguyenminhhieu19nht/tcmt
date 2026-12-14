@@ -8139,7 +8139,7 @@ const bank=[
    "D là trang cần nạp.",
    "Đề đủ dữ kiện để chọn «B». Loại trang lâu nhất chưa dùng. A vừa được chạm lại nên B cũ nhất."
   ],
-  "ref": "Bài tự soạn · Ôn Tập Cuối Kỳ TCMT - Cấu Trúc Đề Thi và Nội Dung Tài Liệu.pdf · Trang 4"
+  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
  },
  {
   "id": "vm2",
@@ -8162,7 +8162,7 @@ const bank=[
    "D mới tới.",
    "Đề đủ dữ kiện để chọn «A». Trang vào đầu tiên ra đầu tiên, lần đọc lại không đổi hàng đợi."
   ],
-  "ref": "Bài tự soạn · Ôn Tập Cuối Kỳ TCMT - Cấu Trúc Đề Thi và Nội Dung Tài Liệu.pdf · Trang 4"
+  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
  },
  {
   "id": "vm3",
@@ -8185,7 +8185,7 @@ const bank=[
    "16 bit chọn 64 KiB.",
    "Đề đủ dữ kiện để chọn «12». 4096 byte = 2¹² vị trí."
   ],
-  "ref": "Bài tự soạn · Ôn Tập Cuối Kỳ TCMT - Cấu Trúc Đề Thi và Nội Dung Tài Liệu.pdf · Trang 4"
+  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
  },
  {
   "id": "vm4",
@@ -8208,7 +8208,7 @@ const bank=[
    "1 byte chỉ dùng 8 đường bit.",
    "Đề đủ dữ kiện để chọn «4». Tám bit tạo một byte, 32/8=4."
   ],
-  "ref": "Bài tự soạn · Ôn Tập Cuối Kỳ TCMT - Cấu Trúc Đề Thi và Nội Dung Tài Liệu.pdf · Trang 4"
+  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
  },
  {
   "id": "vm5",
@@ -8231,6 +8231,1041 @@ const bank=[
    "Máy in chỉ đưa nội dung ra giấy.",
    "Đề đủ dữ kiện để chọn «Màn hình cảm ứng». Hiển thị đưa hình ra, cảm ứng nhận vị trí chạm vào."
   ],
-  "ref": "Bài tự soạn · Ôn Tập Cuối Kỳ TCMT - Cấu Trúc Đề Thi và Nội Dung Tài Liệu.pdf · Trang 4"
+  "ref": "Bài tự soạn · Chương 14 · Bài bổ trợ về bộ nhớ ảo và vào ra"
+ },
+ {
+  "id": "cost1",
+  "c": 8,
+  "p": 3,
+  "t": "Máy dùng 200 chu kỳ ở 0,1 kHz. Thời gian chạy?",
+  "o": [
+   "2 s",
+   "0,5 s",
+   "20 s",
+   "2000 s"
+  ],
+  "a": 0,
+  "e": "0,1 kHz bằng 100 Hz. Chia 200 cho 100 được 2 giây.",
+  "ex": "Một giây đi được 100 bước, hai giây đi được 200 bước.",
+  "d": [
+   "0,1 kHz bằng 100 Hz. Chia 200 cho 100 được 2 giây.",
+   "Đã lấy tần số chia số chu kỳ.",
+   "Đã coi tần số là 10 Hz.",
+   "Quên đổi kHz thành Hz.",
+   "Đề đủ dữ kiện để chọn «2 s». 0,1 kHz bằng 100 Hz. Chia 200 cho 100 được 2 giây."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
+ },
+ {
+  "id": "cost2",
+  "c": 8,
+  "p": 4,
+  "t": "Máy dùng 300 chu kỳ ở 0,5 MHz. Thời gian chạy?",
+  "o": [
+   "600 µs",
+   "600 ms",
+   "150 µs",
+   "0,6 µs"
+  ],
+  "a": 0,
+  "e": "0,5 triệu nhịp mỗi giây tức 2 µs mỗi nhịp. Nhân 300 được 600 µs.",
+  "ex": "600 µs cũng là 0,6 ms.",
+  "d": [
+   "0,5 triệu nhịp mỗi giây tức 2 µs mỗi nhịp. Nhân 300 được 600 µs.",
+   "Nhầm mili với micro.",
+   "Đã nhân với 0,5 thay vì chia.",
+   "Đã dùng GHz thay MHz.",
+   "Đề đủ dữ kiện để chọn «600 µs». 0,5 triệu nhịp mỗi giây tức 2 µs mỗi nhịp. Nhân 300 được 600 µs."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
+ },
+ {
+  "id": "cost3",
+  "c": 8,
+  "p": 4,
+  "t": "A chạy 10 s ở 400 MHz. B cần số nhịp gấp 1,2 lần A. Để chạy trong 6 s, B cần tần số nào?",
+  "o": [
+   "800 MHz",
+   "400 MHz",
+   "480 MHz",
+   "667 MHz"
+  ],
+  "a": 0,
+  "e": "A cần 4 tỷ nhịp. B cần 4,8 tỷ nhịp nên mỗi giây phải có 800 triệu nhịp.",
+  "ex": "Ở 400 MHz, B phải mất 12 s. Muốn còn 6 s cần gấp đôi xung.",
+  "d": [
+   "A cần 4 tỷ nhịp. B cần 4,8 tỷ nhịp nên mỗi giây phải có 800 triệu nhịp.",
+   "Chưa cải thiện tốc độ.",
+   "Mới bù được 20% nhịp tăng thêm.",
+   "Bỏ qua hệ số 1,2.",
+   "Đề đủ dữ kiện để chọn «800 MHz». A cần 4 tỷ nhịp. B cần 4,8 tỷ nhịp nên mỗi giây phải có 800 triệu nhịp."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 10–12"
+ },
+ {
+  "id": "cmp1",
+  "c": 8,
+  "p": 4,
+  "t": "Cùng CPU, ba lớp lệnh tốn 1, 2, 3 nhịp. Bản A có số lệnh từng lớp (2,1,2), B có (4,1,1). Bản nào nhanh hơn?",
+  "o": [
+   "B, nhanh gấp 10/9 lần",
+   "A, vì ít lệnh",
+   "Ngang nhau",
+   "B, nhanh gấp 2 lần"
+  ],
+  "a": 0,
+  "e": "A dùng 2+2+6=10 nhịp, B dùng 4+2+3=9 nhịp.",
+  "ex": "Sáu việc nhẹ có thể xong trước năm việc nặng.",
+  "d": [
+   "A dùng 2+2+6=10 nhịp, B dùng 4+2+3=9 nhịp.",
+   "Đếm lệnh mà bỏ chi phí mỗi lệnh.",
+   "Chênh nhau một nhịp.",
+   "Nhanh gấp đôi đòi B chỉ mất 5 nhịp.",
+   "Đề đủ dữ kiện để chọn «B, nhanh gấp 10/9 lần». A dùng 2+2+6=10 nhịp, B dùng 4+2+3=9 nhịp."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 19–21"
+ },
+ {
+  "id": "cmp2",
+  "c": 8,
+  "p": 4,
+  "t": "4 lệnh tốn 1 nhịp mỗi lệnh, 1 lệnh tốn 2 và 1 lệnh tốn 3. CPI?",
+  "o": [
+   "1,5",
+   "2",
+   "9",
+   "1,8"
+  ],
+  "a": 0,
+  "e": "9 nhịp cho 6 lệnh nên CPI bằng 1,5.",
+  "ex": "Hai lệnh trung bình tiêu tốn 3 nhịp.",
+  "d": [
+   "9 nhịp cho 6 lệnh nên CPI bằng 1,5.",
+   "Đã cho ba lớp trọng số bằng nhau.",
+   "9 là tổng nhịp.",
+   "Đã chia cho 5 thay vì 6.",
+   "Đề đủ dữ kiện để chọn «1,5». 9 nhịp cho 6 lệnh nên CPI bằng 1,5."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 19–21"
+ },
+ {
+  "id": "cmp3",
+  "c": 8,
+  "p": 4,
+  "t": "Cùng số lệnh. A có CPI 2, nhịp 10 ns. B có CPI 1,2, nhịp 20 ns. So sánh hiệu năng?",
+  "o": [
+   "A nhanh gấp 1,2 lần B",
+   "B nhanh gấp 1,2 lần A",
+   "A nhanh gấp đôi",
+   "B nhanh gấp 5/3 lần"
+  ],
+  "a": 0,
+  "e": "A cần 20 ns/lệnh, B cần 24 ns/lệnh. Tốc độ A so với B là 24/20.",
+  "ex": "100 lệnh mất lần lượt 2 và 2,4 µs.",
+  "d": [
+   "A cần 20 ns/lệnh, B cần 24 ns/lệnh. Tốc độ A so với B là 24/20.",
+   "Đảo chiều tỷ số.",
+   "Chỉ so chu kỳ.",
+   "Chỉ so CPI.",
+   "Đề đủ dữ kiện để chọn «A nhanh gấp 1,2 lần B». A cần 20 ns/lệnh, B cần 24 ns/lệnh. Tốc độ A so với B là 24/20."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 19–21"
+ },
+ {
+  "id": "mixcost1",
+  "c": 8,
+  "p": 4,
+  "t": "Bốn lớp lệnh có tỉ lệ số lượng 3:2:2:1 và CPI tương ứng 1,2,3,4. CPI chung?",
+  "o": [
+   "2,125",
+   "2,5",
+   "17",
+   "1,625"
+  ],
+  "a": 0,
+  "e": "Mỗi nhóm tám lệnh dùng 3+4+6+4=17 nhịp. Chia cho 8.",
+  "ex": "Hai nhóm như vậy dùng 34 nhịp cho 16 lệnh.",
+  "d": [
+   "Mỗi nhóm tám lệnh dùng 3+4+6+4=17 nhịp. Chia cho 8.",
+   "Đã bỏ trọng số.",
+   "Đây là tổng của nhóm 8 lệnh.",
+   "Đã cho lớp cuối chi phí bằng 0.",
+   "Đề đủ dữ kiện để chọn «2,125». Mỗi nhóm tám lệnh dùng 3+4+6+4=17 nhịp. Chia cho 8."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+ },
+ {
+  "id": "mixcost2",
+  "c": 8,
+  "p": 3,
+  "t": "Bốn lớp có số lệnh 27,18,18,9 và CPI 2,3,3,2. CPI trung bình?",
+  "o": [
+   "2,5",
+   "2",
+   "3",
+   "180"
+  ],
+  "a": 0,
+  "e": "Tổng 180 nhịp chia cho 72 lệnh.",
+  "ex": "Một nửa số lệnh mất 2 nhịp và nửa còn lại mất 3.",
+  "d": [
+   "Tổng 180 nhịp chia cho 72 lệnh.",
+   "Bỏ nhóm 3 nhịp.",
+   "Bỏ nhóm 2 nhịp.",
+   "Đây là tổng nhịp.",
+   "Đề đủ dữ kiện để chọn «2,5». Tổng 180 nhịp chia cho 72 lệnh."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+ },
+ {
+  "id": "mixcost3",
+  "c": 8,
+  "p": 4,
+  "t": "7 lệnh đầu dùng 13 nhịp. Trình dịch loại hẳn lệnh thứ 8. CPI sau tối ưu?",
+  "o": [
+   "13/7",
+   "13/8",
+   "8/13",
+   "7/13"
+  ],
+  "a": 0,
+  "e": "Lệnh bị xóa không xuất hiện ở mẫu số.",
+  "ex": "Nếu còn thực thi lệnh thứ 8 với chi phí 0, CPI mới là 13/8.",
+  "d": [
+   "Lệnh bị xóa không xuất hiện ở mẫu số.",
+   "Vẫn đếm lệnh đã xóa.",
+   "Vừa đảo tỷ số vừa đếm thừa.",
+   "Là lệnh trên nhịp, tức IPC.",
+   "Đề đủ dữ kiện để chọn «13/7». Lệnh bị xóa không xuất hiện ở mẫu số."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+ },
+ {
+  "id": "mixcost4",
+  "c": 8,
+  "p": 3,
+  "t": "7 lệnh đầu dùng 13 nhịp, lệnh thứ 8 vẫn thực thi với chi phí thêm 0 nhịp. CPI?",
+  "o": [
+   "1,625",
+   "1,857",
+   "13",
+   "0"
+  ],
+  "a": 0,
+  "e": "Tổng 13 nhịp cho 8 lệnh.",
+  "ex": "Nếu loại lệnh khỏi chương trình thì tổng thời gian vẫn vậy nhưng CPI khác.",
+  "d": [
+   "Tổng 13 nhịp cho 8 lệnh.",
+   "13/7 dùng khi thật sự xóa lệnh.",
+   "Chưa chia số lệnh.",
+   "Chỉ lệnh cuối miễn phí.",
+   "Đề đủ dữ kiện để chọn «1,625». Tổng 13 nhịp cho 8 lệnh."
+  ],
+  "ref": "Bài tự soạn · Chapter 8 - Computer Performance.pptx · Slide 22–25"
+ },
+ {
+  "id": "zipcpu1",
+  "c": 8,
+  "p": 4,
+  "t": "CPU 2 GHz chạy 500 phép tính giá 1 nhịp, 150 load/store giá 5 nhịp, 50 nhánh giá 2 nhịp. Mất bao lâu?",
+  "o": [
+   "675 ns",
+   "1350 ns",
+   "350 ns",
+   "625 ns"
+  ],
+  "a": 0,
+  "e": "500 + 750 + 100 = 1350 nhịp. Mỗi nhịp 0,5 ns.",
+  "ex": "Cứ hai nhịp trôi qua một nano giây.",
+  "d": [
+   "500 + 750 + 100 = 1350 nhịp. Mỗi nhịp 0,5 ns.",
+   "Đây là số nhịp.",
+   "Cho mỗi lệnh cùng 1 nhịp.",
+   "Thiếu 100 nhịp của nhánh.",
+   "Đề đủ dữ kiện để chọn «675 ns». 500 + 750 + 100 = 1350 nhịp. Mỗi nhịp 0,5 ns."
+  ],
+  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+ },
+ {
+  "id": "zipcpu2",
+  "c": 8,
+  "p": 4,
+  "t": "Cùng số lệnh. P1 (2 GHz, CPI 1,5), P2 (1,5 GHz, CPI 1), P3 (3 GHz, CPI 2,5). Máy nào nhanh nhất?",
+  "o": [
+   "P2",
+   "P1",
+   "P3",
+   "Bằng nhau"
+  ],
+  "a": 0,
+  "e": "Chia GHz cho CPI, lần lượt được 1,33, 1,5 và 1,2 tỷ lệnh mỗi giây.",
+  "ex": "P2 hoàn thành 1,5 tỷ lệnh trong một giây.",
+  "d": [
+   "Chia GHz cho CPI, lần lượt được 1,33, 1,5 và 1,2 tỷ lệnh mỗi giây.",
+   "P1 nhanh hơn P3 nhưng vẫn thua P2.",
+   "Chỉ nhìn xung cao nhất đã bỏ CPI.",
+   "Tỷ lệ tần số trên CPI khác nhau.",
+   "Đề đủ dữ kiện để chọn «P2». Chia GHz cho CPI, lần lượt được 1,33, 1,5 và 1,2 tỷ lệnh mỗi giây."
+  ],
+  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+ },
+ {
+  "id": "zipcpu3",
+  "c": 8,
+  "p": 4,
+  "t": "Cùng số lệnh, P1 (2 GHz, CPI 1,5) chạy 10 s. P2 (1,5 GHz, CPI 1) mất khoảng bao lâu?",
+  "o": [
+   "8,89 s",
+   "10 s",
+   "11,25 s",
+   "6,67 s"
+  ],
+  "a": 0,
+  "e": "Số lệnh là 10 × 2/1,5 tỷ. Chia cho tốc độ P2 là 1,5 tỷ lệnh/s.",
+  "ex": "P2 làm được nhiều lệnh hơn mỗi giây nên phải dưới 10 s.",
+  "d": [
+   "Số lệnh là 10 × 2/1,5 tỷ. Chia cho tốc độ P2 là 1,5 tỷ lệnh/s.",
+   "Cùng chương trình chưa chắc cùng thời gian.",
+   "Đã đảo tỷ lệ thời gian.",
+   "Chỉ tính thay đổi CPI.",
+   "Đề đủ dữ kiện để chọn «8,89 s». Số lệnh là 10 × 2/1,5 tỷ. Chia cho tốc độ P2 là 1,5 tỷ lệnh/s."
+  ],
+  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+ },
+ {
+  "id": "zipcpu4",
+  "c": 8,
+  "p": 4,
+  "t": "Chạy ba nhóm 500, 200, 100 lệnh. P1 có CPI từng nhóm 1,2,3 và 1,5 GHz. P2 luôn CPI 2 và 2 GHz. Kết luận?",
+  "o": [
+   "Cùng mất 800 ns",
+   "P1 nhanh hơn vì ít nhịp",
+   "P2 nhanh hơn vì GHz cao",
+   "Cùng mất 1600 ns"
+  ],
+  "a": 0,
+  "e": "P1 cần 1200/1,5=800 ns. P2 cần 1600/2=800 ns.",
+  "ex": "Đi ít bước hơn nhưng mỗi bước lâu hơn vẫn có thể tới cùng lúc.",
+  "d": [
+   "P1 cần 1200/1,5=800 ns. P2 cần 1600/2=800 ns.",
+   "Chưa xét nhịp dài hơn.",
+   "P2 cần nhiều nhịp hơn.",
+   "1600 là số chu kỳ P2.",
+   "Đề đủ dữ kiện để chọn «Cùng mất 800 ns». P1 cần 1200/1,5=800 ns. P2 cần 1600/2=800 ns."
+  ],
+  "ref": "Bài tự soạn · IT010_HieuSuat.pptx · Slide 22–25 trong bộ Cuối HK"
+ },
+ {
+  "id": "isaexp1",
+  "c": 10,
+  "p": 4,
+  "t": "Lệnh 12 bit có một hoặc hai địa chỉ 4 bit, cả hai dạng phải tồn tại. Tối đa bao nhiêu mã thao tác một địa chỉ?",
+  "o": [
+   "240",
+   "256",
+   "16",
+   "15"
+  ],
+  "a": 0,
+  "e": "Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 4 bit cho dạng này. 15 tiền tố còn lại mở rộng thêm 4 bit thành 15 × 16 mã.",
+  "ex": "Mỗi nhánh của cây mã còn 16 nhánh con.",
+  "d": [
+   "Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 4 bit cho dạng này. 15 tiền tố còn lại mở rộng thêm 4 bit thành 15 × 16 mã.",
+   "Không còn chỗ cho dạng hai địa chỉ.",
+   "Mới tính một tiền tố mở rộng.",
+   "Chưa nhân 16 hậu tố.",
+   "Đề đủ dữ kiện để chọn «240». Hai địa chỉ chiếm 8 bit. Dành ít nhất một tiền tố 4 bit cho dạng này. 15 tiền tố còn lại mở rộng thêm 4 bit thành 15 × 16 mã."
+  ],
+  "ref": "Bài tự soạn · Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
+ },
+ {
+  "id": "isaexp2",
+  "c": 10,
+  "p": 4,
+  "t": "Lệnh 12 bit có một hoặc hai địa chỉ 4 bit, phải có cả hai dạng. Dùng hết không gian mã. Tổng số thao tác ít nhất?",
+  "o": [
+   "31",
+   "16",
+   "32",
+   "256"
+  ],
+  "a": 0,
+  "e": "Dùng 15 tiền tố cho 15 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ.",
+  "ex": "15+16=31 loại thao tác, mỗi loại còn có các toán hạng khác nhau.",
+  "d": [
+   "Dùng 15 tiền tố cho 15 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ.",
+   "Không còn đủ cả hai dạng khi lấp đầy.",
+   "Đã đếm cả tiền tố dành để mở rộng như lệnh riêng.",
+   "Tất cả một địa chỉ thì thiếu dạng hai địa chỉ.",
+   "Đề đủ dữ kiện để chọn «31». Dùng 15 tiền tố cho 15 lệnh hai địa chỉ, tiền tố cuối mở rộng thành 16 lệnh một địa chỉ."
+  ],
+  "ref": "Bài tự soạn · Chapter 10 - Instruction Set Architecture (ISA).pptx · Slide 31–32"
+ },
+ {
+  "id": "bitops1",
+  "c": 9,
+  "p": 3,
+  "t": "Cộng bốn biến độc lập trong bốn thanh ghi bằng add hai nguồn. Ít nhất cần mấy lệnh add?",
+  "o": [
+   "3",
+   "1",
+   "2",
+   "4"
+  ],
+  "a": 0,
+  "e": "Mỗi phép cộng giảm số kết quả cần gộp đi một.",
+  "ex": "Tính a+b, c+d, rồi cộng hai tổng.",
+  "d": [
+   "Mỗi phép cộng giảm số kết quả cần gộp đi một.",
+   "Một add chỉ nhận hai nguồn.",
+   "Sau hai add vẫn còn hai phần.",
+   "Đã tính thừa một phép gán khi có thể ghi thẳng đích.",
+   "Đề đủ dữ kiện để chọn «3». Mỗi phép cộng giảm số kết quả cần gộp đi một."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+ },
+ {
+  "id": "bitops2",
+  "c": 9,
+  "p": 4,
+  "t": "Để lấy 12 bit thấp bằng AND, mặt nạ 32 bit nào đúng?",
+  "o": [
+   "0x00000FFF",
+   "0xFFFFF000",
+   "0x000000FF",
+   "0x0000FFFF"
+  ],
+  "a": 0,
+  "e": "Mỗi F là bốn bit 1. Ba F thấp giữ 12 bit, các số 0 xóa phần cao.",
+  "ex": "0xABCD AND 0x0FFF ra 0x0BCD.",
+  "d": [
+   "Mỗi F là bốn bit 1. Ba F thấp giữ 12 bit, các số 0 xóa phần cao.",
+   "Giữ nhầm phần cao.",
+   "Chỉ giữ 8 bit.",
+   "Giữ thừa 4 bit.",
+   "Đề đủ dữ kiện để chọn «0x00000FFF». Mỗi F là bốn bit 1. Ba F thấp giữ 12 bit, các số 0 xóa phần cao."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+ },
+ {
+  "id": "bitops3",
+  "c": 9,
+  "p": 3,
+  "t": "XOR một word MIPS32 với giá trị nào để đảo toàn bộ bit?",
+  "o": [
+   "0xFFFFFFFF",
+   "0",
+   "1",
+   "0x0000FFFF"
+  ],
+  "a": 0,
+  "e": "Một bit XOR 1 sẽ đảo, XOR 0 giữ nguyên.",
+  "ex": "0101 XOR 1111 ra 1010 trên bốn bit.",
+  "d": [
+   "Một bit XOR 1 sẽ đảo, XOR 0 giữ nguyên.",
+   "Giữ nguyên cả word.",
+   "Chỉ đảo bit thấp nhất.",
+   "Chỉ đảo nửa thấp.",
+   "Đề đủ dữ kiện để chọn «0xFFFFFFFF». Một bit XOR 1 sẽ đảo, XOR 0 giữ nguyên."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+ },
+ {
+  "id": "bitops4",
+  "c": 9,
+  "p": 4,
+  "t": "Sau lui $t0, 0xAAAA rồi ori $t0, $t0, 0xF0F0, giá trị $t0 là gì?",
+  "o": [
+   "0xAAAAF0F0",
+   "0xF0F0AAAA",
+   "0xAAAA0000",
+   "0x0000F0F0"
+  ],
+  "a": 0,
+  "e": "lui đặt nửa cao, ori lấy OR với hằng được thêm 0 phía trên.",
+  "ex": "Ghép hai cụm 16 bit thành một word.",
+  "d": [
+   "lui đặt nửa cao, ori lấy OR với hằng được thêm 0 phía trên.",
+   "Đã đổi vị trí hai nửa.",
+   "Mới chạy lui.",
+   "Làm mất nửa cao khi OR với 0, trong khi OR 0 phải giữ nguyên.",
+   "Đề đủ dữ kiện để chọn «0xAAAAF0F0». lui đặt nửa cao, ori lấy OR với hằng được thêm 0 phía trên."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.1 - MIPS Introduction.pptx · Slide 34, 41–45"
+ },
+ {
+  "id": "loops1",
+  "c": 9,
+  "p": 4,
+  "t": "Không delay slot. beq $s1, $s2, Exit rồi add $s0, $zero, $zero ngay trước nhãn Exit. Khi nào lệnh add đặt $s0 về 0?",
+  "o": [
+   "Khi $s1 khác $s2",
+   "Khi hai giá trị bằng nhau",
+   "Luôn luôn",
+   "Không bao giờ"
+  ],
+  "a": 0,
+  "e": "beq khi bằng nhau sẽ bỏ qua add. Khác nhau mới đi tiếp xuống add.",
+  "ex": "Nếu hai nguồn là 2 và 3, add tính 0+0.",
+  "d": [
+   "beq khi bằng nhau sẽ bỏ qua add. Khác nhau mới đi tiếp xuống add.",
+   "Nhánh đúng sẽ bỏ qua lệnh gán.",
+   "Hai nguồn bằng nhau là phản ví dụ.",
+   "Hai nguồn khác nhau là phản ví dụ.",
+   "Đề đủ dữ kiện để chọn «Khi $s1 khác $s2». beq khi bằng nhau sẽ bỏ qua add. Khác nhau mới đi tiếp xuống add."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops2",
+  "c": 9,
+  "p": 3,
+  "t": "Bắt đầu với a=3. Vòng lặp cho i từ 0 đến 9, mỗi lượt cộng 5 vào a. Kết quả?",
+  "o": [
+   "53",
+   "50",
+   "48",
+   "58"
+  ],
+  "a": 0,
+  "e": "Mười lượt thêm 50 vào giá trị gốc 3.",
+  "ex": "Lập bảng giá trị 3, 8, 13,…, 53.",
+  "d": [
+   "Mười lượt thêm 50 vào giá trị gốc 3.",
+   "Quên giá trị đầu.",
+   "Chạy thiếu một lượt.",
+   "Chạy thừa một lượt.",
+   "Đề đủ dữ kiện để chọn «53». Mười lượt thêm 50 vào giá trị gốc 3."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops3",
+  "c": 9,
+  "p": 4,
+  "t": "Mảng 40 word MIPS32 bắt đầu ở địa chỉ 1000. A[39] bắt đầu tại đâu?",
+  "o": [
+   "1156",
+   "1160",
+   "1039",
+   "1159"
+  ],
+  "a": 0,
+  "e": "Mỗi word chiếm 4 byte, lấy 1000 + 39 × 4.",
+  "ex": "Phần tử cuối chiếm byte 1156 đến 1159.",
+  "d": [
+   "Mỗi word chiếm 4 byte, lấy 1000 + 39 × 4.",
+   "Đây là ngay sau mảng.",
+   "Đã coi word là byte.",
+   "Đây là byte cuối chứ không phải byte đầu.",
+   "Đề đủ dữ kiện để chọn «1156». Mỗi word chiếm 4 byte, lấy 1000 + 39 × 4."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops4",
+  "c": 9,
+  "p": 4,
+  "t": "$t1=20, $t2=10. Loop cộng 10 vào $t2, giảm $t1 một đơn vị rồi beq $t1, $zero, Loop. Không delay slot. Cuối cùng $t2 bằng?",
+  "o": [
+   "20",
+   "210",
+   "10",
+   "200"
+  ],
+  "a": 0,
+  "e": "Sau một lượt, $t1=19 khác 0 nên beq không quay lại.",
+  "ex": "Đổi beq thành bne mới có 20 lượt.",
+  "d": [
+   "Sau một lượt, $t1=19 khác 0 nên beq không quay lại.",
+   "Đã đọc nhầm beq thành bne.",
+   "Bỏ mất lượt đầu.",
+   "Đếm sai số lượt và quên giá trị gốc.",
+   "Đề đủ dữ kiện để chọn «20». Sau một lượt, $t1=19 khác 0 nên beq không quay lại."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops5",
+  "c": 9,
+  "p": 4,
+  "t": "Bắt đầu i=0, tổng=0. Mỗi vòng cộng i vào tổng rồi tăng i, lặp nếu i khác 4. Tổng cuối?",
+  "o": [
+   "6",
+   "10",
+   "4",
+   "3"
+  ],
+  "a": 0,
+  "e": "Cộng 0+1+2+3 rồi thoát khi i tăng đến 4.",
+  "ex": "Tính tiền bốn món giá 0, 1, 2, 3.",
+  "d": [
+   "Cộng 0+1+2+3 rồi thoát khi i tăng đến 4.",
+   "Đã cộng luôn 4.",
+   "Đây là biến đếm lúc thoát.",
+   "Đây là số hạng cuối.",
+   "Đề đủ dữ kiện để chọn «6». Cộng 0+1+2+3 rồi thoát khi i tăng đến 4."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops6",
+  "c": 9,
+  "p": 4,
+  "t": "Chạy 3 lệnh khởi tạo, sau đó 4 lượt mỗi lượt gồm add, addi, bne. Số lệnh động khi bỏ qua delay slot?",
+  "o": [
+   "15",
+   "6",
+   "12",
+   "14"
+  ],
+  "a": 0,
+  "e": "3 + 4 × 3 = 15. Nhánh cuối không quay lại nhưng vẫn chạy.",
+  "ex": "Đếm từng lần CPU thực hiện lệnh.",
+  "d": [
+   "3 + 4 × 3 = 15. Nhánh cuối không quay lại nhưng vẫn chạy.",
+   "Đây là số dòng mã tĩnh.",
+   "Bỏ khởi tạo.",
+   "Quên lần kiểm tra cuối.",
+   "Đề đủ dữ kiện để chọn «15». 3 + 4 × 3 = 15. Nhánh cuối không quay lại nhưng vẫn chạy."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops7",
+  "c": 9,
+  "p": 4,
+  "t": "Chương trình chạy 11 lệnh một nhịp và 4 lệnh bne bốn nhịp. CPI bao nhiêu?",
+  "o": [
+   "1,8",
+   "2,5",
+   "1,4",
+   "27"
+  ],
+  "a": 0,
+  "e": "11 + 4 × 4 = 27 chu kỳ cho 15 lệnh.",
+  "ex": "Ba lần chạy cùng dữ kiện tốn 81 nhịp cho 45 lệnh.",
+  "d": [
+   "11 + 4 × 4 = 27 chu kỳ cho 15 lệnh.",
+   "Hai lớp không xuất hiện đều nhau.",
+   "1,4 chỉ cho 21 nhịp.",
+   "Đây là tổng chu kỳ.",
+   "Đề đủ dữ kiện để chọn «1,8». 11 + 4 × 4 = 27 chu kỳ cho 15 lệnh."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops8",
+  "c": 9,
+  "p": 4,
+  "t": "Con trỏ bắt đầu tại base+10, mỗi lượt giảm 1 rồi bne so với base để quay lại. Có bao lần chạy bne và bao lần lấy nhánh?",
+  "o": [
+   "10 lần chạy, 9 lần lấy",
+   "9 lần chạy, 9 lần lấy",
+   "10 lần chạy, 10 lần lấy",
+   "11 lần chạy, 10 lần lấy"
+  ],
+  "a": 0,
+  "e": "Sau khi giảm, độ dời lần lượt là 9, 8,…, 0. Chỉ 0 không thỏa.",
+  "ex": "Kiểm tra lần cuối vẫn tiêu tốn tài nguyên.",
+  "d": [
+   "Sau khi giảm, độ dời lần lượt là 9, 8,…, 0. Chỉ 0 không thỏa.",
+   "Thiếu lần kiểm tra cuối.",
+   "Nếu vẫn lấy lần thứ mười thì chưa thoát.",
+   "Đã kiểm tra thêm trước khi vào thân vòng.",
+   "Đề đủ dữ kiện để chọn «10 lần chạy, 9 lần lấy». Sau khi giảm, độ dời lần lượt là 9, 8,…, 0. Chỉ 0 không thỏa."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops9",
+  "c": 9,
+  "p": 4,
+  "t": "Hai lệnh khởi tạo, sau đó 10 lượt có ulw, add, addi, bne. Quy ước mỗi dòng là một lệnh, không delay slot. Tổng số lệnh?",
+  "o": [
+   "42",
+   "40",
+   "41",
+   "6"
+  ],
+  "a": 0,
+  "e": "Hai lệnh ngoài vòng cộng với 4 × 10 trong vòng.",
+  "ex": "Nếu dịch giả lệnh thành nhiều lệnh thật, phải đếm lại theo mã máy.",
+  "d": [
+   "Hai lệnh ngoài vòng cộng với 4 × 10 trong vòng.",
+   "Quên phần đầu.",
+   "Bỏ lần bne cuối.",
+   "Chỉ đếm số dòng tĩnh.",
+   "Đề đủ dữ kiện để chọn «42». Hai lệnh ngoài vòng cộng với 4 × 10 trong vòng."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "loops10",
+  "c": 9,
+  "p": 4,
+  "t": "Mười lần đọc word không căn hàng, địa chỉ bắt đầu từ base+10 lùi từng byte tới base+1. Có bao nhiêu byte khác nhau được đọc?",
+  "o": [
+   "13",
+   "40",
+   "10",
+   "12"
+  ],
+  "a": 0,
+  "e": "Lần đầu đọc 4 byte, mỗi lần lùi chỉ bổ sung 1 byte mới. Tổng 4+9=13.",
+  "ex": "Hợp các đoạn bao phủ từ độ dời 1 tới 13.",
+  "d": [
+   "Lần đầu đọc 4 byte, mỗi lần lùi chỉ bổ sung 1 byte mới. Tổng 4+9=13.",
+   "Đã đếm cả các byte trùng.",
+   "Đây là số vị trí bắt đầu.",
+   "Trừ hai đầu mút mà chưa cộng 1.",
+   "Đề đủ dữ kiện để chọn «13». Lần đầu đọc 4 byte, mỗi lần lùi chỉ bổ sung 1 byte mới. Tổng 4+9=13."
+  ],
+  "ref": "Bài tự soạn · Chapter 9.2 - MIPS II - More Instructions.pptx · Slide 26–40"
+ },
+ {
+  "id": "stages1",
+  "c": 12,
+  "p": 4,
+  "t": "Bốn lệnh độc lập, datapath đơn chu kỳ 100 MHz so với pipeline 5 tầng rỗng 500 MHz không stall. Thời gian tương ứng?",
+  "o": [
+   "40 ns và 16 ns",
+   "40 ns và 8 ns",
+   "4 ns và 8 ns",
+   "40 ns và 40 ns"
+  ],
+  "a": 0,
+  "e": "Đơn chu kỳ cần 4 × 10 ns. Pipeline cần (5+4−1) × 2 ns.",
+  "ex": "Lệnh đầu pipeline xong ở 10 ns, ba lệnh tiếp thêm 6 ns.",
+  "d": [
+   "Đơn chu kỳ cần 4 × 10 ns. Pipeline cần (5+4−1) × 2 ns.",
+   "Quên làm đầy.",
+   "Đây là số nhịp chưa đổi thời gian.",
+   "Giả sử pipeline không chồng lấp.",
+   "Đề đủ dữ kiện để chọn «40 ns và 16 ns». Đơn chu kỳ cần 4 × 10 ns. Pipeline cần (5+4−1) × 2 ns."
+  ],
+  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+ },
+ {
+  "id": "stages2",
+  "c": 12,
+  "p": 3,
+  "t": "IF lấy mã lệnh và MEM đọc dữ liệu cùng lúc qua một bộ nhớ chỉ có một cổng. Đây là gì?",
+  "o": [
+   "Xung đột cấu trúc",
+   "RAW",
+   "Xung đột điều khiển",
+   "Hiện tượng tràn số"
+  ],
+  "a": 0,
+  "e": "Hai yêu cầu cùng cần một tài nguyên không đủ cổng.",
+  "ex": "Một cửa phục vụ hai người trong cùng một lượt.",
+  "d": [
+   "Hai yêu cầu cùng cần một tài nguyên không đủ cổng.",
+   "Không hề yêu cầu kết quả của lệnh trước.",
+   "Không có quyết định rẽ nhánh.",
+   "Chưa thực hiện số học nào.",
+   "Đề đủ dữ kiện để chọn «Xung đột cấu trúc». Hai yêu cầu cùng cần một tài nguyên không đủ cổng."
+  ],
+  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+ },
+ {
+  "id": "stages3",
+  "c": 12,
+  "p": 4,
+  "t": "5 lệnh qua 5 tầng, lệnh 2 dùng ngay kết quả ALU của lệnh 1. Không forwarding, ghi WB nửa đầu và đọc ID nửa sau cùng nhịp, không nguy cơ khác. Cần mấy nhịp để đi hết 5 tầng?",
+  "o": [
+   "11",
+   "9",
+   "10",
+   "12"
+  ],
+  "a": 0,
+  "e": "ID của lệnh 2 đáng lẽ ở nhịp 3, phải đợi WB nhịp 5. Thêm 2 vào 9 nhịp lý tưởng.",
+  "ex": "Nhịp 5 vừa ghi xong đã có thể đọc.",
+  "d": [
+   "ID của lệnh 2 đáng lẽ ở nhịp 3, phải đợi WB nhịp 5. Thêm 2 vào 9 nhịp lý tưởng.",
+   "9 chưa đợi dữ liệu.",
+   "10 chỉ chờ một nhịp.",
+   "12 giả định phải đợi tới nhịp sau WB.",
+   "Đề đủ dữ kiện để chọn «11». ID của lệnh 2 đáng lẽ ở nhịp 3, phải đợi WB nhịp 5. Thêm 2 vào 9 nhịp lý tưởng."
+  ],
+  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+ },
+ {
+  "id": "stages4",
+  "c": 12,
+  "p": 4,
+  "t": "Pipeline rỗng 5 tầng có forwarding từ EX/MEM tới EX. 5 lệnh, chỉ có một phụ thuộc ALU sang ALU liền sau. Cần bao nhiêu nhịp?",
+  "o": [
+   "9",
+   "10",
+   "11",
+   "25"
+  ],
+  "a": 0,
+  "e": "Kết quả ALU có thể chuyển tới EX của lệnh kế mà không stall. 5+5−1=9.",
+  "ex": "Hai bàn tính chuyển giấy trực tiếp cho nhau.",
+  "d": [
+   "Kết quả ALU có thể chuyển tới EX của lệnh kế mà không stall. 5+5−1=9.",
+   "Một nhịp chờ thường gặp với load-use.",
+   "Hai nhịp là mô hình không chuyển tiếp đang xét.",
+   "Không hề cho lệnh chồng lấp.",
+   "Đề đủ dữ kiện để chọn «9». Kết quả ALU có thể chuyển tới EX của lệnh kế mà không stall. 5+5−1=9."
+  ],
+  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+ },
+ {
+  "id": "stages5",
+  "c": 12,
+  "p": 4,
+  "t": "Pipeline MIPS 5 tầng chuẩn có forwarding. 5 lệnh, duy nhất một lw ngay trước add dùng kết quả vừa nạp. Dữ liệu chỉ sẵn cuối MEM. Tổng số nhịp?",
+  "o": [
+   "10",
+   "9",
+   "11",
+   "25"
+  ],
+  "a": 0,
+  "e": "Load-use cần chờ một nhịp để dữ liệu tới EX. 9+1=10.",
+  "ex": "Lệnh add cần dữ liệu đầu nhịp mà RAM chỉ trả cuối nhịp.",
+  "d": [
+   "Load-use cần chờ một nhịp để dữ liệu tới EX. 9+1=10.",
+   "Bỏ qua lần chờ.",
+   "Thừa một nhịp khi có forwarding đầy đủ.",
+   "Đây là chạy nối tiếp.",
+   "Đề đủ dữ kiện để chọn «10». Load-use cần chờ một nhịp để dữ liệu tới EX. 9+1=10."
+  ],
+  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+ },
+ {
+  "id": "stages6",
+  "c": 12,
+  "p": 4,
+  "t": "Khởi tạo bộ đếm 10 bằng 1 lệnh. Mỗi vòng giảm và bne cho đến khi 0 rồi chạy thêm 1 lệnh. Pipeline 5 tầng, chỉ tính số nhịp lý tưởng trước mọi phạt nhánh. Cần bao nhiêu?",
+  "o": [
+   "26",
+   "22",
+   "24",
+   "25"
+  ],
+  "a": 0,
+  "e": "1+10 × 2+1=22 lệnh. Thêm 4 nhịp làm đầy.",
+  "ex": "Chi phí chờ thực tế sẽ cộng sau khi biết cách xử lý nhánh.",
+  "d": [
+   "1+10 × 2+1=22 lệnh. Thêm 4 nhịp làm đầy.",
+   "Thiếu làm đầy.",
+   "Bỏ hai lệnh ngoài vòng.",
+   "Thiếu một lần kiểm tra hoặc một lệnh ngoài vòng.",
+   "Đề đủ dữ kiện để chọn «26». 1+10 × 2+1=22 lệnh. Thêm 4 nhịp làm đầy."
+  ],
+  "ref": "Bài tự soạn · Chapter 12 - Pipelining.pptx · Slide 46, 53, 63–70, 88"
+ },
+ {
+  "id": "trace1",
+  "c": 13,
+  "p": 4,
+  "t": "Cache trực tiếp 32 byte, block 8 byte, địa chỉ byte 32 bit. Số bit tag, index, offset lần lượt?",
+  "o": [
+   "27, 2, 3",
+   "27, 3, 2",
+   "24, 5, 3",
+   "29, 0, 3"
+  ],
+  "a": 0,
+  "e": "Có 4 dòng nên cần 2 bit index. 8 byte trong block cần 3 bit offset. Tag còn 27 bit.",
+  "ex": "Địa chỉ 36 có tag 1, dòng 0, offset 4.",
+  "d": [
+   "Có 4 dòng nên cần 2 bit index. 8 byte trong block cần 3 bit offset. Tag còn 27 bit.",
+   "Đảo số bit dòng và độ dời.",
+   "Dùng số byte cache thay vì số dòng.",
+   "Coi như ánh xạ đầy đủ.",
+   "Đề đủ dữ kiện để chọn «27, 2, 3». Có 4 dòng nên cần 2 bit index. 8 byte trong block cần 3 bit offset. Tag còn 27 bit."
+  ],
+  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+ },
+ {
+  "id": "trace2",
+  "c": 13,
+  "p": 4,
+  "t": "Cache trực tiếp 4 dòng, block 8 byte, đầu tiên rỗng. Đọc địa chỉ byte 4 rồi 0. Kết quả?",
+  "o": [
+   "Miss rồi hit",
+   "Hai miss",
+   "Hai hit",
+   "Hit rồi miss"
+  ],
+  "a": 0,
+  "e": "Cả hai ở block 0, lần đọc đầu kéo luôn các byte 0–7 vào cache.",
+  "ex": "Đọc một trang sách rồi đọc lại dòng phía trên cùng trang.",
+  "d": [
+   "Cả hai ở block 0, lần đọc đầu kéo luôn các byte 0–7 vào cache.",
+   "Hai địa chỉ khác nhau vẫn có thể chung block.",
+   "Cache rỗng nên lần đầu phải miss.",
+   "Sau lần đầu block vẫn còn.",
+   "Đề đủ dữ kiện để chọn «Miss rồi hit». Cả hai ở block 0, lần đọc đầu kéo luôn các byte 0–7 vào cache."
+  ],
+  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+ },
+ {
+  "id": "trace3",
+  "c": 13,
+  "p": 4,
+  "t": "Cache trực tiếp 4 dòng, block 8 byte, lúc đầu rỗng. Đọc 4, 0, 8, 12, 36, 0, 4 theo địa chỉ byte. Có bao nhiêu hit?",
+  "o": [
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "a": 0,
+  "e": "Dãy block là 0,0,1,1,4,0,0. Kết quả M H M H M M H. Block 4 đẩy block 0 khỏi dòng 0.",
+  "ex": "Đọc lại 0 sau 36 phải nạp lại cả block.",
+  "d": [
+   "Dãy block là 0,0,1,1,4,0,0. Kết quả M H M H M M H. Block 4 đẩy block 0 khỏi dòng 0.",
+   "Bỏ sót hit ở lần cuối.",
+   "Đếm nhầm bốn miss thành hit.",
+   "Bỏ cả hai lần thay nhau ở dòng 0.",
+   "Đề đủ dữ kiện để chọn «3». Dãy block là 0,0,1,1,4,0,0. Kết quả M H M H M M H. Block 4 đẩy block 0 khỏi dòng 0."
+  ],
+  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+ },
+ {
+  "id": "trace4",
+  "c": 13,
+  "p": 4,
+  "t": "Với cache trực tiếp 4 dòng và block 8 byte, hai địa chỉ byte 4 và 36 liên tục đẩy nhau dù còn dòng trống. Miss sau lần đầu thuộc loại nào?",
+  "o": [
+   "Conflict miss",
+   "Cold miss",
+   "Chỉ do thiếu tổng dung lượng",
+   "Page fault"
+  ],
+  "a": 0,
+  "e": "Hai block 0 và 4 cùng vào dòng 0. Những dòng khác không thể chứa chúng theo quy tắc ánh xạ.",
+  "ex": "Cho phép hai đường trong cùng tập có thể giữ cả hai.",
+  "d": [
+   "Hai block 0 và 4 cùng vào dòng 0. Những dòng khác không thể chứa chúng theo quy tắc ánh xạ.",
+   "Cold chỉ nói lần gặp block đầu tiên.",
+   "Cache có thể chứa bốn block nhưng chỉ cần hai.",
+   "Không liên quan trang vắng mặt trong RAM.",
+   "Đề đủ dữ kiện để chọn «Conflict miss». Hai block 0 và 4 cùng vào dòng 0. Những dòng khác không thể chứa chúng theo quy tắc ánh xạ."
+  ],
+  "ref": "Bài tự soạn · Chapter 13.1 - Cache Part I.pptx · Slide 56–64"
+ },
+ {
+  "id": "addr1",
+  "c": 1,
+  "p": 4,
+  "t": "Máy dùng 20 bit địa chỉ, mỗi mã chỉ một ô nhớ. Có bao nhiêu ô?",
+  "o": [
+   "1 048 576",
+   "20",
+   "1024",
+   "1 048 575"
+  ],
+  "a": 0,
+  "e": "Mỗi bit có hai lựa chọn độc lập, nên có 2²⁰ mã.",
+  "ex": "Mã nhỏ nhất là 0 và lớn nhất là 1 048 575.",
+  "d": [
+   "Mỗi bit có hai lựa chọn độc lập, nên có 2²⁰ mã.",
+   "20 là độ rộng.",
+   "Mới dùng 10 bit.",
+   "Đây là địa chỉ lớn nhất, chưa tính ô 0.",
+   "Đề đủ dữ kiện để chọn «1 048 576». Mỗi bit có hai lựa chọn độc lập, nên có 2²⁰ mã."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26"
+ },
+ {
+  "id": "addr2",
+  "c": 1,
+  "p": 3,
+  "t": "Viết đầy đủ địa chỉ 20 bit bằng hex cần mấy chữ số?",
+  "o": [
+   "5",
+   "4",
+   "8",
+   "20"
+  ],
+  "a": 0,
+  "e": "Mỗi chữ số hex thay được bốn bit. 20/4=5.",
+  "ex": "Địa chỉ cao nhất là FFFFF.",
+  "d": [
+   "Mỗi chữ số hex thay được bốn bit. 20/4=5.",
+   "Bốn chữ số chỉ đủ 16 bit.",
+   "Tám chữ số đủ 32 bit.",
+   "Đây là số chữ số nếu viết nhị phân.",
+   "Đề đủ dữ kiện để chọn «5». Mỗi chữ số hex thay được bốn bit. 20/4=5."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26"
+ },
+ {
+  "id": "addr3",
+  "c": 1,
+  "p": 4,
+  "t": "Đánh địa chỉ từ 0. Ô thứ 256, tính ô đầu là thứ nhất, có địa chỉ hex nào?",
+  "o": [
+   "0xFF",
+   "0x100",
+   "0xFE",
+   "0x256"
+  ],
+  "a": 0,
+  "e": "Số thứ tự 256 tương ứng chỉ số 255. 15 × 16+15=255.",
+  "ex": "Ô thứ nhất ở 0, ô thứ hai ở 1.",
+  "d": [
+   "Số thứ tự 256 tương ứng chỉ số 255. 15 × 16+15=255.",
+   "Đây là ô thứ 257.",
+   "Đây là ô thứ 255.",
+   "Đã ghép chữ số thập phân với tiền tố hex.",
+   "Đề đủ dữ kiện để chọn «0xFF». Số thứ tự 256 tương ứng chỉ số 255. 15 × 16+15=255."
+  ],
+  "ref": "Bài tự soạn · Chuong_1_Cac_he_thong_so_dem.pdf · Trang 26"
+ },
+ {
+  "id": "gray1",
+  "c": 1,
+  "p": 3,
+  "t": "Từ Gray phản xạ chuẩn n bit, tạo dãy n+1 bit thế nào?",
+  "o": [
+   "Thêm 0 trước dãy gốc và thêm 1 trước dãy đảo thứ tự, rồi ghép",
+   "Lặp nguyên hai nửa giống nhau",
+   "Đếm nhị phân tự nhiên",
+   "Chỉ đảo mọi bit của dãy cũ"
+  ],
+  "a": 0,
+  "e": "Hai mã ở chỗ nối chỉ khác tiền tố mới. Trong mỗi nửa, quan hệ kề vẫn giữ.",
+  "ex": "Từ 0,1 tạo 00,01,11,10.",
+  "d": [
+   "Hai mã ở chỗ nối chỉ khác tiền tố mới. Trong mỗi nửa, quan hệ kề vẫn giữ.",
+   "Tại chỗ nối có thể đổi nhiều bit.",
+   "01 sang 10 đổi hai bit.",
+   "Không tăng độ dài mã.",
+   "Đề đủ dữ kiện để chọn «Thêm 0 trước dãy gốc và thêm 1 trước dãy đảo thứ tự, rồi ghép». Hai mã ở chỗ nối chỉ khác tiền tố mới. Trong mỗi nửa, quan hệ kề vẫn giữ."
+  ],
+  "ref": "Bài tự soạn · Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
+ },
+ {
+  "id": "gray2",
+  "c": 1,
+  "p": 2,
+  "t": "Mã Excess-3 của chữ số thập phân 6 là gì?",
+  "o": [
+   "1001",
+   "0110",
+   "0011",
+   "1100"
+  ],
+  "a": 0,
+  "e": "Cộng 3 trước khi viết nhị phân 4 bit. 6+3=9.",
+  "ex": "Đảo 1001 được 0110, là mã Excess-3 của 3, phần bù 9 của 6.",
+  "d": [
+   "Cộng 3 trước khi viết nhị phân 4 bit. 6+3=9.",
+   "Đây là BCD 8421 của 6.",
+   "Đây là Excess-3 của 0.",
+   "Đây là Excess-3 của 9.",
+   "Đề đủ dữ kiện để chọn «1001». Cộng 3 trước khi viết nhị phân 4 bit. 6+3=9."
+  ],
+  "ref": "Bài tự soạn · Chapter 1.2 - Number systems and Codes.pptx · Slide 55–57"
  }
 ];

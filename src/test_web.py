@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as p:
     t.click('nav [data-go=report]');assert '1 câu đã lưu' in t.inner_text('main')
     t.click('nav [data-go=exam]');t.click('[data-exam="45"]');assert t.evaluate('run.ids.length===45 && new Set(run.ids).size===45')
     t.click('[data-a="0"]');t.click('[data-a="1"]');assert not t.locator('#feedback').count()
-    t.evaluate('run.end=Date.now()-1;tick()');assert 'Đã hết giờ' in t.inner_text('main')
+    t.click('nav [data-go=home]');t.evaluate('db.run.end=Date.now()-1;save()');t.reload();assert 'Đã hết giờ' in t.inner_text('main')
     t.click('[data-index="0"]');assert t.locator('#feedback').count()==1
     t.click('nav [data-go=exam]');t.click('[data-term="0"]');t.click('[data-exam="30"]');assert t.evaluate('run.ids.length===30 && run.ids.every(id=>byId.get(id).c<=6)')
     t.evaluate('run.ids.forEach((id,i)=>run.answers[i]=byId.get(id).a)');t.click('[data-act=finish]');assert '30/30' in t.inner_text('main')

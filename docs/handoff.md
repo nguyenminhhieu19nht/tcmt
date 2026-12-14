@@ -1,0 +1,28 @@
+# Bàn giao TCMT 1.1
+
+Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản công khai [ở đây](https://nguyenminhhieu19nht.github.io/tcmt/). Trên máy tác giả, repo là thư mục con `tcmt` ngay dưới thư mục môn học. Chạy lệnh dưới đây từ gốc repo. Chỉ `tcmt` là repo.
+
+## Nhật ký và phạm vi
+
+- Phiên cũ để lại bộ đọc DOCX và dữ liệu cục bộ. Đã kiểm kê 17 DOCX trong bộ 502044 và 6 DOCX tiếng Việt. 8 bản tiếng Anh giữa kỳ trong OTGKLTTN trùng byte với bộ 502044. Các bản chuyển ngữ theo nhóm số câu tương ứng được đại diện bằng bộ 6 chương, chưa chứng nhận tương đương từng chữ. RAR chính có 17 DOCX và 22 PPTX trùng tên bản giải nén. RAR phần mềm có hướng dẫn và ứng dụng. Đã xem danh mục và nội dung chọn lọc của hai ZIP học kỳ.
+- Bản 1.0 có 358 mục. Bản 1.1 bổ sung 45 bài về CPI, mã lệnh, vòng lặp, pipeline, cache và hệ đếm. Có 244 mục cuối kỳ, 159 mục giữa kỳ. 179 mục theo bộ Word cuối kỳ, 153 mục theo sáu chương và 71 bài bổ sung. Có 401 chuỗi đề khác nhau vì ba mục Boole cùng hỏi A+AB. Bộ đề lọc trùng chuỗi. Điểm ưu tiên do người biên soạn đặt. Các slide có bài tự luận, hình vẽ và tham chiếu sách chưa chuyển hết thành câu trắc nghiệm.
+- Không đưa bài làm, kho nén, tệp gốc, dữ liệu nhập tạm hay định danh tải về lên GitHub. Loại nhóm PDF có dấu tài khoản. Không công bố rằng mọi tài liệu đã được chuyển hết. Chương 14 dùng câu về bộ nhớ ảo từ Word 13 và bài bổ trợ. Không tìm thấy bộ slide chương 14 riêng trong 502044.
+- MIPS nhảy từ 3 tới 5. Giữ nguyên số. Câu 12 còn `lw sp)` nên chấm X. Pipeline câu 5 làm rõ khoảng cách hoàn tất 2 ns khác độ trễ 10 ns. Boole 16, cổng 5/9/10/12/19 thay lựa chọn tên biến bằng giá trị không trùng nghĩa. Boole 37 nêu rõ phủ định tích. Boole 39 dùng A+AB=A.
+
+## Tệp và kiểm thử
+
+`app.js` quản lý phiên, trộn lựa chọn bằng chỉ số gốc, lưu `tcmt.502044.v1`. Không tái sử dụng ID cũ cho kiến thức mới. `labs.js` chứa mô phỏng, `art.js` vẽ SVG. `index.html` nạp tuần tự các script thường để chạy cả với file URL. `bank.js` đủ để chạy trên máy mới. Nếu có các DOCX được phép dùng, Python 3 với python-docx có thể tạo lại `src/docs.json` bị bỏ qua bởi Git.
+
+```powershell
+python -X utf8 src/import_docs.py ..
+python -X utf8 src/build.py
+python -X utf8 src/pack.py
+python -X utf8 src/test_web.py TCMT-offline.zip
+python -X utf8 src/test_web.py https://nguyenminhhieu19nht.github.io/tcmt/
+```
+
+Hai lệnh đầu chỉ dùng với tài liệu cục bộ. `src/extra.txt` dùng tiêu đề nhóm `# mã chương nguồn`, mỗi dòng đặt đáp án đúng đầu tiên, sau đó ba đáp án sai, lời giải, ví dụ và ba phản hồi theo thứ tự. Các tệp cuối kỳ khác theo khóa Word. Kiểm tra `git diff --stat` và so lựa chọn sau khi biên tập. Script kiểm thử cần Python Playwright và Edge. Đã chạy trên Edge với ZIP giải nén khi tắt mạng, làm nhanh, tiếp tục sau tải lại, lưu câu, đổi đáp án, hết giờ sau đóng trang, nộp đủ điểm, mạch AND, vòng lặp và lưu/đọc word MIPS, đổi theme. Đã dựng 403 màn hình ôn ở 390 px và kiểm tra nội dung HTML của 2.015 phản hồi. Các kiểm thử kiểm tra hiển thị và luồng, việc thẩm định học thuật vẫn cần đọc đề và tự giải.
+
+## Tiếp tục
+
+> Mở repo tcmt, đọc docs/handoff.md và docs/guide.md. Kiểm tra git status. Đối chiếu từng bài còn lại trong slide với bank.js, đặc biệt hình Karnaugh, nhánh pipeline và bài bổ trợ chương 14. Chỉ dùng nguồn sạch, giữ số câu, không ghi đè tiến độ. Ghi lại các quyết định sửa đáp án, dựng lại ZIP, kiểm thử trên Edge rồi phát hành bản mới nếu được yêu cầu.
