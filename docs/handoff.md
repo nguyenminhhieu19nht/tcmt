@@ -4,6 +4,8 @@ Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản cô
 
 ## Nhật ký và phạm vi
 
+- 1.4.1 bổ sung nhóm truy cập cho sự kiện tự nguyện và phản hồi. Kiểm thử tự động trên web công khai nên chọn từ chối thống kê. Khi cần kiểm tra thống kê, dùng dữ liệu tạm trên máy quản lý hoặc liên kết agent riêng. Phân loại theo nhãn trình duyệt và phiên tab. WebDriver chưa được gắn nhãn vào nhóm tự động khác. Không suy diễn nguồn cho các lượt lịch sử. Đã kiểm tra chuyển đổi dữ liệu cũ, từng nhóm, tổng nội bộ, lọc phản hồi và xuất JSON trên dữ liệu thử.
+
 - Mục Ôn cấp tốc mở qua `#sprint` và `sprint.js` nạp trước `app.js`. Mỗi nhóm chứa 5 mã cốt lõi, 2 mã luyện thêm và mã đề riêng. `sprintDays` ghi chỉ số kết thúc cộng dồn của từng ngày. `db.days` lưu độ dài lịch, `db.log` dùng chung theo mã, `run.sprint.term` xác định kỳ của lượt luyện và đề. Trang quản lý nhận mục này trong nhóm `home`. Thêm `sprint.js` vào ZIP. Khi sửa nhóm, giữ ánh xạ mã cho các bài thi đã lưu để `sprintTopic` tra được chủ đề.
 - `shortLists` chọn vị trí câu trong nhóm, đánh số từ 1. Lịch 1 và 2 ngày dùng 2 và 4 vị trí đầu rồi xếp lại theo thứ tự kiến thức. Lịch 3–5 ngày dùng 5, 6 và 7 câu. `db.remaining` giới hạn `db.days`. `db.sprintMode` chọn cách học. Giữ các tham số phiên bản tài nguyên trong `index.html` đồng bộ khi phát hành.
 - Kiểm thử Edge với `python -X utf8 src/test_web.py` đã qua 10 lịch, 3 cách học, luyện cả ngày, tiếp tục lượt dở, luyện lại, chuyển nhóm, nộp và xem lại đề 15 câu, 500 màn hình câu hỏi và 2.500 phản hồi. Kiểm tra giao diện với chữ lớn và nền tối ở các chiều rộng 320–1240 px.

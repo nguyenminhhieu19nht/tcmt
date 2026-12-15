@@ -3,6 +3,7 @@ reports.sqlite3
 reports.sqlite3-*
 admin.token
 access.key
+traffic-labels.json
 tcmt-*.json
 /manager/
 *.zip

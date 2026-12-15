@@ -11,7 +11,7 @@
 
 7. **[Thư viện](https://nguyenminhhieu19nht.github.io/tcmt/#library)** cho phép đổi kỳ, lọc chương và tìm theo mã, đề hoặc tên tệp. Nhấn dòng **Nguồn** cuối mỗi câu để mở [PDF chung](thu-vien-cau-hoi-va-loi-giai.pdf) có lời giải. Nếu trình đọc mở trang đầu, nhập số trang ghi trên liên kết hoặc tìm mã câu. Ví dụ `mips12` ở trang 93. Khi thi thử, đồng hồ vẫn chạy. Phương án được trộn nên hãy so nội dung.
 8. **Góp ý** ở góc phải nhận khiếu nại, báo lỗi và đề xuất. **Báo lỗi câu này** đính kèm mã câu. Nội dung, loại, mục và mã câu được gửi về máy quản lý. Bỏ thông tin cá nhân và chờ xác nhận trước khi đóng. Nếu chưa gửi được, sao chép nội dung để thử lại sau.
-9. **Chia sẻ thống kê** trong Cài đặt có thể bật hoặc tắt bất cứ lúc nào. Nếu đồng ý, trang gửi lượt mở, mục đã xem, lượt bắt đầu và kết thúc, tổng số câu, số đã trả lời và số đúng về máy quản lý để cộng theo ngày. Bản offline không gửi dữ liệu. Tiến độ cá nhân vẫn lưu tại trình duyệt.
+9. **Chia sẻ thống kê** trong Cài đặt có thể bật hoặc tắt bất cứ lúc nào. Nếu đồng ý, trang gửi lượt mở, mục đã xem, lượt bắt đầu và kết thúc, tổng số câu, số đã trả lời và số đúng về máy quản lý để cộng theo ngày và nhóm truy cập. Thống kê và góp ý có nhãn nhóm để phân biệt lượt dùng nội bộ, trình duyệt tự động và truy cập bên ngoài. Bản offline không gửi dữ liệu. Tiến độ cá nhân vẫn lưu tại trình duyệt.
 
 Logisim mini mô phỏng cổng, bộ cộng, flip-flop và MUX có sẵn. MARS mini chạy từng bước hoặc tối đa 500 bước mỗi lần, dùng các lệnh được liệt kê trong cửa sổ, số thập phân có dấu, `$sp` ban đầu bằng 1024, không có delay slot. Cả hai được viết riêng cho web, không mở dự án `.circ` hay thực thi đầy đủ ứng dụng Java.
 
@@ -50,7 +50,7 @@ Nút chính tiếp tục buổi dở hoặc chọn các câu chưa làm theo th�
 
 7. **[Library](https://nguyenminhhieu19nht.github.io/tcmt/#library)** lets you switch terms, filter by chapter and search by ID, text or filename. Select **Nguồn** below a question to open its solution in the [combined PDF](thu-vien-cau-hoi-va-loi-giai.pdf). If your viewer opens the cover, enter the displayed page number or search by ID. For example, `mips12` is on page 93. The exam clock keeps running. Compare option text because choices are shuffled.
 8. **Góp ý** in the bottom corner accepts complaints, errors and suggestions. **Báo lỗi câu này** attaches a question ID. The message, category, section and question ID go to the maintainer’s computer. Omit personal information and wait for confirmation. Copy your message to retry later if delivery fails.
-9. **Usage statistics** can be toggled in Settings. With consent, the site sends opens, sections viewed, starts, finishes and counts of total, answered and correct questions for daily aggregation on the maintainer’s computer. Offline mode sends nothing. Personal progress stays in the browser.
+9. **Usage statistics** can be toggled in Settings. With consent, the site sends opens, sections viewed, starts, finishes and counts of total, answered and correct questions for daily aggregation by traffic group on the maintainer’s computer. Statistics and feedback include a group label to distinguish internal, automated and external traffic. Offline mode sends nothing. Personal progress stays in the browser.
 
 Logisim mini includes gates, an adder, flip-flops and a MUX. MARS mini supports stepping or up to 500 steps per run, the instructions listed in the panel, signed decimal numbers, an initial `$sp` of 1024 and no delay slots. Both are custom web simulations with no `.circ` import or full Java application support.
 
