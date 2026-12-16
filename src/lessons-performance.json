@@ -1,0 +1,355 @@
+[
+  {
+    "id": "performance-components",
+    "title": "Nhận biết từng bộ phận: xử lý, nhớ, lưu trữ, nhập xuất và cấp điện",
+    "chapters": [7, 8],
+    "basics": [
+      "CPU là Central Processing Unit, nghĩa là bộ xử lý trung tâm. Chương trình gồm nhiều lệnh nhỏ. CPU lấy lệnh, giải mã yêu cầu rồi điều khiển các phép xử lý hoặc chuyển dữ liệu. Nó không phải nơi giữ tệp lâu dài hay bộ phận cấp điện cho cả máy.",
+      "ALU là Arithmetic Logic Unit, tức khối số học và logic trong CPU. Số học gồm cộng, trừ; logic gồm AND, OR, XOR trên bit. Toán hạng là giá trị đầu vào: với 5 và 3, cộng cho 8; viết 5 = 101 và 3 = 011 thì AND từng bit cho 001, tức 1.",
+      "RAM là bộ nhớ làm việc để giữ các phần lệnh và dữ liệu đang dùng. Bộ nhớ chính trong máy tính cá nhân thường là DRAM. Ô DRAM giữ trạng thái bằng điện tích và cần làm tươi định kỳ; mất nguồn đủ lâu thì mất nội dung. Muốn giữ bản nháp qua tắt máy, phải lưu ra thiết bị không mất dữ liệu khi ngắt nguồn.",
+      "SSD và HDD là thiết bị lưu trữ giữ được tệp sau khi tắt điện. SSD phổ biến dùng flash và không cần đĩa quay hay đầu đọc chuyển động. HDD dùng mặt đĩa từ quay và đầu từ. RAM là chỗ làm việc đang dùng; ổ lưu trữ giữ bản đã lưu. Khi mở ảnh từ SSD, phần dữ liệu đang sửa được đưa vào RAM.",
+      "ROM hoặc flash ROM giữ nội dung qua mất điện nên phù hợp lưu firmware khởi động. Firmware là chương trình đi kèm thiết bị, chẳng hạn BIOS hoặc UEFI. Flash ROM có thể cập nhật theo quy trình thích hợp; chữ ROM ở đây không có nghĩa mọi chip đều tuyệt đối không thể ghi lại. Cache CPU là bộ nhớ nhỏ, nhanh và tạm thời, không dùng thay nơi giữ firmware lâu dài.",
+      "GPU là bộ xử lý đồ họa, phù hợp với nhiều phép tính tương tự trên các đỉnh hình học và điểm ảnh. Dựng cảnh 3D cần tính hình từ mô hình, góc nhìn, ánh sáng và vật liệu. GPU đặc biệt phù hợp trong các lựa chọn của bài, dù một số phần mềm cũng có thể dựng hình bằng CPU.",
+      "Bo mạch chủ có đế cắm, khe cắm và đường tín hiệu để kết nối linh kiện. PSU là Power Supply Unit, tức bộ nguồn, chuyển điện đầu vào thành điện một chiều phù hợp để cấp cho máy. CPU, RAM và GPU dùng điện do hệ thống nguồn cung cấp; chúng không thay nhiệm vụ PSU.",
+      "CPU tỏa nhiệt khi chạy. Khối tản nhiệt dẫn nhiệt ra các lá kim loại có diện tích tiếp xúc lớn với không khí; quạt có thể hỗ trợ đưa nhiệt đi. Thermal throttling là giảm mức hoạt động do giới hạn nhiệt, thường gồm hạ xung hoặc giới hạn công suất, nên máy có thể chậm đi khi nóng. Việc hạ xung cũng có thể có nguyên nhân khác, vì vậy chỉ nhìn xung giảm chưa đủ kết luận là quá nhiệt.",
+      "Nhập và xuất được xét theo phía máy tính. Bàn phím đưa ký tự vào máy, chuột đưa thao tác vào máy, máy quét đưa hình trên giấy vào máy. Màn hình thường, máy in và loa đưa kết quả ra ngoài. Màn hình cảm ứng có thêm phần nhập, còn câu hỏi nói màn hình thường nên chỉ xét hiển thị.",
+      "Âm thanh số là các mẫu số được lưu và xử lý trong máy. Card âm thanh có DAC, tức bộ chuyển đổi số sang tương tự, để tạo tín hiệu điện biến đổi theo thời gian đưa ra đường âm thanh analog. CPU có thể giải mã tệp và RAM có thể giữ mẫu nhạc, nhưng vẫn cần mạch xuất phù hợp.",
+      "Phần cứng là linh kiện vật lý như CPU, RAM và bo mạch chủ. Phần mềm là chương trình chứa chỉ dẫn. Hệ điều hành là phần mềm quản lý tài nguyên và hỗ trợ ứng dụng; có thể thay hệ điều hành mà giữ nguyên bộ linh kiện."
+    ],
+    "formulas": [],
+    "example": {
+      "problem": "Bạn mở ảnh đã lưu trên SSD, sửa ảnh rồi máy mất điện trước khi lưu. SSD, RAM và CPU đã có những vai trò nào; phần sửa chỉ có trong DRAM có còn được bảo đảm giữ lại không?",
+      "steps": [
+        "SSD giữ bản ảnh đã lưu trước khi mở và vẫn giữ bản đó khi tắt nguồn.",
+        "RAM giữ phần dữ liệu đang được dùng để sửa, còn CPU thực thi các lệnh xử lý ảnh.",
+        "Nếu các thay đổi chỉ có trong DRAM thì chúng mất khi nguồn ngắt đủ lâu vì DRAM không còn được làm tươi.",
+        "Bản trên SSD vẫn là bản đã lưu gần nhất; không có giả thiết tự lưu nên không được coi phần sửa đã được ghi xuống ổ."
+      ],
+      "answer": "SSD giữ bản lưu, RAM giữ dữ liệu làm việc, CPU thực thi lệnh; các thay đổi chỉ có trong DRAM không được giữ qua mất nguồn."
+    },
+    "method": [
+      "Xác định đề đang hỏi hành động nào: tính toán, tạm giữ, giữ lâu dài, kết nối, cấp điện, tản nhiệt, nhập hay xuất.",
+      "Ghép hành động với vai trò chính của bộ phận; không chọn chỉ vì bộ phận đó cũng tham gia gián tiếp vào công việc.",
+      "Nếu hỏi dữ liệu còn sau tắt điện, kiểm tra loại bộ nhớ có mất nội dung khi ngắt nguồn hay không.",
+      "Nếu hỏi tên viết tắt, ghép đúng từng từ của tên chuẩn rồi đọc lại nghĩa của cả cụm.",
+      "Nếu câu có chữ KHÔNG, xác định nhóm của từng lựa chọn trước khi chọn phần tử nằm ngoài nhóm."
+    ],
+    "traps": [
+      "RAM và SSD cùng chứa dữ liệu nhưng khác vai trò và khả năng giữ dữ liệu qua mất điện.",
+      "Màn hình hiển thị kết quả không có nghĩa nó là bộ phận thực thi chương trình tạo kết quả.",
+      "Bộ nguồn đủ mạnh là điều kiện hoạt động, không thay GPU thực hiện phép dựng hình.",
+      "PSU có chữ Supply, không phải Storage; ALU có chữ Logic, không phải Loading.",
+      "Với âm thanh analog, phân biệt bước giải mã dữ liệu số và bước DAC tạo tín hiệu đầu ra."
+    ]
+  },
+  {
+    "id": "performance-architecture",
+    "title": "Lệnh và dữ liệu: Von Neumann, Harvard và ý nghĩa định luật Moore",
+    "chapters": [7],
+    "basics": [
+      "Lệnh nói CPU cần làm gì, chẳng hạn cộng hoặc đọc bộ nhớ. Dữ liệu là giá trị được xử lý, chẳng hạn hai số của phép cộng. Cùng là các bit trong máy, nhưng lệnh và dữ liệu đóng hai vai trò khác nhau khi thực thi chương trình.",
+      "Mô hình Von Neumann cổ điển giữ lệnh và dữ liệu trong một bộ nhớ chung. CPU có thể đọc cả mã chương trình lẫn các giá trị cần xử lý từ hệ thống nhớ đó. Dùng chung bộ nhớ không có nghĩa tất cả lệnh chạy đồng thời, vì lệnh sau có thể cần kết quả lệnh trước.",
+      "Mô hình Harvard thuần tách bộ nhớ lệnh và bộ nhớ dữ liệu, cùng các đường truy cập riêng. Khi một lựa chọn nói lệnh và dữ liệu bắt buộc nằm ở hai bộ nhớ tách biệt, đó là dấu hiệu Harvard thuần. CPU hiện đại có thể kết hợp các cách tổ chức, ví dụ cache lệnh và dữ liệu riêng ở tầng gần lõi nhưng bộ nhớ chính dùng chung; cần đọc đúng chữ cổ điển hoặc thuần trong câu hỏi.",
+      "Transistor là linh kiện điện tử nhỏ dùng làm công tắc hoặc khuếch đại. Nhiều transistor ghép lại thành cổng logic, bộ xử lý và các ô nhớ. Số transistor trên chip là số lượng linh kiện được tích hợp, khác với xung nhịp đo số chu kỳ mỗi giây.",
+      "Định luật Moore trong bài này là quan sát lịch sử rằng số transistor tích hợp trên chip tăng gần gấp đôi sau khoảng hai năm. Nó mô tả các thế hệ sản phẩm, không làm chip đang dùng tự thêm linh kiện. Nhiệt, điện năng, cấu trúc xử lý và công việc thực tế khiến không thể đổi phát biểu đó thành lời bảo đảm xung hoặc hiệu năng luôn gấp đôi."
+    ],
+    "formulas": [],
+    "example": {
+      "problem": "Một máy có mô hình cổ điển trong đó mã lệnh và các số cần tính đều được giữ trong bộ nhớ chung. Máy này phù hợp với mô hình nào? Có thể suy ra mọi lệnh đều chạy cùng lúc không?",
+      "steps": [
+        "Tách mã lệnh là chỉ dẫn và các số cần tính là dữ liệu.",
+        "Cả hai nằm trong bộ nhớ chung nên phù hợp đặc trưng Von Neumann cổ điển.",
+        "Một lệnh có thể cần kết quả lệnh trước; cách lưu bộ nhớ không xóa quan hệ phụ thuộc đó."
+      ],
+      "answer": "Von Neumann cổ điển; không thể suy ra mọi lệnh đều chạy cùng lúc."
+    },
+    "method": [
+      "Với câu kiến trúc, tìm xem lệnh và dữ liệu dùng chung hay tách riêng nơi lưu và đường truy cập.",
+      "Giữ phạm vi của đề: Von Neumann cổ điển và Harvard thuần là mô hình, không phải mô tả đầy đủ mọi máy hiện đại.",
+      "Với Moore, xác định đúng đại lượng là số transistor và đối tượng so sánh là các thế hệ chip.",
+      "Loại lựa chọn đổi số transistor thành xung nhịp, dung lượng tự tăng trên máy cũ hoặc thay đổi kích thước tệp."
+    ],
+    "traps": [
+      "Lẫn việc tách cache ở một tầng trên CPU hiện đại với yêu cầu tách toàn bộ bộ nhớ trong Harvard thuần.",
+      "Dùng chung bộ nhớ không có nghĩa chỉ lưu dữ liệu mà không lưu chương trình.",
+      "Tăng transistor không bảo đảm tốc độ chạy một chương trình tăng cùng tỷ lệ.",
+      "Mốc khoảng hai năm là mô tả xu hướng lịch sử được dùng trong câu hỏi, không phải hạn chót bắt buộc cho mọi công nghệ."
+    ]
+  },
+  {
+    "id": "performance-measures",
+    "title": "Đo đúng đại lượng: độ trễ, thông lượng, thời gian thực và đa nhiệm",
+    "chapters": [8],
+    "basics": [
+      "Muốn so hiệu năng phải nói rõ công việc, đầu vào và thước đo. Cùng xuất một video với cùng thiết lập, thời gian ngắn hơn nghĩa là hoàn thành tác vụ đó nhanh hơn. Màu vỏ, kích thước máy hoặc số thiết bị gắn vào không tự cho biết thời gian thực hiện.",
+      "Latency là độ trễ của một yêu cầu cụ thể. Trong câu đọc dữ liệu của bộ đề, nó là khoảng từ khi gửi yêu cầu đến khi nhận dữ liệu đầu tiên. Ở ngữ cảnh khác cần nói rõ mốc kết thúc, chẳng hạn hoàn tất toàn bộ yêu cầu, trước khi so hai số đo.",
+      "Throughput là thông lượng: lượng công việc hoặc dữ liệu hoàn thành trong mỗi đơn vị thời gian. Nếu xong 30 việc trong 10 phút thì thông lượng là 3 việc/phút. Nó không tự cho biết một việc bất kỳ phải chờ bao lâu, nhất là khi hệ thống xử lý nhiều việc cùng lúc.",
+      "Thời gian thực trôi qua, còn gọi là wall time hoặc elapsed time, là khoảng đo bằng đồng hồ từ bắt đầu tới kết thúc. Nó gồm cả lúc tính toán lẫn lúc chờ. Thời gian CPU chỉ phản ánh phần xử lý trên CPU theo phạm vi đo đang xét. Các khoảng nối tiếp không chồng lấp được cộng; nếu có chồng lấp thì phải xét trục thời gian thực tế.",
+      "Lõi là đơn vị xử lý trong CPU; luồng là một dãy công việc được thực thi. Theo giả thiết mỗi lõi chạy một luồng, tám lõi có thể nhận tám luồng độc lập cùng lúc. Việc một chương trình đơn lẻ chạy nhanh hơn bao nhiêu còn tùy nó có chia thành các phần độc lập được hay không.",
+      "Đa nhiệm nghĩa là nhiều tác vụ cùng tiến triển trong một khoảng thời gian. Một lõi có thể luân phiên các tác vụ bằng chia thời gian; nhiều lõi có thể thực thi một số tác vụ thực sự song song. Vì vậy nghe nhạc trong khi gõ văn bản không chứng minh máy bắt buộc phải có nhiều lõi.",
+      "Benchmarking là đo hiệu năng bằng bài thử có quy trình thống nhất. Để so sánh có ý nghĩa phải dùng đầu vào và thiết lập phù hợp như nhau, quy định cách đo và chú ý các điều kiện như ứng dụng nền hoặc trạng thái nóng của máy. Cài đặt hay vệ sinh máy có thể là chuẩn bị, nhưng tự chúng chưa phải phép đo.",
+      "Nút thắt là phần đang giới hạn tốc độ công việc. Chương trình chờ ổ đĩa có thể ít hưởng lợi từ tăng riêng CPU; chương trình tính toán nặng có thể phụ thuộc nhiều vào CPU. Hiệu năng tổng thể phụ thuộc nhiều thành phần và đặc điểm công việc, không chỉ một con số GHz hay GB."
+    ],
+    "formulas": [
+      {
+        "expression": "Thông lượng = lượng việc hoàn thành / thời gian quan sát",
+        "meaning": "Đếm các việc đã xong rồi chia thời gian cùng khoảng đo; ví dụ 30 việc/10 phút = 3 việc/phút. Các việc dùng để so sánh phải có quy mô phù hợp nhau."
+      },
+      {
+        "expression": "Thời gian thực = thời gian xử lý + thời gian chờ, khi các khoảng không chồng lấp",
+        "meaning": "Chỉ cộng trực tiếp khi các đoạn nối tiếp. Với 6 giây xử lý rồi 4 giây chờ thì tổng là 10 giây."
+      }
+    ],
+    "example": {
+      "problem": "Một tác vụ dùng 6 giây tính toán rồi 4 giây chờ ổ, không chồng lấp. Một hệ thống khác hoàn thành 30 tác vụ tương đương trong 10 phút. Hãy tìm thời gian thực của tác vụ đầu và thông lượng của hệ thống sau.",
+      "steps": [
+        "Tác vụ đầu có hai đoạn nối tiếp nên thời gian thực = 6 + 4 = 10 giây.",
+        "Hệ thống sau đã hoàn thành 30 tác vụ trong khoảng quan sát 10 phút.",
+        "Thông lượng = 30/10 = 3 tác vụ/phút.",
+        "Không dùng 3 tác vụ/phút để kết luận độ trễ một tác vụ, vì chưa biết chúng xếp hàng và chạy song song ra sao."
+      ],
+      "answer": "Thời gian thực là 10 giây; thông lượng là 3 tác vụ/phút."
+    },
+    "method": [
+      "Xác định câu hỏi cần thời gian một yêu cầu, thời gian toàn tác vụ hay lượng việc mỗi giây.",
+      "Đọc đơn vị: giây hoặc µs thường là thời gian; việc/giây hoặc byte/giây là thông lượng.",
+      "Nếu cộng xử lý với chờ, kiểm tra điều kiện có chồng lấp hay không.",
+      "Nếu so CPU nhiều lõi, tìm giả thiết về luồng độc lập và số luồng mỗi lõi.",
+      "Nếu chọn nâng cấp hoặc đánh giá tổng thể, tìm công đoạn đang giới hạn công việc trước."
+    ],
+    "traps": [
+      "Thông lượng cao không bắt buộc làm một yêu cầu riêng lẻ có độ trễ thấp.",
+      "Đa nhiệm có thể dùng chia thời gian; không đồng nghĩa mọi tác vụ cùng thực thi tại đúng một thời điểm.",
+      "Tám lõi chỉ đạt lợi ích phù hợp khi có đủ phần việc có thể phân công.",
+      "So thời gian hai tác vụ khác đầu vào hoặc khác thiết lập không cho một kết luận hiệu năng công bằng.",
+      "Chỉ cộng các thời gian đã biết không chồng lấp; không mặc định lấy tổng cho mọi tình huống."
+    ]
+  },
+  {
+    "id": "performance-memory",
+    "title": "Vì sao máy chờ: cache, RAM, SSD và phân trang",
+    "chapters": [7, 8],
+    "basics": [
+      "Hệ thống nhớ có nhiều tầng vì khó có một loại vừa rất nhanh, vừa rất lớn, vừa rẻ. Trong các lựa chọn của bài, độ trễ đọc thông thường tăng theo cache L1, RAM chính, SSD rồi HDD. Đây là thứ tự vai trò thông thường, không phải số đo tuyệt đối cho mọi kiểu truy cập và mọi thiết bị.",
+      "Cache giữ bản sao các khối lệnh và dữ liệu gần bộ xử lý. Nếu truy cập trúng cache, CPU được phục vụ ở tầng nhanh thay vì phải chờ tầng chậm hơn. Việc vừa dùng một giá trị làm tăng khả năng sắp dùng lại nó; các địa chỉ gần giá trị đó cũng thường được dùng tiếp. Cache tận dụng các khuynh hướng này nhưng không giữ mọi dữ liệu của máy.",
+      "L1 thường là tầng cache nhỏ, nằm rất gần lõi và dùng SRAM. RAM chính thường dùng DRAM, lớn hơn nhưng có độ trễ cao hơn L1. Dung lượng lớn cho biết chứa được nhiều, không bảo đảm một lần đọc có thời gian chờ ngắn hơn.",
+      "Đọc ngẫu nhiên là truy cập nhiều vùng rải rác. HDD phải đổi vị trí đầu từ và chờ đĩa quay; SSD phổ biến chọn vùng flash bằng mạch điện tử. Vì tránh thời gian định vị cơ khí, SSD thường có lợi thế khi đọc nhiều tệp nhỏ ngẫu nhiên so với HDD, ổ quang và băng từ.",
+      "Hệ điều hành quản lý bộ nhớ ảo theo các trang, tức những khối dữ liệu có kích thước cố định. Mỗi trang đang ở RAM chiếm một khung trang vật lý. Khi thiếu RAM và hệ thống dùng phân trang ra ổ, một số trang được đưa ra ổ và có thể phải đọc lại lúc cần.",
+      "Đổi liên tục giữa các ứng dụng lớn có thể gây nhiều lần đẩy trang và đọc lại, làm ổ bận và máy khựng. Bộ nhớ ảo không tạo thêm chip RAM và không có cùng tốc độ truy cập như RAM. Nếu nguyên nhân đã được xác định là thiếu RAM, thêm RAM xử lý trực tiếp việc thiếu chỗ chứa các trang đang dùng.",
+      "Nâng RAM hữu ích khi tập dữ liệu đang cần không vừa bộ nhớ cũ. Khi RAM đã đủ, thêm dung lượng không tự làm mọi phép tính CPU nhanh hơn. Tương tự, SSD nhanh hơn HDD trong nhiều tác vụ lưu trữ nhưng vẫn không thay vai trò truy cập nhanh của RAM và cache."
+    ],
+    "formulas": [],
+    "example": {
+      "problem": "Máy thường khựng khi đổi qua lại giữa hai ứng dụng lớn. Đề đã xác định RAM thiếu và nhiều trang phải đọc lại từ ổ. Trong các nâng cấp thêm RAM, thay bàn phím hoặc thay màn hình, nên chọn gì?",
+      "steps": [
+        "Nguyên nhân đã biết là không đủ khung trang vật lý để giữ tập dữ liệu đang dùng.",
+        "Các trang bị đẩy ra phải đọc lại từ ổ có độ trễ cao hơn RAM, tạo thời gian chờ.",
+        "Thêm RAM cung cấp thêm khung trang và có thể giữ nhiều trang cần dùng ở lại bộ nhớ.",
+        "Thay bàn phím hoặc màn hình không tăng chỗ chứa trang, nên không xử lý nguyên nhân đã nêu."
+      ],
+      "answer": "Thêm RAM, với dung lượng đủ cho tập dữ liệu đang dùng."
+    },
+    "method": [
+      "Phân biệt câu hỏi về dung lượng chứa và câu hỏi về độ trễ một lần truy cập.",
+      "Với tầng nhớ, xét mức gần lõi và cơ chế truy cập; trong các lựa chọn đã học L1 thường có độ trễ thấp nhất.",
+      "Với tệp nhỏ ngẫu nhiên, xét chi phí định vị dữ liệu; thiết bị cơ khí phải trả chi phí này nhiều lần.",
+      "Với máy chậm do phân trang, lần theo chuỗi thiếu RAM, đẩy trang, đọc lại từ ổ rồi chờ.",
+      "Chọn nâng cấp tác động vào nguyên nhân đã được đề xác định thay vì thuộc tính không liên quan."
+    ],
+    "traps": [
+      "Nhầm nhiều GB với truy cập nhanh, hoặc nhầm cache với nơi lưu tài liệu lâu dài.",
+      "SSD nhanh hơn HDD không có nghĩa SSD có độ trễ thấp hơn cache L1.",
+      "Bộ nhớ ảo giúp quản lý không gian địa chỉ nhưng không biến ổ lưu trữ thành RAM cùng tốc độ.",
+      "Thêm RAM không tạo lõi CPU, không đổi độ phân giải và không bảo đảm tăng tốc khi RAM cũ đã đủ."
+    ]
+  },
+  {
+    "id": "performance-clock",
+    "title": "Xung nhịp và đơn vị: từ Hz, kHz, MHz, GHz sang thời gian",
+    "chapters": [8],
+    "basics": [
+      "Một chu kỳ là một nhịp đồng hồ. Tần số f đếm có bao nhiêu chu kỳ trong một giây, đơn vị Hz. Chu kỳ T đo một nhịp kéo dài bao lâu, đơn vị giây. Hai đại lượng nghịch đảo: càng nhiều nhịp mỗi giây thì mỗi nhịp càng ngắn.",
+      "Các tiền tố của tần số trong bài dùng cơ số mười: 1 kHz = 1000 Hz, 1 MHz = 1 000 000 Hz, 1 GHz = 1 000 000 000 Hz. Vì vậy 0,25 kHz là 250 chu kỳ/giây, không phải 0,25 chu kỳ/giây.",
+      "Các đơn vị thời gian nhỏ hơn giây: 1 ms = 10^-3 giây, 1 µs = 10^-6 giây, 1 ns = 10^-9 giây. Mỗi bước ms sang µs hoặc µs sang ns nhân 1000. Ví dụ 600 µs = 0,6 ms = 0,0006 giây.",
+      "Tần số và đơn vị thời gian có thể ghép thuận tiện: 1 MHz tương đương 1 chu kỳ/µs; 1 GHz tương đương 1 chu kỳ/ns. Do đó 2,5 GHz có 2,5 nhịp trong mỗi ns và mỗi nhịp dài 1/2,5 = 0,4 ns.",
+      "Nếu một công việc cần C nhịp, cứ mỗi giây thực hiện f nhịp thì cần C/f giây. Đây là phép chia số lượng cho tốc độ, giống đi 500 bước ở tốc độ 250 bước/giây thì mất 2 giây.",
+      "Nhịp không phải lệnh. Một lệnh có thể có chi phí trung bình khác một nhịp. GHz chỉ nói số chu kỳ mỗi giây; muốn suy ra thời gian chương trình còn phải biết tổng chu kỳ hoặc số lệnh và CPI. GB lại đo lượng dữ liệu, không đo tần số."
+    ],
+    "formulas": [
+      {
+        "expression": "T = 1/f",
+        "meaning": "T là thời gian một chu kỳ, f là số chu kỳ/giây. Dùng f bằng Hz thì T ra giây; dùng số GHz thì T ra ns."
+      },
+      {
+        "expression": "t = C/f = C × T",
+        "meaning": "C là tổng chu kỳ cần thực hiện, t là tổng thời gian. Chia số chu kỳ cho chu kỳ/giây sẽ còn đơn vị giây."
+      },
+      {
+        "expression": "C = t × f",
+        "meaning": "Dùng để tìm số chu kỳ hoặc kiểm tra ngược kết quả thời gian. Đơn vị t và f phải khớp, chẳng hạn giây với Hz."
+      },
+      {
+        "expression": "1 kHz = 10^3 Hz; 1 MHz = 10^6 Hz; 1 GHz = 10^9 Hz",
+        "meaning": "Đổi tần số về Hz trước khi chia nếu chưa quen ghép MHz với µs hoặc GHz với ns."
+      },
+      {
+        "expression": "1 ms = 10^-3 s; 1 µs = 10^-6 s; 1 ns = 10^-9 s",
+        "meaning": "Mili, micro và nano cách nhau hệ số 1000; ghi đơn vị ở từng bước để tránh lệch ba bậc."
+      }
+    ],
+    "example": {
+      "problem": "Một lần đọc cảm biến cần 720 chu kỳ ở tần số 1,2 MHz. Mất bao nhiêu µs?",
+      "steps": [
+        "1,2 MHz = 1,2 × 10^6 chu kỳ/giây = 1,2 chu kỳ/µs.",
+        "t = 720/1,2 = 600 µs.",
+        "Đổi lại: 600 µs = 0,0006 giây.",
+        "Kiểm tra: 0,0006 × 1,2 × 10^6 = 720 chu kỳ, khớp số chu kỳ yêu cầu."
+      ],
+      "answer": "600 µs, tương đương 0,6 ms."
+    },
+    "method": [
+      "Ghi rõ đại lượng cần tìm là thời gian một nhịp T hay thời gian của C nhịp t.",
+      "Đổi tần số về Hz để dùng giây, hoặc ghép MHz với µs và GHz với ns nếu đã hiểu đơn vị.",
+      "Tìm một chu kỳ bằng 1/f; tìm C chu kỳ bằng C/f.",
+      "Đổi kết quả sang đơn vị đúng trong lựa chọn rồi mới đối chiếu đáp án.",
+      "Nhân ngược thời gian với tần số để xem có thu lại số chu kỳ ban đầu không."
+    ],
+    "traps": [
+      "Chép 2,5 GHz thành 2,5 ns là bỏ phép lấy nghịch đảo.",
+      "Lấy f/C sẽ cho đơn vị nghịch đảo thời gian, không phải thời gian.",
+      "Quên đổi kHz sang Hz làm lệch hệ số 1000.",
+      "Nhầm µs với ms hoặc dùng GHz thay cho MHz làm sai ba bậc đơn vị.",
+      "Không tự coi mọi lệnh mất một nhịp nếu đề chưa cho giả thiết đó."
+    ]
+  },
+  {
+    "id": "performance-cpu-time",
+    "title": "Tính thời gian CPU và CPI có trọng số bằng cách đếm lệnh, đếm nhịp",
+    "chapters": [8],
+    "basics": [
+      "Số lệnh thực thi N là tổng số lần lệnh thực sự được chạy, không chỉ số dòng chương trình. Nếu một lệnh bị trình dịch loại hẳn thì nó không còn được tính vào N. Nếu đề vẫn tính một lệnh là thực thi nhưng chi phí thêm bằng 0 nhịp, lệnh đó vẫn có trong N theo mô hình bài toán.",
+      "CPI là cycles per instruction, số chu kỳ trung bình cho một lệnh. Định nghĩa là tổng chu kỳ C chia tổng lệnh N. CPI = 2 nghĩa là trung bình hai nhịp trên một lệnh; không cần mọi lệnh riêng lẻ đều có đúng chi phí đó. IPC là số lệnh trên một chu kỳ, bằng N/C và là nghịch đảo của CPI khi cùng phạm vi đo.",
+      "Khi có nhiều lớp lệnh, phải đếm chu kỳ từng lớp: số lệnh của lớp nhân CPI lớp. Sau đó cộng các chu kỳ và cộng các lệnh riêng rẽ. CPI chung bằng tổng chu kỳ chia tổng lệnh, vì mỗi lần xuất hiện của lệnh mới là một phần tử được lấy trung bình.",
+      "Nếu đề cho tỷ lệ số lệnh, các tỷ lệ đó là trọng số CPI. Với 80% lệnh một nhịp và 20% lệnh bốn nhịp, trong 100 lệnh có 80 × 1 + 20 × 4 = 160 nhịp, nên CPI = 1,6. Không lấy trung bình đều hai lớp vì số lệnh của chúng khác nhau.",
+      "Thời gian CPU bằng tổng chu kỳ chia số chu kỳ mỗi giây, hoặc tổng chu kỳ nhân thời gian một nhịp. Thay C bằng N × CPI được công thức N × CPI/f. Do đó xung cao hơn chưa đủ để kết luận nhanh hơn nếu số lệnh hoặc CPI cũng đổi.",
+      "Với cùng N lệnh, có thể so thời gian trên một lệnh CPI/f hoặc tốc độ lệnh f/CPI. CPI/f càng nhỏ thì nhanh hơn; f/CPI càng lớn thì nhanh hơn. Với số lệnh khác nhau, phải tính cả N; không dùng riêng tốc độ lệnh để kết luận thời gian hoàn thành.",
+      "Hai bản chương trình cùng CPU có thể có số lệnh khác nhau. Bản ít lệnh hơn vẫn có thể chậm nếu nhiều lệnh đắt. Tương tự, giữa hai CPU khác tần số, tổng chu kỳ ít hơn chưa bảo đảm thời gian ngắn hơn vì mỗi chu kỳ có thể dài hơn.",
+      "Các bài tính nhịp dùng mô hình cộng chi phí đã cho. Thời gian CPU ở đây không tự bao gồm thời gian chờ ổ đĩa của toàn tác vụ. Ngoài đời CPI chịu ảnh hưởng kiến trúc, truy cập nhớ và công việc; khi giải phải dùng đúng CPI và giả thiết mà đề cung cấp."
+    ],
+    "formulas": [
+      {
+        "expression": "N = Σ N_i; C = Σ(N_i × CPI_i)",
+        "meaning": "N_i là số lệnh thực thi của lớp i; CPI_i là chi phí của lớp đó. Cộng đủ mọi lớp để có tổng lệnh và tổng chu kỳ."
+      },
+      {
+        "expression": "CPI = C/N = Σ(N_i × CPI_i) / Σ N_i",
+        "meaning": "CPI là trung bình theo số lệnh. Mẫu số phải là số lệnh còn thực thi trong chính lần chạy đang xét."
+      },
+      {
+        "expression": "CPI = Σ(p_i × CPI_i), với Σ p_i = 1",
+        "meaning": "p_i là tỷ lệ số lệnh, không phải tỷ lệ thời gian. Đổi 80% thành 0,8 trước khi nhân."
+      },
+      {
+        "expression": "t_CPU = C/f = N × CPI/f = N × CPI × T",
+        "meaning": "f là tần số và T là thời gian một chu kỳ. Nếu f dùng Hz thì thời gian ra giây; nếu f dùng số GHz thì C/f ra ns."
+      },
+      {
+        "expression": "N = t_CPU × f/CPI; f = C/t_CPU",
+        "meaning": "Từ máy đã biết thời gian có thể suy số lệnh; từ số chu kỳ mới và thời gian mục tiêu có thể tìm tần số cần thiết."
+      },
+      {
+        "expression": "Tốc độ lệnh = f/CPI; thời gian trung bình mỗi lệnh = CPI/f; IPC = 1/CPI",
+        "meaning": "Các tỷ số này dùng trong cùng mô hình đo. So thời gian chương trình bằng chúng trực tiếp chỉ khi số lệnh đã bằng nhau hoặc đã được đưa vào phép tính."
+      }
+    ],
+    "example": {
+      "problem": "CPU 2 GHz chạy 500 lệnh tính toán giá 1 nhịp, 150 load/store giá 5 nhịp và 50 lệnh nhánh giá 2 nhịp. Tìm tổng chu kỳ, CPI và thời gian CPU.",
+      "steps": [
+        "Tổng số lệnh N = 500 + 150 + 50 = 700.",
+        "Tổng chu kỳ C = 500 × 1 + 150 × 5 + 50 × 2 = 500 + 750 + 100 = 1350.",
+        "CPI = 1350/700 = 27/14 ≈ 1,92857 nhịp/lệnh.",
+        "Tại 2 GHz, một nhịp dài 0,5 ns nên t = 1350 × 0,5 = 675 ns.",
+        "Kiểm tra bằng định nghĩa: 700 × (27/14) / 2 = 675 ns, trùng với cách cộng nhịp."
+      ],
+      "answer": "1350 chu kỳ; CPI = 27/14 ≈ 1,92857; thời gian CPU = 675 ns."
+    },
+    "method": [
+      "Ghi số lệnh, chi phí từng nhóm và tần số; phân biệt triệu lệnh với tỷ nhịp mỗi giây.",
+      "Nếu có nhiều nhóm, tính từng tích số lệnh × CPI nhóm rồi cộng thành C.",
+      "Chỉ chia C cho N khi đề hỏi CPI; nếu hỏi thời gian thì chia C cho f.",
+      "Nếu số lệnh bị tối ưu, đếm lại N theo lệnh còn thực thi; không giữ mẫu số cũ theo thói quen.",
+      "Khi so hai máy, tính thời gian của cả hai; chỉ triệt tiêu N khi đề nói cùng số lệnh.",
+      "Kiểm tra ngược bằng t × f = C hoặc N × CPI = C, và giữ phân số chính xác đến bước làm tròn cuối."
+    ],
+    "traps": [
+      "Cộng CPI các lớp hoặc lấy trung bình đều khi số lệnh các lớp khác nhau.",
+      "Nhầm tổng nhịp với CPI hoặc lấy số lệnh chia số nhịp rồi gọi là CPI.",
+      "Lệnh bị xóa có N giảm; lệnh vẫn chạy với chi phí thêm 0 trong mô hình có N giữ nguyên.",
+      "Chọn máy GHz cao nhất hoặc bản chương trình ít lệnh nhất mà chưa tính thời gian.",
+      "Ở bài đổi bộ xử lý cần gấp 1,25 lần số nhịp, phải nhân tổng nhịp cũ với 1,25 trước khi tìm tần số mới.",
+      "Không làm tròn số lệnh hoặc CPI quá sớm vì có thể làm lệch đáp án gần đúng."
+    ]
+  },
+  {
+    "id": "performance-speedup",
+    "title": "So nhanh hơn bao nhiêu và giới hạn tăng tốc theo Amdahl",
+    "chapters": [8],
+    "basics": [
+      "Với cùng công việc, hệ số tăng tốc bằng thời gian trước cải thiện chia thời gian sau cải thiện. Nếu trước mất 100 giây và sau mất 40 giây, hệ số là 2,5 lần. Thời gian mới bằng 40% cũ không có nghĩa tăng tốc bằng 0,4 lần; hệ số nhanh hơn là nghịch đảo 1/0,4.",
+      "Khi nói A nhanh gấp k lần B, dùng thời gian B chia thời gian A. Máy nhanh có thời gian nhỏ ở mẫu số nên k lớn hơn 1. Có thể kiểm tra chiều tỷ số trước khi tính để tránh gọi máy chậm là nhanh.",
+      "Nếu các máy chạy cùng số lệnh, thời gian tỷ lệ với CPI/f. Nếu thời gian một chu kỳ đã cho sẵn thì thời gian trên mỗi lệnh bằng CPI × T. Vì vậy CPI thấp hơn nhưng chu kỳ dài hơn vẫn có thể làm máy chậm hơn.",
+      "Định luật Amdahl chia thời gian chạy cũ thành phần được cải thiện và phần không đổi. Gọi p là tỷ lệ thời gian cũ được cải thiện và s là hệ số tăng tốc của riêng phần đó. Phần được cải thiện còn p/s lần thời gian cũ, phần còn lại vẫn là 1 - p; cộng hai phần được tỷ lệ thời gian mới.",
+      "p trong Amdahl là tỷ lệ thời gian chạy trước cải thiện, khác tỷ lệ số lệnh dùng làm trọng số CPI. Nếu chỉ biết phần trăm số lệnh mà chi phí các lớp khác nhau, chưa được tự dùng phần trăm đó làm p.",
+      "Phần không đổi giới hạn lợi ích của mọi nâng cấp. Với 20% thời gian không đổi, dù phần còn lại được làm nhanh tùy ý thì vẫn còn ít nhất 20% thời gian cũ, tương ứng giới hạn tăng tốc 5 lần. Ở hệ số cải thiện hữu hạn, thời gian mới còn lớn hơn phần tối thiểu đó."
+    ],
+    "formulas": [
+      {
+        "expression": "S = t_cũ/t_mới; t_mới = t_cũ/S",
+        "meaning": "So cùng công việc. S lớn hơn 1 biểu thị tăng tốc; thời gian mới nhỏ hơn thời gian cũ."
+      },
+      {
+        "expression": "A nhanh hơn B: S_A/B = t_B/t_A",
+        "meaning": "Đặt thời gian của máy được gọi là nhanh hơn ở mẫu số. Ví dụ 24 ns/20 ns = 1,2 lần."
+      },
+      {
+        "expression": "Với cùng N: t_B/t_A = (CPI_B/f_B)/(CPI_A/f_A)",
+        "meaning": "Triệt tiêu cùng số lệnh N; phải giữ cả CPI và tần số. Hai tần số cần dùng cùng đơn vị."
+      },
+      {
+        "expression": "t_mới/t_cũ = (1 - p) + p/s; S = 1/((1 - p) + p/s)",
+        "meaning": "Amdahl với p là tỷ lệ thời gian cũ được tăng tốc s lần, còn phần kia giữ nguyên, không có chi phí bổ sung ngoài mô hình."
+      },
+      {
+        "expression": "S_giới_hạn = 1/(1 - p), khi p < 1 và s tăng không giới hạn",
+        "meaning": "Đây là trần lý tưởng do phần không đổi. Với p = 0,8 thì trần là 5 lần, không phải kết quả khi chỉ tăng phần cải thiện 4 lần."
+      }
+    ],
+    "example": {
+      "problem": "80% thời gian chạy cũ được tăng tốc 4 lần; 20% còn lại không đổi. Toàn chương trình nhanh hơn bao nhiêu?",
+      "steps": [
+        "Chọn mốc cũ 100 giây: phần được cải thiện mất 80 giây, phần không đổi mất 20 giây.",
+        "Sau cải thiện, phần 80 giây còn 80/4 = 20 giây.",
+        "Thời gian mới = 20 + 20 = 40 giây.",
+        "Tăng tốc S = 100/40 = 2,5 lần.",
+        "Kiểm tra bằng tỷ lệ: (1 - 0,8) + 0,8/4 = 0,4, rồi 1/0,4 = 2,5."
+      ],
+      "answer": "Toàn chương trình nhanh gấp 2,5 lần."
+    },
+    "method": [
+      "Đặt tên rõ thời gian cũ, mới hoặc thời gian của A, B để chọn đúng chiều tỷ số.",
+      "Nếu chưa có thời gian, tính từ số lệnh, CPI và chu kỳ hoặc tần số; chỉ triệt tiêu số lệnh khi cùng N.",
+      "Với Amdahl, viết lại phần trăm dưới dạng số thập phân và xác định đó là tỷ lệ thời gian cũ.",
+      "Có thể chọn mốc 100 giây để tách rõ phần cải thiện và phần không đổi.",
+      "Chia thời gian phần cải thiện cho s, cộng phần không đổi, rồi lấy thời gian cũ chia thời gian mới.",
+      "Kiểm tra kết quả bằng trực giác thời gian và giới hạn do phần không đổi; làm tròn ở bước cuối."
+    ],
+    "traps": [
+      "Đảo t_cũ/t_mới thành t_mới/t_cũ rồi gọi đó là số lần nhanh hơn.",
+      "Chỉ so CPI hoặc chỉ so thời gian một nhịp khi cả hai đều thay đổi.",
+      "Nhân 0,8 với 4 để đo tăng tốc toàn bộ là không cộng đúng các khoảng thời gian.",
+      "Dùng tỷ lệ số lệnh thay cho tỷ lệ thời gian trong Amdahl mà chưa tính chi phí lệnh.",
+      "Bỏ qua phần không đổi nên kết luận toàn chương trình luôn tăng tốc bằng phần được nâng cấp.",
+      "Coi giới hạn 5 lần khi phần cải thiện nhanh vô hạn là đáp án của trường hợp chỉ tăng phần đó 4 lần."
+    ]
+  }
+]

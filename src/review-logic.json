@@ -1,0 +1,571 @@
+[
+  {
+    "id": "b2-1", "lesson": "logic-notation-truth",
+    "prerequisites": ["Biến là chỗ giữ một giá trị, ví dụ A.", "Biến Boole chỉ nhận trạng thái sai là 0 hoặc đúng là 1."],
+    "steps": ["Liệt kê các giá trị A được phép nhận: 0 và 1.", "Hai giá trị này khác nhau, nên tập {0,1} có 2 phần tử.", "Chọn phương án Hai."],
+    "check": "Bảng của một đầu vào chỉ có hai hàng A=0 và A=1; không có hàng A=2.",
+    "pitfall": "Nhầm một biến với một giá trị: một biến vẫn có thể lần lượt nhận hai giá trị.", "edits": {}
+  },
+  {
+    "id": "b2-2", "lesson": "logic-notation-truth",
+    "prerequisites": ["Giá trị logic mô tả sai/tắt hoặc đúng/bật.", "Quy ước Boole dùng 0 cho sai và 1 cho đúng."],
+    "steps": ["Đổi trạng thái sai thành ký hiệu 0.", "Đổi trạng thái đúng thành ký hiệu 1.", "Ghép hai ký hiệu được cặp 0 và 1, chọn 0 và 1."],
+    "check": "NOT đổi 0 thành 1 và 1 thành 0, luôn nằm trong đúng cặp giá trị đã chọn.",
+    "pitfall": "Cặp −1 và 1 có thể xuất hiện trong cách mã hóa khác, nhưng không phải quy ước Boole của đề.", "edits": {}
+  },
+  {
+    "id": "b2-3", "lesson": "logic-notation-truth",
+    "prerequisites": ["AND nghĩa là cả hai điều kiện đều đúng.", "OR nghĩa là ít nhất một điều kiện đúng; XOR hai đầu vào nghĩa là hai giá trị khác nhau."],
+    "steps": ["Xét lần lượt các cặp 00,01,10,11.", "Điều kiện cả hai bằng 1 chỉ đạt ở 11, nên cột kết quả phải là 0,0,0,1.", "Cột này là AND, chọn AND."],
+    "check": "Hai công tắc nối tiếp chỉ dẫn khi cả hai đóng, đúng điều kiện 11 của AND.",
+    "pitfall": "OR còn bật ở 01 và 10; XOR lại tắt ở 11.", "edits": {}
+  },
+  {
+    "id": "b2-4", "lesson": "logic-notation-truth",
+    "prerequisites": ["Dấu · là phép AND, đầu ra chỉ có một bit.", "AND có đầu vào 0 thì kết quả bằng 0."],
+    "steps": ["Đọc 1·0 là 1 AND 0.", "Đầu vào thứ hai bằng 0 nên điều kiện cả hai cùng 1 không đạt.", "Kết quả là 0, chọn 0."],
+    "check": "Trong cột AND theo 00,01,10,11 là 0,0,0,1; hàng 10 cho 0.",
+    "pitfall": "10 là cặp đầu vào viết liền, không phải kết quả của AND.", "edits": {}
+  },
+  {
+    "id": "b2-5", "lesson": "logic-notation-truth",
+    "prerequisites": ["Dấu + trong bài này là OR.", "OR bằng 1 khi ít nhất một đầu vào là 1."],
+    "steps": ["Thay dấu + bằng lời OR: 1 OR 0.", "Có đầu vào thứ nhất bằng 1 nên OR bật.", "Viết kết quả một bit là 1 và chọn 1."],
+    "check": "Luật đơn vị X+0=X, thay X=1 được 1+0=1.",
+    "pitfall": "Không ghép hai bit đầu vào thành 10; OR chỉ xuất một bit.", "edits": {}
+  },
+  {
+    "id": "b2-6", "lesson": "logic-laws",
+    "prerequisites": ["A chỉ có thể bằng 0 hoặc 1.", "OR có một đầu vào 1 thì kết quả luôn 1."],
+    "steps": ["Nếu A=0 thì A+1=0 OR 1=1.", "Nếu A=1 thì A+1=1 OR 1=1.", "Cả hai trường hợp đều bằng 1 nên rút gọn thành 1."],
+    "check": "Luật thống trị A+1=1 cho cùng kết quả, không phụ thuộc A.",
+    "pitfall": "Đừng chọn A: khi A=0, biểu thức vẫn bằng 1 chứ không bằng A.", "edits": {}
+  },
+  {
+    "id": "b2-7", "lesson": "logic-laws",
+    "prerequisites": ["AND cần mọi đầu vào cùng 1.", "Hằng 0 luôn giữ trạng thái tắt, không đổi theo A."],
+    "steps": ["Cho A=0: A·0=0·0=0.", "Cho A=1: A·0=1·0=0.", "Hai giá trị của A đều cho 0, nên biểu thức rút gọn là 0."],
+    "check": "Công tắc cố định mở trong một đường nối tiếp ngăn dẫn dù công tắc A đóng hay mở.",
+    "pitfall": "Nhầm 0 với phần tử đơn vị của AND; phần tử đơn vị của AND là 1.", "edits": {}
+  },
+  {
+    "id": "b2-8", "lesson": "logic-laws",
+    "prerequisites": ["Phần tử đơn vị là giá trị ghép vào mà không làm đổi A.", "OR với 0 giữ nguyên đầu vào; AND với 1 cũng giữ nguyên đầu vào."],
+    "steps": ["Kiểm tra A+0=A: A=0 cho 0=0, A=1 cho 1=1.", "A+0=0 sai khi A=1; A·0=A cũng sai khi A=1.", "A+1=A sai khi A=0, nên chỉ chọn A+0=A."],
+    "check": "Cột A+0 theo A=0,1 là 0,1, trùng cột A; đúng ý nghĩa giữ nguyên.",
+    "pitfall": "Đơn vị không phải luôn là số 1: OR có đơn vị 0, AND có đơn vị 1.", "edits": {}
+  },
+  {
+    "id": "b2-9", "lesson": "logic-laws",
+    "prerequisites": ["Luật thống trị dùng một hằng để ép đầu ra không còn phụ thuộc A.", "OR với 1 luôn bằng 1; AND với 0 luôn bằng 0."],
+    "steps": ["Tính A+1 khi A=0 và A=1, đều được 1.", "A+1=A sai ở A=0; A·1=0 sai ở A=1.", "A·0=A sai ở A=1, nên đẳng thức đúng cần chọn là A+1=1."],
+    "check": "Cột OR tại mọi hàng có một đầu vào 1 đều bằng 1, xác nhận hằng 1 thống trị.",
+    "pitfall": "A·1=A là đơn vị; thay vế phải bằng 0 làm đẳng thức sai.", "edits": {}
+  },
+  {
+    "id": "b2-10", "lesson": "logic-laws",
+    "prerequisites": ["A′ là giá trị ngược A: 0′=1 và 1′=0.", "Phép OR cần ít nhất một bên bằng 1."],
+    "steps": ["Nếu A=0 thì A′=1 và A+A′=0+1=1.", "Nếu A=1 thì A′=0 và A+A′=1+0=1.", "Kết quả luôn 1, chọn A+A′=1."],
+    "check": "A và A′ không bao giờ cùng bằng 0, nên OR của chúng không thể bằng 0.",
+    "pitfall": "Cặp bù AND với nhau mới bằng 0; không đổi quy tắc AND sang OR.", "edits": {}
+  },
+  {
+    "id": "b2-11", "lesson": "logic-laws",
+    "prerequisites": ["Phần bù A′ luôn khác A.", "AND chỉ bằng 1 khi cả hai thừa số đều 1."],
+    "steps": ["Với A=0, A′=1 nên A·A′=0·1=0.", "Với A=1, A′=0 nên A·A′=1·0=0.", "Không còn trường hợp khác, kết luận A·A′=0."],
+    "check": "Hai tín hiệu trái nhau không thể cùng bật nên tích không có hàng đầu ra 1.",
+    "pitfall": "Không coi A′ là một biến độc lập có thể cùng bằng 1 với A.", "edits": {}
+  },
+  {
+    "id": "b2-12", "lesson": "logic-demorgan",
+    "prerequisites": ["Dấu ′ đổi một bit sang bit còn lại.", "Ngoặc (A′)′ yêu cầu đảo A trước, rồi đảo kết quả lần nữa."],
+    "steps": ["Cho A=0: lần đầu ra 1, lần thứ hai ra 0.", "Cho A=1: lần đầu ra 0, lần thứ hai ra 1.", "Đầu ra cuối luôn trùng A, chọn A."],
+    "check": "Hai NOT mắc nối tiếp có ánh xạ 0→0 và 1→1, đúng chức năng giữ nguyên tín hiệu.",
+    "pitfall": "Chỉ bỏ cả cặp dấu đảo; bỏ một dấu sẽ nhầm kết quả thành A′.", "edits": {}
+  },
+  {
+    "id": "b2-13", "lesson": "logic-laws",
+    "prerequisites": ["AB là A AND B, còn dấu + là OR.", "Luật phân phối cho phép đặt A chung: AX+AY=A(X+Y)."],
+    "steps": ["Viết A+AB=A·1+A·B.", "Đặt A chung được A(1+B).", "Vì 1+B=1 nên A(1+B)=A·1=A; chọn A."],
+    "check": "Ở AB=00,01,10,11, A+AB cho 0,0,1,1, đúng cột A.",
+    "pitfall": "A+B nhận thừa hàng 01; AB bỏ sót hàng 10.", "edits": {}
+  },
+  {
+    "id": "b2-14", "lesson": "logic-demorgan",
+    "prerequisites": ["(AB)′ đảo kết quả của cả phép AND.", "De Morgan đổi AND thành OR đồng thời đảo từng thành phần."],
+    "steps": ["Bắt đầu với phần phủ định tích (A·B)′.", "Đổi dấu · bên trong thành + và đổi A,B thành A′,B′.", "Được (A·B)′=A′+B′, chọn đẳng thức (A·B)′=A′+B′."],
+    "check": "Theo AB=00,01,10,11, cả (AB)′ và A′+B′ đều có cột 1,1,1,0.",
+    "pitfall": "Chỉ đảo biến mà giữ AND cho A′B′ sẽ sai ở hàng 01.", "edits": {}
+  },
+  {
+    "id": "b2-15", "lesson": "logic-demorgan",
+    "prerequisites": ["(A+B)′ là OR xong mới NOT.", "Phủ định một OR bằng AND các phần bù."],
+    "steps": ["Xác định dấu đảo áp dụng cho toàn bộ A+B.", "Đổi OR thành AND, đảo A thành A′ và B thành B′.", "Viết (A+B)′=A′·B′, chọn A′·B′."],
+    "check": "Cả hai biểu thức bằng 1 duy nhất tại 00 và bằng 0 tại 01,10,11.",
+    "pitfall": "A′+B′ bật cả ở 01 và 10, trong khi phủ định OR phải tắt ở đó.", "edits": {}
+  },
+  {
+    "id": "b2-16", "lesson": "logic-notation-truth",
+    "prerequisites": ["Thay giá trị nghĩa là viết 1 vào chỗ A và 0 vào chỗ B.", "A·B là AND, chỉ bằng 1 khi A=B=1."],
+    "steps": ["Thay A=1,B=0 vào A·B được 1·0.", "B=0 làm điều kiện cả hai đầu vào cùng 1 không đạt.", "Tính được 0, chọn 0."],
+    "check": "Dùng luật A·0=0 với A=1 cũng thu được 0.",
+    "pitfall": "A=1 riêng lẻ không đủ bật AND nếu B vẫn bằng 0.", "edits": {}
+  },
+  {
+    "id": "b2-17", "lesson": "logic-notation-truth",
+    "prerequisites": ["A+B là OR, không phải viết hai bit cạnh nhau.", "Ít nhất một có nghĩa là một hoặc cả hai đầu vào bằng 1."],
+    "steps": ["Thay A=1,B=0 được A+B=1+0.", "A đã bằng 1 nên OR có ít nhất một đầu vào bật.", "Đầu ra là 1, chọn 1."],
+    "check": "Cột OR ở hàng AB=10 là 1; luật A+0=A cũng cho 1.",
+    "pitfall": "Không yêu cầu cả hai bit bằng 1; đó là điều kiện AND.", "edits": {}
+  },
+  {
+    "id": "b2-18", "lesson": "logic-notation-truth",
+    "prerequisites": ["XOR hai đầu vào là OR loại trừ.", "Hai bit khác nhau chỉ gồm 01 và 10."],
+    "steps": ["Tính XOR ở 00 và 11: hai bit giống nhau nên được 0.", "Tính XOR ở 01 và 10: hai bit khác nhau nên được 1.", "Hai hàng cho 1 cùng có điều kiện hai đầu vào khác nhau; chọn điều kiện này."],
+    "check": "Công thức A′B+AB′ chỉ bật ở 01 hoặc 10, trùng quy tắc XOR.",
+    "pitfall": "Ít nhất một đầu vào bằng 0 còn nhận 00, nhưng XOR(0,0)=0.", "edits": {}
+  },
+  {
+    "id": "b2-19", "lesson": "logic-notation-truth",
+    "prerequisites": ["Ký hiệu ⊕ biểu diễn XOR.", "XOR hai bit khác nhau cho 1, giống nhau cho 0."],
+    "steps": ["Thay A=1,B=0 được 1⊕0.", "So sánh 1 với 0: chúng khác nhau.", "XOR vì vậy bằng 1, chọn 1."],
+    "check": "Thay vào A′B+AB′: 0·0+1·1=0+1=1.",
+    "pitfall": "Không áp dụng quy tắc AND 1·0=0 cho ký hiệu ⊕.", "edits": {}
+  },
+  {
+    "id": "b2-20", "lesson": "logic-laws",
+    "prerequisites": ["Từ hoặc giữa hai điều kiện bật được biểu diễn bằng OR.", "Điều kiện cả A và B cùng bật viết là AB."],
+    "steps": ["Dịch câu đèn bật thành F=A+AB.", "Nếu A=0 thì cả A và AB bằng 0, nên F=0 dù B thế nào.", "Nếu A=1 thì nhánh A đã làm F=1, nên F luôn bằng A; chọn A."],
+    "check": "F ở 00,01,10,11 là 0,0,1,1; phương án A+B+A cho 0,1,1,1 nên sai ở 01.",
+    "pitfall": "Phương án A+B+A thêm B đứng riêng, khiến đèn bật sai khi A=0,B=1.",
+    "edits": {"d": ["A+AB=A theo luật hấp thụ: nhánh AB không thêm trường hợp bật nào ngoài A.", "A′B bật ở 01, còn mạch đề bài tắt ở 01.", "AB′ tắt ở 11, còn mạch đề bài bật ở 11.", "A+B+A=A+B bật ở 01 do có B đứng riêng, còn mạch đề bài tắt ở 01.", "Hai trường hợp A=0 và A=1 cho F=0 và F=1 bất kể B, nên biểu thức thay thế đúng là A."]}
+  },
+  {
+    "id": "b2-21", "lesson": "logic-laws",
+    "prerequisites": ["Phần tử đơn vị giữ nguyên toán hạng ban đầu.", "Phép OR với 0 không thêm điều kiện bật nào."],
+    "steps": ["Xét A=0: 0+0=0, giữ nguyên A.", "Xét A=1: 1+0=1, cũng giữ nguyên A.", "Hằng 0 giữ nguyên A qua OR nên đẳng thức thuộc luật phần tử đơn vị."],
+    "check": "Không có A′ để dùng phần bù và không lặp A+A để dùng lũy đẳng; dạng này đúng A+0=A.",
+    "pitfall": "Thấy hằng 0 chưa đủ gọi là thống trị: A·0=0 mới ép kết quả về 0.", "edits": {}
+  },
+  {
+    "id": "b2-22", "lesson": "logic-laws",
+    "prerequisites": ["AND với 1 cho kết quả bằng đầu vào còn lại.", "Luật đơn vị nói một hằng giữ nguyên giá trị của biến."],
+    "steps": ["Thử A=0: A·1=0·1=0=A.", "Thử A=1: A·1=1·1=1=A.", "1 không làm đổi A qua AND nên chọn luật phần tử đơn vị."],
+    "check": "Trong đường công tắc nối tiếp, một công tắc luôn đóng cho phép đầu ra phụ thuộc đúng vào công tắc A.",
+    "pitfall": "Đừng gọi là phần tử không: AND với 0 mới làm mất ảnh hưởng của A.", "edits": {}
+  },
+  {
+    "id": "b2-23", "lesson": "logic-laws",
+    "prerequisites": ["Dấu + là OR, trong đó 1+1=1.", "Một đầu vào OR cố định 1 làm đầu ra cố định 1."],
+    "steps": ["Thay A=0 thì A+1=0+1=1.", "Thay A=1 thì A+1=1+1=1.", "Gộp cả hai trường hợp: biểu thức bằng hằng 1, chọn 1."],
+    "check": "Vế phải 1 có cột 1,1 theo A=0,1, trùng chính xác cột A+1.",
+    "pitfall": "A′ sai ở A=1 vì A′=0 trong khi A+1=1.", "edits": {}
+  },
+  {
+    "id": "b2-24", "lesson": "logic-laws",
+    "prerequisites": ["Dấu · biểu diễn AND.", "Để AND bằng 1, không được có đầu vào nào bằng 0."],
+    "steps": ["Nhận ra thừa số thứ hai là hằng 0.", "A=0 cho 0·0=0; A=1 cho 1·0=0.", "Tích luôn 0 nên chọn 0."],
+    "check": "Luật thống trị A·0=0 xác nhận đáp án không thể thay đổi theo A.",
+    "pitfall": "Chọn A sẽ sai ngay khi A=1 vì 1·0 vẫn là 0.", "edits": {}
+  },
+  {
+    "id": "b2-25", "lesson": "logic-laws",
+    "prerequisites": ["Lũy đẳng nghĩa là kết hợp một giá trị với chính nó vẫn giữ nguyên.", "OR của 00 bằng 0, OR của 11 bằng 1."],
+    "steps": ["Khi A=0, A+A=0+0=0.", "Khi A=1, A+A=1+1=1.", "Đây là OR lặp cùng một biến mà vẫn bằng biến ấy, chọn luật lũy đẳng."],
+    "check": "Đưa cùng tín hiệu A vào cả hai đầu OR cho ánh xạ 0→0,1→1, đúng chức năng dây A.",
+    "pitfall": "Trong Boole 1+1=1; dùng phép cộng số học sẽ làm hỏng luật này.", "edits": {}
+  },
+  {
+    "id": "b2-26", "lesson": "logic-laws",
+    "prerequisites": ["Hai lần xuất hiện A luôn có cùng giá trị.", "Luật lũy đẳng áp dụng cho cả AND lẫn OR."],
+    "steps": ["A=0 thì A·A=0·0=0.", "A=1 thì A·A=1·1=1.", "Lặp A qua AND vẫn ra A, nên tên luật là lũy đẳng."],
+    "check": "Vế A·A có cột 0,1 theo A=0,1, trùng cột A mà không cần hằng 0 hay 1.",
+    "pitfall": "Không gọi là kết hợp: đề không đổi ngoặc giữa ba toán hạng.", "edits": {}
+  },
+  {
+    "id": "b2-27", "lesson": "logic-laws",
+    "prerequisites": ["A′ là phần bù, luôn ngược với A.", "OR bằng 0 chỉ khi cả hai đầu vào cùng 0."],
+    "steps": ["A=0 kéo theo A′=1, nên A+A′=0+1=1.", "A=1 kéo theo A′=0, nên A+A′=1+0=1.", "Cả hai trường hợp đều cho 1, chọn hằng 1."],
+    "check": "Vì A và A′ không thể cùng 0, điều kiện duy nhất khiến OR tắt không bao giờ xảy ra.",
+    "pitfall": "Không thay dấu + bằng ·; AND của cặp bù có kết quả ngược lại là 0.", "edits": {}
+  },
+  {
+    "id": "b2-28", "lesson": "logic-laws",
+    "prerequisites": ["Nếu A=1 thì A′=0, nếu A=0 thì A′=1.", "Một thừa số bằng 0 đủ làm tích AND bằng 0."],
+    "steps": ["Xét A=0, tích là 0·1=0.", "Xét A=1, tích là 1·0=0.", "Tích không bao giờ bật, vậy A·A′=0, chọn 0."],
+    "check": "Phương án A+A′ luôn bằng 1, nên không thể bằng một tích chưa bao giờ nhận 1.",
+    "pitfall": "A và A′ là một cặp ràng buộc, không được chọn cả hai bằng 1.", "edits": {}
+  },
+  {
+    "id": "b2-29", "lesson": "logic-demorgan",
+    "prerequisites": ["Một phủ định đổi 0↔1.", "Phủ định kép nghĩa là đảo liên tiếp hai lần cùng tín hiệu."],
+    "steps": ["Đọc (A′)′ là NOT của NOT A.", "Tính hai đường đi: 0→1→0 và 1→0→1.", "Cả hai đều quay về A, nên chọn luật phủ định kép."],
+    "check": "Ghép hai cổng NOT cho bảng 0→0,1→1, không có đổi thứ tự biến hoặc phân phối nào.",
+    "pitfall": "Không nhầm hai dấu đảo với hai biến có phần bù; đây chỉ là một A được đảo hai lần.", "edits": {}
+  },
+  {
+    "id": "b2-30", "lesson": "logic-laws",
+    "prerequisites": ["Toán hạng là giá trị đứng hai bên phép toán, ở đây là A và B.", "Giao hoán là đổi chỗ toán hạng mà giữ phép toán."],
+    "steps": ["So A+B với B+A: A,B đổi vị trí nhưng vẫn nối bằng OR.", "Ở 00,01,10,11, cả hai thứ tự cho 0,1,1,1.", "Đổi thứ tự mà không đổi kết quả là luật giao hoán; chọn luật này."],
+    "check": "AND cũng có AB=BA: cả hai chỉ bật ở 11, nên quy tắc đổi chỗ áp dụng cho hai phép cơ bản.",
+    "pitfall": "Kết hợp đổi vị trí ngoặc, ví dụ A+(B+C), không chỉ đổi A và B.", "edits": {}
+  },
+  {
+    "id": "b2-31", "lesson": "logic-laws",
+    "prerequisites": ["Ngoặc xác định nhóm được tính trước.", "AND ba đầu vào bằng 1 chỉ khi A,B,C đều 1."],
+    "steps": ["Vế trái tính BC trước, vế phải tính AB trước; thứ tự A,B,C giữ nguyên.", "Nếu có một bit 0 thì cả hai vế đều bằng 0; nếu 111 thì cả hai bằng 1.", "Đẳng thức đổi nhóm tính trước nên thuộc luật kết hợp."],
+    "check": "Theo ABC=000 đến 111, cả A(BC) và (AB)C đều có cột 0,0,0,0,0,0,0,1.",
+    "pitfall": "Không gọi là giao hoán vì không có toán hạng nào đổi chỗ.", "edits": {}
+  },
+  {
+    "id": "b2-32", "lesson": "logic-laws",
+    "prerequisites": ["Phân phối là đưa phép ngoài ngoặc vào từng thành phần bên trong.", "A(B+C) nghĩa là A AND với kết quả B OR C."],
+    "steps": ["Nhận A là thừa số ngoài ngoặc B+C.", "Cho A AND với B được AB, với C được AC, rồi OR hai nhánh: AB+AC.", "Chọn A·(B+C)=A·B+A·C."],
+    "check": "Nếu A=0 thì hai vế đều 0; nếu A=1 thì hai vế đều B+C, bao quát mọi B,C.",
+    "pitfall": "A+B=B+A chỉ đổi thứ tự; không có một AND được đưa vào tổng.", "edits": {}
+  },
+  {
+    "id": "b2-33", "lesson": "logic-laws",
+    "prerequisites": ["AND phân phối qua OR có mẫu X(Y+Z)=XY+XZ.", "Boole còn có OR phân phối qua AND, nhưng đó là dạng khác."],
+    "steps": ["Khớp X=A,Y=B,Z=C vào mẫu AND ngoài tổng.", "Thu được A(B+C)=AB+AC; chọn đẳng thức A·(B+C)=A·B+A·C.", "A+BC=(A+B)(A+C) đặt OR ở ngoài tích nên đúng về toán nhưng không đúng hướng đề yêu cầu."],
+    "check": "Theo ABC=000,001,010,011,100,101,110,111, hai vế A(B+C)=AB+AC cùng cho 0,0,0,0,0,1,1,1.",
+    "pitfall": "Đề hỏi AND phân phối qua OR; không chọn A+BC=(A+B)(A+C) chỉ vì nó cũng là đẳng thức đúng.", "edits": {}
+  },
+  {
+    "id": "b2-34", "lesson": "logic-laws",
+    "prerequisites": ["Hai nhánh đưa vào OR tạo tổng logic các đầu ra nhánh.", "Nhánh AB chỉ bật trong các trường hợp A đã bật."],
+    "steps": ["Viết đầu ra F=A+AB.", "Đặt A chung: F=A(1+B).", "Rút 1+B=1 rồi A·1=A; chọn A."],
+    "check": "Tại 10, F=1 nên B và AB đều sai; tại 01, F=0 nên A+B sai; A khớp đủ bốn hàng.",
+    "pitfall": "Nhánh AB là điều kiện chặt hơn A, không tạo thêm trường hợp bật.", "edits": {}
+  },
+  {
+    "id": "b2-35", "lesson": "logic-laws",
+    "prerequisites": ["Hấp thụ bỏ nhánh hẹp khi đã có nhánh rộng bao trùm.", "AB=1 luôn kéo theo A=1."],
+    "steps": ["Xét A=0: AB=0 và A+AB=0.", "Xét A=1: A+AB=1 dù B là 0 hay 1.", "A đã bao trùm nhánh AB nên đẳng thức dùng luật hấp thụ."],
+    "check": "Đặt A chung cho A(1+B)=A, chứng minh nhánh AB bị bỏ mà cột 0,0,1,1 không đổi.",
+    "pitfall": "Luật kết hợp chỉ chuyển ngoặc, không tự loại được nhánh AB.", "edits": {}
+  },
+  {
+    "id": "b2-36", "lesson": "logic-laws",
+    "prerequisites": ["A(A+B) là AND giữa A và một tổng OR.", "Luật lũy đẳng cho AA=A; hấp thụ cho A+AB=A."],
+    "steps": ["Phân phối A(A+B)=AA+AB.", "Dùng AA=A được A+AB.", "Hấp thụ AB vào A được A, chọn A."],
+    "check": "Nếu A=0 thì tích bằng 0; nếu A=1 thì ngoặc 1+B=1 và tích bằng 1, đúng A.",
+    "pitfall": "AB sai tại 10 vì biểu thức đề cho 1·(1+0)=1, còn AB=0.", "edits": {}
+  },
+  {
+    "id": "b2-37", "lesson": "logic-demorgan",
+    "prerequisites": ["Tích AND là biểu thức A·B.", "Dấu đảo ngoài một tích cần đổi AND sang OR và đảo từng thừa số."],
+    "steps": ["Giữ vế trái là phủ định tích: (A·B)′.", "Đưa đảo vào: A đổi thành A′, B thành B′, dấu · thành +.", "Chọn (A·B)′=A′+B′."],
+    "check": "Ở 00,01,10,11, (AB)′ và A′+B′ cùng cho 1,1,1,0; A′B′ chỉ cho 1,0,0,0.",
+    "pitfall": "(A+B)′=A′B′ là De Morgan đúng nhưng khai triển phủ định tổng, không phải tích được hỏi.", "edits": {}
+  },
+  {
+    "id": "b2-38", "lesson": "logic-demorgan",
+    "prerequisites": ["A+B là OR, bật khi có ít nhất một bit 1.", "Đảo OR chỉ bật khi cả A,B đều 0."],
+    "steps": ["Muốn (A+B)′=1 thì cần A+B=0.", "OR bằng 0 đòi A=0 và B=0, tương ứng A′=1 và B′=1.", "Điều kiện đồng thời này viết A′·B′, chọn (A+B)′=A′·B′."],
+    "check": "Cột của cả hai vế theo 00,01,10,11 là 1,0,0,0.",
+    "pitfall": "Đảo cả tổng khác giữ nguyên tổng; ở 00, A+B=0 nhưng (A+B)′=1.", "edits": {}
+  },
+  {
+    "id": "b2-39", "lesson": "logic-laws",
+    "prerequisites": ["AB chỉ bằng 1 khi A đã bằng 1.", "Luật hấp thụ có mẫu X+XY=X."],
+    "steps": ["Khớp X=A,Y=B vào mẫu A+AB.", "Rút gọn được A vì nhánh AB không thêm hàng bật nào.", "Chọn luật hấp thụ; kết quả rút gọn là A."],
+    "check": "A=0,B=1 cho A+AB=0+0=0, còn A+B=1, bác bỏ dòng A+AB=A+B được nhắc trong lời giải gốc.",
+    "pitfall": "Không chép kết quả A+B từ tài liệu nguồn khi một phản ví dụ 01 đã cho thấy nó sai.", "edits": {}
+  },
+  {
+    "id": "b2-40", "lesson": "logic-laws",
+    "prerequisites": ["Luật Boole là đẳng thức đúng với mọi tổ hợp bit.", "Tên phép toán như AND,OR khác tên luật như giao hoán, hấp thụ."],
+    "steps": ["Kiểm tra ví dụ đơn vị A+0=A và phần bù A+A′=1: đây là các luật đổi biểu thức.", "Kiểm tra hấp thụ A+AB=A và De Morgan (AB)′=A′+B′: đây cũng là các luật Boole.", "Chọn danh sách luật phần tử đơn vị, phần tử không/thống trị, lũy đẳng, phần bù, giao hoán, kết hợp, phân phối, hấp thụ và De Morgan; các danh sách còn lại nêu phép số học, hệ đếm hoặc tên cổng."],
+    "check": "Thay A=0 rồi A=1 vào A+0=A và A+A′=1 đều đúng, minh họa tính đúng mọi đầu vào của luật.",
+    "pitfall": "AND,OR,XOR,NAND là phép toán/cổng, không phải một danh sách đầy đủ các luật biến đổi.", "edits": {}
+  },
+  {
+    "id": "b3-1", "lesson": "logic-gates",
+    "prerequisites": ["Cổng logic biến các bit vào thành bit ra theo quy tắc cố định.", "AND chỉ bật khi tất cả điều kiện đầu vào đều đúng."],
+    "steps": ["Với hai đầu vào, điều kiện đề chỉ cho phép bật ở 11.", "Các hàng 00,01,10 phải cho 0, nên cột cần tìm là 0,0,0,1.", "Đó là cột AND, chọn AND; nếu có thêm đầu vào thì vẫn phải tất cả cùng 1."],
+    "check": "OR bật ở 01 nên không đạt, XOR tắt ở 11 nên không đạt, còn NOT không kết hợp các đầu vào.",
+    "pitfall": "Một đầu vào 1 chưa đủ bật AND khi bất kỳ đầu vào khác vẫn là 0.", "edits": {}
+  },
+  {
+    "id": "b3-2", "lesson": "logic-gates",
+    "prerequisites": ["Ít nhất một gồm trường hợp một hoặc nhiều đầu vào bật.", "OR chỉ tắt khi mọi đầu vào bằng 0."],
+    "steps": ["Với hai bit, 00 không có bit 1 nên cho 0.", "01,10 và 11 đều có ít nhất một bit 1 nên cùng cho 1.", "Cột 0,1,1,1 là OR, chọn OR."],
+    "check": "XNOR bật ở 00 còn đề cần tắt; AND tắt ở 01 còn đề cần bật, chỉ OR phù hợp.",
+    "pitfall": "Ít nhất một không có nghĩa là đúng một: 11 cũng phải cho đầu ra 1.", "edits": {}
+  },
+  {
+    "id": "b3-3", "lesson": "logic-gates",
+    "prerequisites": ["NOT là cổng một đầu vào.", "Đảo giá trị nghĩa là đổi 0 thành 1 và 1 thành 0."],
+    "steps": ["Đưa 0 vào NOT thì đầu ra bằng 1.", "Đưa 1 vào NOT thì đầu ra bằng 0.", "Hai ánh xạ đều là đảo đầu vào, nên chọn Đảo giá trị đầu vào."],
+    "check": "Đưa kết quả qua một NOT nữa trả 0→1→0 và 1→0→1, đúng tính đảo hai lần.",
+    "pitfall": "NOT không cộng hay nhân hai bit vì nó chỉ nhận một đầu vào logic.", "edits": {}
+  },
+  {
+    "id": "b3-4", "lesson": "logic-gates",
+    "prerequisites": ["NOT cho giá trị đối lại của bit nhận vào.", "Hai bit logic cho phép chỉ là 0 và 1."],
+    "steps": ["Gọi đầu vào X=1, đầu ra Y=X′.", "Đảo bit 1 thành bit 0 nên Y=1′=0.", "Chọn phương án 0."],
+    "check": "Luật phần bù X·X′=0 với X=1 đòi X′=0, xác nhận kết quả.",
+    "pitfall": "Trả lại 1 là giữ nguyên tín hiệu như bộ đệm, không phải NOT.", "edits": {}
+  },
+  {
+    "id": "b3-5", "lesson": "logic-gates",
+    "prerequisites": ["AND có biểu thức Y=AB.", "Chỉ hàng A=1,B=1 mới làm AND bật."],
+    "steps": ["Ghi hai đầu vào của cổng: A=1 và B=0.", "Tính Y=AB=1·0=0 vì có thừa số 0.", "Đầu ra một bit là 0, chọn 0."],
+    "check": "Tưởng tượng hai công tắc nối tiếp: B mở nên không dẫn dù A đóng.",
+    "pitfall": "Không lấy giá trị A=1 làm đầu ra mà bỏ qua B=0.", "edits": {}
+  },
+  {
+    "id": "b3-6", "lesson": "logic-gates",
+    "prerequisites": ["OR có biểu thức Y=A+B.", "OR cần ít nhất một bit 1 để cho đầu ra 1."],
+    "steps": ["Thay A=B=0 vào Y=A+B.", "Tính Y=0 OR 0=0 vì không nhánh nào bật.", "Chọn 0."],
+    "check": "Dùng luật X+0=X với X=0 cũng cho 0+0=0.",
+    "pitfall": "NOR mới đảo 00 thành 1; bài này chỉ có OR.", "edits": {}
+  },
+  {
+    "id": "b3-7", "lesson": "logic-gates",
+    "prerequisites": ["AND cho tích AB.", "Cổng NOT sau AND đảo cả tích, không chỉ đảo B."],
+    "steps": ["Đặt X=AB là đầu ra tầng AND.", "Sau NOT, Y=X′=(AB)′.", "Cổng thực hiện trực tiếp phủ định AND có tên NAND, chọn NAND."],
+    "check": "Theo 00,01,10,11, tầng AND là 0,0,0,1; đảo được 1,1,1,0, đúng bảng NAND.",
+    "pitfall": "XNOR cũng có dấu đảo trong tên nhưng nó đảo XOR, không đảo AND.", "edits": {}
+  },
+  {
+    "id": "b3-8", "lesson": "logic-gates",
+    "prerequisites": ["OR cho tổng logic A+B.", "NOT sau một cổng đảo đầu ra của cổng ấy."],
+    "steps": ["Đặt X=A+B sau tầng OR.", "Đảo X được Y=(A+B)′.", "Biểu thức phủ định OR là NOR, chọn NOR."],
+    "check": "OR có cột 0,1,1,1 theo 00,01,10,11; NOT biến thành 1,0,0,0 là cột NOR.",
+    "pitfall": "NAND đảo tích AB, còn mạch đang đảo tổng A+B.", "edits": {}
+  },
+  {
+    "id": "b3-9", "lesson": "logic-gates",
+    "prerequisites": ["NAND là AND rồi NOT.", "1·1=1 và 1′=0."],
+    "steps": ["Tính tầng AND với A=1,B=1: X=1·1=1.", "NAND đảo X: Y=X′=1′=0.", "Chọn đầu ra cuối 0."],
+    "check": "De Morgan cho Y=A′+B′=0+0=0, khớp cách tính hai tầng.",
+    "pitfall": "Đáp án 1 mới là kết quả trung gian AND, chưa thực hiện chữ N của NAND.", "edits": {}
+  },
+  {
+    "id": "b3-10", "lesson": "logic-gates",
+    "prerequisites": ["NOR là OR rồi NOT.", "0+0=0 theo OR, và NOT của 0 bằng 1."],
+    "steps": ["Tính OR hai đầu vào: X=0+0=0.", "Đảo kết quả: Y=X′=0′=1.", "Chọn 1."],
+    "check": "Viết bằng De Morgan Y=A′B′=1·1=1, trùng kết quả.",
+    "pitfall": "Chọn 0 là quên tầng đảo của NOR.", "edits": {}
+  },
+  {
+    "id": "b3-11", "lesson": "logic-gates",
+    "prerequisites": ["XOR hai bit chỉ bật khi hai giá trị khác nhau.", "OR thông thường còn bật khi cả hai cùng 1."],
+    "steps": ["Tính XOR tại 00 và 11 được 0 vì các bit bằng nhau.", "Tính tại 01 và 10 được 1 vì các bit khác nhau.", "Chọn điều kiện Hai đầu vào khác nhau."],
+    "check": "A′B+AB′ có hai hạng lần lượt bắt hàng 01 và 10, đúng hai hàng XOR bật.",
+    "pitfall": "Điều kiện ít nhất một đầu vào 0 nhận thừa hàng 00.", "edits": {}
+  },
+  {
+    "id": "b3-12", "lesson": "logic-gates",
+    "prerequisites": ["XOR hai đầu vào là phép kiểm tra khác nhau.", "Hai giá trị 1 và 1 là giống nhau."],
+    "steps": ["Thay A=B=1 vào A⊕B.", "Cặp 11 không thỏa điều kiện hai bit khác nhau.", "Vì thế 1⊕1=0, chọn 0."],
+    "check": "Theo A′B+AB′, thay 11 được 0·1+1·0=0+0=0.",
+    "pitfall": "OR(1,1)=1, nhưng đổi XOR thành OR sẽ trả sai câu này.", "edits": {}
+  },
+  {
+    "id": "b3-13", "lesson": "logic-gates",
+    "prerequisites": ["XNOR là phủ định đầu ra XOR.", "XOR bằng 0 ở hai hàng giống nhau 00 và 11."],
+    "steps": ["Ở 00 và 11, XOR=0 nên XNOR=1.", "Ở 01 và 10, XOR=1 nên XNOR=0.", "Hai hàng bật là hai đầu vào giống nhau; chọn điều kiện đó."],
+    "check": "Công thức AB+A′B′ bật tại 11 hoặc 00, trùng bảng XNOR.",
+    "pitfall": "Chỉ khi cả hai bằng 0 bỏ sót hàng 11, nơi XNOR cũng bằng 1.", "edits": {}
+  },
+  {
+    "id": "b3-14", "lesson": "logic-gates",
+    "prerequisites": ["XNOR kiểm tra hai bit bằng nhau.", "XNOR bằng NOT của XOR."],
+    "steps": ["Với A=1,B=0, hai đầu vào khác nhau nên XOR=1.", "Đảo XOR để lấy XNOR: 1′=0.", "Kết luận đầu ra là 0, chọn 0."],
+    "check": "AB+A′B′=1·0+0·1=0, xác minh bằng công thức riêng của XNOR.",
+    "pitfall": "Cặp đầu vào 10 không phải một giá trị đầu ra; đầu ra XNOR chỉ một bit.", "edits": {}
+  },
+  {
+    "id": "b3-15", "lesson": "logic-gates",
+    "prerequisites": ["Vạn năng nghĩa là chỉ dùng nhiều cổng cùng một loại vẫn dựng được mọi hàm Boole.", "Có đủ NOT,AND,OR thì dựng được mọi hàm dưới dạng tổng các tích."],
+    "steps": ["Dùng NAND(A,A)=(AA)′=A′ để dựng NOT.", "Đặt X=NAND(A,B), rồi NAND(X,X)=X′=AB để dựng AND.", "Dùng NAND(A′,B′)=(A′B′)′=A+B để dựng OR, các dấu đảo cũng lấy từ NAND.", "NAND dựng được cả ba phép cơ bản, nên chọn NAND."],
+    "check": "Mạch OR bằng NAND vừa dựng cho đầu ra 0,1,1,1 tại 00,01,10,11, xác nhận việc ghép không chỉ tạo được NOT.",
+    "pitfall": "Chỉ AND không đảo được A; chỉ NOT không kết hợp được hai tín hiệu.", "edits": {}
+  },
+  {
+    "id": "b3-16", "lesson": "logic-gates",
+    "prerequisites": ["Một loại cổng vạn năng tự nó có thể dựng NOT,AND,OR.", "NAND đảo AND, NOR đảo OR; mỗi loại có thể nối chung hai đầu vào để đảo một bit."],
+    "steps": ["Với NAND, tạo A′=NAND(A,A), AB bằng đảo lại NAND(A,B), và A+B=NAND(A′,B′).", "Với NOR, tạo A′=NOR(A,A), A+B bằng đảo lại NOR(A,B), và AB=NOR(A′,B′).", "Mỗi loại riêng đều có đủ ba phép cơ bản; chọn NAND và NOR."],
+    "check": "NOR(A′,B′)=(A′+B′)′=AB theo De Morgan; kiểm tra 00,01,10,11 cho 0,0,0,1.",
+    "pitfall": "Không hiểu cặp NAND và NOR là bắt buộc dùng chung: từng loại riêng đã vạn năng.", "edits": {}
+  },
+  {
+    "id": "b3-17", "lesson": "logic-gates",
+    "prerequisites": ["Dấu · và cách viết AB đều biểu diễn AND.", "Cổng trực tiếp thực hiện phép toán đang viết, chưa thêm đảo."],
+    "steps": ["Đọc Y=A·B là Y bằng A AND B.", "Biểu thức không có dấu ′ nên không đảo đầu ra.", "Cổng trực tiếp là AND, chọn AND."],
+    "check": "Y chỉ bật ở AB=11; bảng AND là 0,0,0,1, còn NAND là 1,1,1,0 nên không thể chọn NAND.",
+    "pitfall": "Không thêm một NOT khi biểu thức không có dấu phủ định.", "edits": {}
+  },
+  {
+    "id": "b3-18", "lesson": "logic-gates",
+    "prerequisites": ["Dấu + biểu diễn OR.", "Dấu ′ ngoài ngoặc đảo cả kết quả trong ngoặc."],
+    "steps": ["Tính phần trong ngoặc X=A+B, đó là OR.", "Đầu ra Y=X′ nên OR được theo sau bởi NOT.", "OR rồi NOT là NOR, chọn NOR."],
+    "check": "Y=(A+B)′=A′B′ chỉ bật ở 00, đúng bảng NOR và khác AND chỉ bật ở 11.",
+    "pitfall": "Không đọc (A+B)′ thành A+B′; dấu đảo áp dụng cho cả tổng.", "edits": {}
+  },
+  {
+    "id": "b3-19", "lesson": "logic-gates",
+    "prerequisites": ["Mạch nối tầng lấy đầu ra cổng trước làm đầu vào cổng sau.", "AND với 0 bằng 0; NOT của 0 bằng 1."],
+    "steps": ["Đặt X=AB cho dây giữa AND và NOT.", "Thay A=1,B=0 được X=1·0=0.", "Tính đầu ra cuối Y=X′=0′=1, chọn 1."],
+    "check": "Theo De Morgan, Y=A′+B′=0+1=1, xác nhận bằng cách tính khác.",
+    "pitfall": "Giá trị dây giữa bằng 0 chưa phải đầu ra cuối cùng của mạch.", "edits": {}
+  },
+  {
+    "id": "b3-20", "lesson": "logic-gates",
+    "prerequisites": ["Ngoặc được tính trước, ở đây là OR giữa A và B.", "Tích với C yêu cầu cả kết quả ngoặc và C cùng bằng 1."],
+    "steps": ["Thay A=1,B=0 vào ngoặc: X=A+B=1+0=1.", "C=1 nên Y=X·C=1·1=1.", "Chọn giá trị đầu ra 1."],
+    "check": "Phân phối Y=AC+BC=1·1+0·1=1+0=1, khớp cách tính trong ngoặc trước.",
+    "pitfall": "Không nối giá trị ngoặc và C thành chuỗi 11 hoặc 10; phải tính phép AND cuối.", "edits": {}
+  },
+  {
+    "id": "b4-1", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Hàm Boole nhận bit vào và cho bit ra.", "K-map sắp các hàng bảng chân trị thành ô để nhìn ra các nhóm có thể ghép."],
+    "steps": ["Xét hai ô AB=01 và 11 đều bằng 1, tương ứng A′B và AB.", "Hai ô chỉ khác A, ghép được A′B+AB=(A′+A)B=B.", "Việc ghép biến biểu thức dài thành B cho thấy mục đích K-map là rút gọn biểu thức Boole; chọn đáp án đó."],
+    "check": "B bật đúng tại 01 và 11, giữ nguyên hàm ban đầu nhưng ít biến trong biểu thức hơn.",
+    "pitfall": "Các số nhị phân dùng làm nhãn ô không biến K-map thành công cụ đổi cơ số.", "edits": {}
+  },
+  {
+    "id": "b4-2", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Biểu thức Boole dùng biến 0/1 và phép AND,OR,NOT.", "Rút gọn phải giữ nguyên đầu ra ở mọi tổ hợp đầu vào."],
+    "steps": ["Lấy hàm F=A′B′+A′B, đầu ra bật ở AB=00 và 01.", "Đặt hai ô 1 kề nhau lên K-map, B thay đổi và A giữ 0 nên F=A′.", "Đối tượng vừa rút gọn là biểu thức logic Boole, chọn phương án này."],
+    "check": "A′ bằng 1 ở 00,01 và bằng 0 ở 10,11; kết quả giữ nguyên bảng logic của F.",
+    "pitfall": "Phép + trên K-map là OR, không phải phép cộng số học có nhớ.", "edits": {}
+  },
+  {
+    "id": "b4-3", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Mỗi biến có hai giá trị 0 và 1.", "Mỗi ô K-map ứng với một tổ hợp giá trị của tất cả biến."],
+    "steps": ["Biến A có 2 lựa chọn, với mỗi lựa chọn B lại có 2 lựa chọn.", "Nhân 2·2=2²=4 tổ hợp: 00,01,10,11.", "Mỗi tổ hợp cần một ô, nên K-map có 4 ô; chọn 4."],
+    "check": "Bản đồ 2 hàng theo A và 2 cột theo B có 2·2=4 ô.",
+    "pitfall": "Hai biến không có nghĩa là hai ô; còn phải biểu diễn mọi tổ hợp của chúng.", "edits": {}
+  },
+  {
+    "id": "b4-4", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Thêm một biến nhị phân làm số tổ hợp tăng gấp đôi.", "K-map n biến có 2ⁿ ô, mỗi ô ứng với một tổ hợp."],
+    "steps": ["Hai biến đầu có 2²=4 tổ hợp.", "Biến thứ ba có hai giá trị cho mỗi tổ hợp cũ, nên có 4·2=8=2³.", "Vì vậy bản đồ ba biến có 8 ô, chọn 8."],
+    "check": "Dùng A làm 2 hàng và BC làm 4 cột Gray, số ô là 2·4=8.",
+    "pitfall": "3·2=6 đếm nhầm số biến nhân hai; phải nhân ba thừa số 2.", "edits": {}
+  },
+  {
+    "id": "b4-5", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Bốn biến nhị phân chọn giá trị độc lập.", "Số ô bằng số tổ hợp đầu vào, không bằng số biến."],
+    "steps": ["Mỗi A,B,C,D có 2 khả năng.", "Nhân 2·2·2·2=2⁴=16 tổ hợp.", "Mỗi tổ hợp là một ô, chọn 16."],
+    "check": "Hàng AB có 4 mã Gray và cột CD có 4 mã Gray, tạo 4·4=16 ô.",
+    "pitfall": "Không dùng 4·2=8; 8 chỉ đủ biểu diễn ba biến.", "edits": {}
+  },
+  {
+    "id": "b4-6", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Nhóm K-map hợp lệ là hình chữ nhật có thể nối qua mép, chứa ô 1 hoặc ô X được phép dùng.", "Mỗi biến được khử làm số tổ hợp trong nhóm tăng gấp đôi."],
+    "steps": ["Chưa khử biến nào thì một minterm tạo nhóm 1=2⁰ ô.", "Khử lần lượt 1,2,3 biến cần 2,4,8 ô tương ứng.", "Các kích thước đều là lũy thừa của 2, chọn Lũy thừa của 2."],
+    "check": "Hai ô XB′ và XB ghép thành X; bốn ô với hai biến tự do ghép thành một hạng thiếu hai biến, đúng quy tắc nhân đôi.",
+    "pitfall": "Kích thước lũy thừa 2 là điều kiện cần; bốn ô hình chữ L vẫn không phải nhóm hợp lệ.", "edits": {}
+  },
+  {
+    "id": "b4-7", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Kích thước nhóm phải là 1,2,4,8,... .", "Ngoài số ô, nhóm còn phải có hình chữ nhật hợp lệ, kể cả khi nối mép."],
+    "steps": ["Liệt kê lũy thừa 2 gần các đáp án: 2,4,8.", "3,5,6 không nằm trong danh sách; 8=2³ nằm trong danh sách.", "Chọn 8 là kích thước có thể tạo nhóm hợp lệ, ví dụ một hình chữ nhật 2×4 ô 1."],
+    "check": "Trong K-map bốn biến, nhóm A=0 có 8 ô và bỏ được B,C,D, chứng minh kích thước 8 thực sự dùng được.",
+    "pitfall": "Tám ô liên thông nhưng ngoằn ngoèo không tự tạo thành một nhóm chuẩn.",
+    "edits": {"e": "8=2³ là kích thước cho phép của một nhóm K-map. Để thực sự hợp lệ, 8 ô phải tạo hình chữ nhật theo thứ tự Gray, có thể nối qua mép, và không chứa ô 0 khi đang nhóm các ô 1.", "d": ["3 không là lũy thừa của 2 nên không thể là kích thước một nhóm chuẩn.", "5 không là lũy thừa của 2 nên không thể là kích thước một nhóm chuẩn.", "6 không là lũy thừa của 2; có thể cần nhiều nhóm khác nhau để phủ sáu ô 1.", "8=2³ là kích thước cho phép, ví dụ hình chữ nhật 2×4 ô 1; chỉ kề nhau mà sai hình dạng vẫn chưa đủ.", "Chọn 8 về kích thước. Khi vẽ nhóm, phải kiểm tra thêm hình chữ nhật hợp lệ và không chứa ô 0."]}
+  },
+  {
+    "id": "b4-8", "lesson": "logic-kmap-groups",
+    "prerequisites": ["K-map bốn biến bắt đầu với minterm có bốn biến.", "Một nhóm hợp lệ 2ᵏ ô bỏ được k biến."],
+    "steps": ["Nhóm 1=2⁰ ô còn 4−0=4 biến; nhóm 2=2¹ ô còn 3 biến.", "Nhóm 4=2² ô còn 4−2=2 biến; nhóm 8=2³ ô còn 4−3=1 biến.", "Trong bốn lựa chọn, 1 biến là ít nhất, nên chọn Nhóm 8 ô."],
+    "check": "Một nhóm A=1 gồm đủ 8 tổ hợp B,C,D tạo hạng A, thực sự chỉ còn một biến.",
+    "pitfall": "Nhóm 8 khử 3 biến, không phải còn 3 biến; nhóm 16 còn ít hơn nhưng không có trong lựa chọn.", "edits": {}
+  },
+  {
+    "id": "b4-9", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Hai ô kề khác đúng một bit đầu vào.", "Biến và phần bù OR với nhau bằng 1."],
+    "steps": ["Lấy cặp ô AB=10 và 11, tương ứng AB′ và AB.", "Gộp hai hạng: AB′+AB=A(B′+B)=A·1=A.", "B đã bị loại khỏi hạng, nên mục đích nhóm là loại bỏ biến khỏi biểu thức; chọn đáp án đó."],
+    "check": "Hạng A vẫn bật tại 10,11 và tắt tại 00,01, nên khử B không làm đổi hàm.",
+    "pitfall": "Nhóm không xóa các trường hợp đầu vào; chỉ xóa ký hiệu biến không cần trong biểu thức rút gọn.", "edits": {}
+  },
+  {
+    "id": "b4-10", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Nhãn K-map chuẩn đi theo Gray, mỗi bước đổi đúng một bit.", "Kề logic xét khác biệt bit, gồm cả cặp ô qua hai mép đối diện."],
+    "steps": ["So 00 với 01: chỉ B đổi nên đây là một cặp kề.", "So 00 với 11: A và B cùng đổi nên không kề.", "Quy tắc phù hợp là tổ hợp đầu vào khác nhau đúng một biến, chọn phương án này."],
+    "check": "Mép đầu 00 và mép cuối 10 trong dãy Gray 00,01,11,10 chỉ khác bit đầu, xác nhận kề vòng.",
+    "pitfall": "Cùng hàng chưa chắc kề: các cột 00 và 11 khác hai bit nên không kề trực tiếp.", "edits": {}
+  },
+  {
+    "id": "b4-11", "lesson": "logic-kmap-minterms",
+    "prerequisites": ["Σm liệt kê các chỉ số mà hàm bằng 1; các chỉ số còn lại bằng 0.", "Theo AB với A là bit cao, chỉ số m=2A+B; bit 0 viết biến đảo."],
+    "steps": ["Đổi minterm 1 thành AB=01, minterm 3 thành AB=11.", "Viết F=A′B+AB và đặt B chung: F=(A′+A)B.", "A′+A=1 nên F=B, chọn B."],
+    "check": "B bật đúng tại chỉ số 1,3 và tắt tại 0,2; A+B còn bật thừa ở chỉ số 2.",
+    "pitfall": "Đảo A thành bit thấp sẽ làm đọc sai các chỉ số; phải giữ thứ tự AB.",
+    "edits": {"t": "Cho hàm Boole F(A,B)=Σm(1,3), đánh số minterm theo AB với A là bit cao nhất. Biểu thức rút gọn là gì?"}
+  },
+  {
+    "id": "b4-12", "lesson": "logic-kmap-minterms",
+    "prerequisites": ["Với thứ tự AB, minterm 0 là 00 và minterm 1 là 01.", "Biến cố định 0 được viết dạng đảo; biến thay đổi đủ hai giá trị có thể bị khử trong cặp kề."],
+    "steps": ["Đổi 0,1 sang 00,01: A luôn 0, B lần lượt 0 và 1.", "Viết F=A′B′+A′B=A′(B′+B).", "Dùng B′+B=1 được F=A′, chọn A′."],
+    "check": "A′ có cột 1,1,0,0 theo chỉ số 0,1,2,3, đúng hai minterm đã cho và không thêm ô 1.",
+    "pitfall": "B′ bật ở chỉ số 2 và tắt ở chỉ số 1 nên không thể thay cho A′.",
+    "edits": {"t": "Cho hàm Boole F(A,B)=Σm(0,1), đánh số minterm theo AB với A là bit cao nhất. Biểu thức rút gọn là gì?"}
+  },
+  {
+    "id": "b4-13", "lesson": "logic-kmap-minterms",
+    "prerequisites": ["Theo ABC, chỉ số m=4A+2B+C, C là bit thấp nhất.", "Nhóm bốn ô hợp lệ khử hai biến nếu chúng thay đổi đủ bốn tổ hợp."],
+    "steps": ["Đổi 1,3,5,7 thành 001,011,101,111.", "C luôn bằng 1, còn AB chạy đủ 00,01,10,11 nên bốn ô tạo nhóm hợp lệ.", "Viết F=C(A′B′+A′B+AB′+AB)=C(A′+A)(B′+B)=C.", "Chọn C."],
+    "check": "C=1 đúng ở mọi chỉ số lẻ 1,3,5,7 và bằng 0 ở mọi chỉ số chẵn 0,2,4,6.",
+    "pitfall": "A và B đều có lúc 0,lúc 1 nên không giữ chúng; C′ lại bật ở chính các chỉ số chẵn ngoài đề.",
+    "edits": {"t": "Cho hàm ba biến F(A,B,C)=Σm(1,3,5,7), đánh số minterm theo ABC với A là bit cao nhất và C là bit thấp nhất. Biểu thức rút gọn là gì?"}
+  },
+  {
+    "id": "b4-14", "lesson": "logic-kmap-minterms",
+    "prerequisites": ["Theo ABC, các số chẵn có C=0 vì C là bit thấp nhất.", "Một biến luôn bằng 0 trong nhóm ô 1 được giữ dưới dạng phần bù."],
+    "steps": ["Viết 0,2,4,6 thành 000,010,100,110.", "AB có đủ bốn tổ hợp trong khi C luôn 0, nên nhóm bốn ô giữ C′.", "Đặt C′ chung: F=C′(A′+A)(B′+B)=C′.", "Chọn C′."],
+    "check": "C′ cho cột 1,0,1,0,1,0,1,0 theo chỉ số 0 đến 7, trùng đúng tập {0,2,4,6}.",
+    "pitfall": "C luôn bằng 0 tại ô 1 không có nghĩa là viết hạng C; cần C′ để hạng đó bằng 1.",
+    "edits": {"t": "Cho hàm F(A,B,C)=Σm(0,2,4,6), đánh số minterm theo ABC với A là bit cao nhất và C là bit thấp nhất. Biểu thức rút gọn là gì?"}
+  },
+  {
+    "id": "b4-15", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Nhóm K-map hợp lệ có dạng hình chữ nhật, kể cả khi nối qua mép.", "Nhóm 2ᵏ ô khử k biến, còn n−k biến trong hạng."],
+    "steps": ["Nhóm có 4 ô, mà 4=2·2=2².", "Hai lần nhân đôi tương ứng hai biến được phép đổi tự do, nên khử 2 biến.", "Bản đồ bốn biến còn 4−2=2 biến trong hạng, nhưng đề hỏi số bị khử: chọn 2."],
+    "check": "Ví dụ các ô ABCD=0000,0001,0100,0101 giữ A=0,C=0 và cho B,D đổi; hạng còn A′C′, mất đúng B,D.",
+    "pitfall": "Bốn ô hình chữ L có thể liên thông nhưng không khử được hai biến thành một hạng; cần nhóm hình chữ nhật hợp lệ.",
+    "edits": {"t": "Trong K-map 4 biến, một nhóm hợp lệ gồm 4 ô giá trị 1 tạo hình chữ nhật (có thể nối qua mép) loại bỏ được bao nhiêu biến?"}
+  },
+  {
+    "id": "b4-16", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Bốn biến tạo minterm gồm đủ bốn biến trước khi nhóm.", "Mỗi lần tăng nhóm gấp đôi bỏ được thêm một biến trong nhóm hợp lệ."],
+    "steps": ["Phân tích kích thước nhóm: 8=2·2·2=2³.", "Ba biến chạy tự do trong nhóm nên loại được 3 biến.", "Còn 4−3=1 biến, nhưng đề hỏi số loại bỏ nên chọn 3."],
+    "check": "Nhóm mọi ô A=1 gồm BCD=000 đến 111 có 8 ô, rút thành A và bỏ đúng B,C,D.",
+    "pitfall": "Đáp án 1 là số biến còn lại, không phải số biến bị loại được hỏi.",
+    "edits": {"t": "Trong K-map 4 biến, một nhóm hợp lệ gồm 8 ô giá trị 1 tạo hình chữ nhật (có thể nối qua mép) loại bỏ được bao nhiêu biến?"}
+  },
+  {
+    "id": "b4-17", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Nhóm càng lớn càng loại được nhiều biến nếu hình dạng hợp lệ.", "Các nhóm có thể dùng chung ô 1 nhưng vẫn phải phủ mọi ô 1 cần thiết."],
+    "steps": ["So nhóm 2 ô với nhóm 4 ô trong bài ba biến: nhóm 2 còn 2 biến, nhóm 4 chỉ còn 1 biến.", "Vì vậy ưu tiên mở rộng thành nhóm lớn nhất hợp lệ thay vì giữ nhiều nhóm nhỏ.", "Cho phép chồng lấp khi cần tạo nhóm lớn và phủ ô; chọn Nên tạo các nhóm lớn nhất có thể."],
+    "check": "Ví dụ F(A,B,C)=Σm(0,1,2,3,4,5): nhóm 0,1,2,3 cho A′, nhóm 0,1,4,5 cho B′, chồng ở 0,1; F=A′+B′ đúng và chỉ tắt tại 6,7.",
+    "pitfall": "Không cấm chồng lấp; sau khi chọn nhóm lớn vẫn cần bỏ nhóm dư, không giữ mọi nhóm lớn một cách máy móc.", "edits": {}
+  },
+  {
+    "id": "b4-18", "lesson": "logic-kmap-groups",
+    "prerequisites": ["Thứ tự Gray hai bit là 00,01,11,10.", "Kề logic nghĩa là hai nhãn đầu vào khác đúng một bit, kể cả qua mép đối diện."],
+    "steps": ["Đặt cột BC theo 00,01,11,10; cột đầu 00 và cột cuối 10 chỉ khác B.", "Giữ hàng A=0, hai ô mép tương ứng ABC=000 và 010 là cặp kề vòng.", "Ghép A′B′C′+A′BC′=A′C′, chứng minh nối qua mép có thể hợp lệ.", "Chọn Có, nếu các ô đó kề nhau về mặt logic."],
+    "check": "Đổi hai minterm 0 và 2 sang nhị phân cho 000 và 010, khác duy nhất B nên việc khử B là đúng.",
+    "pitfall": "Không coi mép giấy là ranh giới logic; cũng không nối qua mép nếu nhãn khác nhiều bit.", "edits": {}
+  },
+  {
+    "id": "b4-19", "lesson": "logic-kmap-groups",
+    "prerequisites": ["K-map sắp tổ hợp để ô kề chỉ khác một bit.", "Luật đại số và nhóm K-map đều phải giữ nguyên bảng đầu ra của hàm."],
+    "steps": ["Xét F=A′B′+A′B: trên bản đồ, hai ô 00,01 nằm sát nhau.", "Nhìn nhóm hai ô thấy A giữ 0, B đổi, nên đọc ngay F=A′.", "Ưu điểm được minh họa là cách trực quan nhận ra phép rút gọn; chọn phương án này."],
+    "check": "Dùng đại số riêng được F=A′(B′+B)=A′, xác nhận hình nhóm biểu diễn cùng phép khử B.",
+    "pitfall": "K-map vẫn cần đầu ra đúng của hàm ban đầu, nên không loại bỏ nhu cầu xác định bảng chân trị trong mọi trường hợp.", "edits": {}
+  },
+  {
+    "id": "b4-20", "lesson": "logic-kmap-minterms",
+    "prerequisites": ["Đánh số theo ABC nghĩa là chỉ số m=4A+2B+C.", "Σm(0,1,2,3) cho hàm bằng 1 tại đúng bốn chỉ số đó và bằng 0 ở 4,5,6,7."],
+    "steps": ["Đổi 0,1,2,3 thành 000,001,010,011 theo ABC.", "A luôn bằng 0; BC chạy đủ 00,01,10,11 nên nhóm bốn ô khử B và C.", "Giữ A ở dạng đảo vì A=0: F=A′, chọn A′."],
+    "check": "Ở các số 4,5,6,7, A=1 nên A′=0; ở 0,1,2,3, A′=1, kiểm tra đủ cả tám hàng.",
+    "pitfall": "Đừng nhầm bốn số đầu nghĩa là B=0; số 2 và 3 có B=1, chỉ A giữ nguyên 0.",
+    "edits": {"t": "Cho hàm F(A,B,C)=Σm(0,1,2,3), đánh số minterm theo ABC với A là bit cao nhất và C là bit thấp nhất. Biểu thức rút gọn là gì?"}
+  }
+]

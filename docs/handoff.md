@@ -1,8 +1,13 @@
-# Bàn giao TCMT 1.4
+# Bàn giao TCMT 1.5
 
 Repo `nguyenminhhieu19nht/tcmt`, nhánh `main`, GitHub Pages từ `/`. Bản công khai [ở đây](https://nguyenminhhieu19nht.github.io/tcmt/). Trên máy tác giả, repo là thư mục con `tcmt` ngay dưới thư mục môn học. Chạy lệnh dưới đây từ gốc repo. Chỉ `tcmt` là repo.
 
 ## Nhật ký và phạm vi
+
+- 1.5 giữ đúng 500 ID (256 giữa kỳ, 244 cuối kỳ), không thêm câu theo đính chính người dùng. `src/review-*.json` có một bản rà soát riêng cho mỗi ID; `src/lessons-*.json` có 49 bài học. `build.py` ghép `edits`, `q.study`, `q.lesson` vào `bank.js` và tạo `lessons.js`. Sửa dữ liệu ở các JSON nguồn rồi dựng lại. Đã thêm 1.675 bước giải và chỉnh 25 mục cũ, giữ nguyên mọi chỉ số đáp án. [Chi tiết rà soát](audit.md).
+- `#pareto` là mục Ôn 80/20 trong Ôn cấp tốc: 51/256 giữa kỳ, 49/244 cuối kỳ, đề riêng 15 câu/kỳ. `paretoSelections` trong `sprint.js` chọn ID cố định và `validateParetoSelection` kiểm tra phạm vi/trùng/lệch số lượng. `run.sprint.kind === 'pareto'` phân biệt phiên mới với lịch cũ, không đổi localStorage key. `#foundations`, `learning.js` và `learning.css` dựng bài học và lời giải dùng chung. `lessons` là mảng bài mới; `chapterLessons` trong `labs.js` là gợi nhớ cũ, tránh trùng tên toàn cục. Câu chỉ dẫn chọn theo nội dung, không theo nhãn A/B/1/2 vì lựa chọn được trộn.
+- PDF 1.5 cho phép một câu nhiều trang và thêm phụ lục bài học. `export_library.py` tìm dòng `Mã tra cứu`, xuất hai lượt để điền mục lục, kiểm tra đủ nội dung rồi ghi `pdf-pages.js`. Không tính trang bằng chỉ số câu nữa. Dựng PDF trước ZIP; đóng gói đủ tệp mới. Không đổi thứ tự câu sau khi xuất PDF nếu chưa xuất lại. Bộ kiểm thử bổ sung `python -X utf8 src/test_learning.py` chạy được với ZIP hoặc URL như `test_web.py`. Kiểm tra 500 câu/2.500 phản hồi, hai lộ trình, liên kết bài học, quay lại buổi dở, giấu lời giải lúc thi, 320–1240 px nền tối/chữ lớn.
+- Trong đề chưa nộp chỉ hiện tên nguồn, không gắn liên kết PDF lời giải; liên kết được phục hồi khi xem lại. Nút Lộ trình của phiên Pareto về đúng `pareto`. `foundations(id)` khôi phục kỳ theo bài được yêu cầu khi người dùng đã đổi kỳ ở trang khác; giữ buổi đang dở để có thể quay lại.
 
 - 1.4.1 bổ sung nhóm truy cập cho sự kiện tự nguyện và phản hồi. Kiểm thử tự động trên web công khai nên chọn từ chối thống kê. Khi cần kiểm tra thống kê, dùng dữ liệu tạm trên máy quản lý hoặc liên kết agent riêng. Phân loại theo nhãn trình duyệt và phiên tab. WebDriver chưa được gắn nhãn vào nhóm tự động khác. Không suy diễn nguồn cho các lượt lịch sử. Đã kiểm tra chuyển đổi dữ liệu cũ, từng nhóm, tổng nội bộ, lọc phản hồi và xuất JSON trên dữ liệu thử.
 
@@ -30,7 +35,9 @@ python -X utf8 src/build.py
 python -X utf8 src/export_library.py
 python -X utf8 src/pack.py
 python -X utf8 src/test_web.py TCMT-offline.zip
+python -X utf8 src/test_learning.py TCMT-offline.zip
 python -X utf8 src/test_web.py https://nguyenminhhieu19nht.github.io/tcmt/
+python -X utf8 src/test_learning.py https://nguyenminhhieu19nht.github.io/tcmt/
 ```
 
 Hai lệnh đầu chỉ dùng với tài liệu cục bộ. `src/extra.txt` dùng tiêu đề nhóm `# mã chương nguồn`, mỗi dòng đặt đáp án đúng đầu tiên, sau đó ba đáp án sai, lời giải, ví dụ và ba phản hồi theo thứ tự. Các tệp cuối kỳ khác theo khóa Word. Kiểm tra `git diff --stat` và so lựa chọn sau khi biên tập. Script kiểm thử cần Python Playwright và Edge. Đã chạy trên Edge với ZIP giải nén khi tắt mạng, làm nhanh, tiếp tục sau tải lại, lưu câu, đổi đáp án, hết giờ sau đóng trang, nộp đủ điểm, mạch AND, vòng lặp và lưu/đọc word MIPS, đổi theme. Đã dựng 403 màn hình ôn ở 390 px và kiểm tra nội dung HTML của 2.015 phản hồi. Các kiểm thử kiểm tra hiển thị và luồng, việc thẩm định học thuật vẫn cần đọc đề và tự giải.

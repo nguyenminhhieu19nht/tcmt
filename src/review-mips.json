@@ -1,0 +1,566 @@
+[
+  {
+    "id": "mux1", "lesson": "mips-mux",
+    "prerequisites": ["Encoder chuẩn biến vị trí một đường vào đang bật thành mã nhị phân của vị trí ấy.", "n bit có 2^n mã khác nhau; chỉ số đầu vào bắt đầu từ 0."],
+    "steps": ["Gọi số đường vào là 2^n, chỉ một đường tích cực theo đề.", "Đường có chỉ số k được biểu diễn bằng mã k dài n bit; chẳng hạn I5 trong tám đường cho 101.", "Vì vậy chiều biến đổi là 2^n đường vào thành n đường mã ra."],
+    "check": "Với n=3, tám vị trí 0–7 khớp đúng tám mã 000–111; chiều ngược mã→đường thuộc decoder.",
+    "pitfall": "Đảo chiều thành n→2^n là nhầm encoder với decoder.", "edits": {}
+  },
+  {
+    "id": "mux2", "lesson": "mips-mux",
+    "prerequisites": ["Ký hiệu 8→3 của encoder nói tám đường vào được mã hóa ra ba đường bit.", "Một bit có hai giá trị nên b bit biểu diễn 2^b vị trí."],
+    "steps": ["Cần biểu diễn tám chỉ số từ 0 đến 7.", "Hai bit chỉ có 2^2=4 mã, chưa đủ; ba bit có 2^3=8 mã.", "Số đầu ra mã là 3."],
+    "check": "Mã lớn nhất 111₂=7 vừa đủ cho đường I7; không cần bit thứ tư.",
+    "pitfall": "8 là số ngõ vào chứ không phải số bit mã ra.", "edits": {}
+  },
+  {
+    "id": "mux3", "lesson": "mips-mux",
+    "prerequisites": ["Mũi tên của khối chỉ chiều từ đầu vào sang đầu ra.", "Encoder 4→2 có một trong bốn đầu vào tích cực và hai bit mã đầu ra."],
+    "steps": ["Đọc số bên trái mũi tên 4→2 là 4.", "Bốn đường dữ liệu đầu vào mang các chỉ số I0, I1, I2, I3.", "Đề hỏi ngõ vào nên trả lời 4; không cộng hai ngõ ra."],
+    "check": "Hai bit ra tạo 00,01,10,11, khớp bốn vị trí vào vừa đếm.",
+    "pitfall": "4+2=6 đếm cả hai phía, không trả lời số ngõ vào.", "edits": {}
+  },
+  {
+    "id": "mux4", "lesson": "mips-mux",
+    "prerequisites": ["Decoder nhận mã nhị phân và chọn đường ra có số thứ tự bằng mã đó.", "Decoder đầy đủ n bit có một đường ra cho mỗi một trong 2^n mã."],
+    "steps": ["Xác định đầu vào là n bit mã, không phải nhiều nguồn dữ liệu riêng.", "Có 2^n giá trị mã nên cần 2^n ngõ ra được đánh số.", "Mỗi mã chọn đúng một đường tương ứng: n bit chọn một trong 2^n ngõ ra."],
+    "check": "Lấy n=2: mã 10₂ chọn Y2 trong Y0–Y3, phù hợp chiều mã→đường.",
+    "pitfall": "Chọn một nguồn dữ liệu là MUX, còn decoder tạo tín hiệu chọn đường.", "edits": {}
+  },
+  {
+    "id": "mux5", "lesson": "mips-mux",
+    "prerequisites": ["Mỗi bit địa chỉ có hai trạng thái 0 hoặc 1.", "Decoder đầy đủ tạo một đường ra cho từng mã địa chỉ đầu vào."],
+    "steps": ["Decoder 3→8 nhận ba bit địa chỉ.", "Số mã địa chỉ là 2×2×2=8.", "Cần tám ngõ ra Y0 đến Y7."],
+    "check": "Đếm các mã 000,001,010,011,100,101,110,111 được đúng tám mã.",
+    "pitfall": "3 là số bit vào; không lấy 8−3 để tính số đầu ra.", "edits": {}
+  },
+  {
+    "id": "mux6", "lesson": "mips-mux",
+    "prerequisites": ["Bit địa chỉ là bit dùng để phân biệt đường được chọn.", "n bit địa chỉ chọn được 2^n đường trong decoder nhị phân đầy đủ."],
+    "steps": ["Cần phân biệt bốn ngõ ra Y0–Y3.", "Tìm n sao cho 2^n=4, được n=2.", "Decoder 2→4 cần hai bit địa chỉ."],
+    "check": "Hai bit cho bốn mã 00,01,10,11; một bit chỉ cho hai mã nên không đủ.",
+    "pitfall": "Bốn dây ra không đòi bốn bit địa chỉ; mã nhị phân dùng hai bit.", "edits": {}
+  },
+  {
+    "id": "mux7", "lesson": "mips-mux",
+    "prerequisites": ["Tích cực cao nghĩa đường được chọn có mức 1.", "Decoder đang cho phép giải mã một mã vào thành một đường ra tích cực."],
+    "steps": ["Đề đã cho enable đang bật nên không xét trạng thái vô hiệu hóa.", "Một mã hợp lệ trong 00–11 xác định đúng một chỉ số 0–3.", "Chỉ đường mang chỉ số ấy bằng 1, ba đường khác bằng 0: có 1 ngõ ra bằng 1."],
+    "check": "Với đầu vào 01, (Y0,Y1,Y2,Y3)=(0,1,0,0), tổng số bit 1 bằng 1.",
+    "pitfall": "Nếu tích cực thấp thì phải đếm đường bằng 0; đề này đã chỉ rõ tích cực cao.", "edits": {}
+  },
+  {
+    "id": "mux8", "lesson": "mips-mux",
+    "prerequisites": ["MUX là bộ chọn một nguồn trong nhiều nguồn dữ liệu.", "Bit chọn điều khiển nguồn nào nối tới đầu ra, không phải dữ liệu cần truyền."],
+    "steps": ["Xét nhiều đầu vào I0,I1,... nhưng chỉ một đường dữ liệu ra Y.", "Mã chọn S xác định Y=I[S], như S=2 thì Y lấy I2.", "Chức năng là chọn một trong nhiều nguồn ra một đường."],
+    "check": "Giữ S=2 và đổi I2 từ 0 lên 1 thì Y đổi theo; đổi I0 không tác động Y, đúng chức năng chọn nguồn.",
+    "pitfall": "Chia một nguồn đến đích chọn thuộc DEMUX, ngược chiều MUX.", "edits": {}
+  },
+  {
+    "id": "mux9", "lesson": "mips-mux",
+    "prerequisites": ["MUX 4→1 có bốn đầu vào dữ liệu, một đầu ra dữ liệu.", "Các bit chọn phải tạo đủ số mã bằng số nguồn cần phân biệt."],
+    "steps": ["Bốn nguồn mang chỉ số 0,1,2,3.", "Hai bit tạo 2^2=4 mã chọn; một bit chỉ tạo hai mã.", "Số bit chọn tối thiểu là 2."],
+    "check": "Ánh xạ 00→I0,01→I1,10→I2,11→I3 phủ đủ bốn nguồn mà không lặp.",
+    "pitfall": "Không nhầm bốn đường dữ liệu với hai đường chọn.", "edits": {}
+  },
+  {
+    "id": "mux10", "lesson": "mips-mux",
+    "prerequisites": ["MUX 8→1 cần phân biệt tám nguồn, chỉ một nguồn đi qua mỗi thời điểm.", "Ba bit nhị phân có các trọng số 4,2,1 và tạo tám mã."],
+    "steps": ["Tám đầu vào có chỉ số I0 đến I7.", "Tìm số bit b với 2^b=8: b=3.", "Cần 3 bit chọn để mã hóa đủ tám nguồn."],
+    "check": "Mã nhỏ nhất 000 chọn I0, mã lớn nhất 111 chọn I7; hai bit dừng ở chỉ số 3 nên thiếu nguồn.",
+    "pitfall": "Tám bit chọn sẽ tạo 256 mã, vượt xa yêu cầu tám nguồn.", "edits": {}
+  },
+  {
+    "id": "mux11", "lesson": "mips-mux",
+    "prerequisites": ["Trong S1S0, S1 có trọng số 2, S0 có trọng số 1.", "MUX đưa giá trị của đầu vào có chỉ số bằng mã chọn đến đầu ra."],
+    "steps": ["Đọc S1=1 và S0=0 từ mã 10.", "Tính chỉ số S=1×2+0×1=2.", "Nguồn được nối ra là I2."],
+    "check": "I0,I1,I2,I3 lần lượt ứng với 00,01,10,11; mã 10 xuất hiện đúng ở I2.",
+    "pitfall": "Đọc ngược thứ tự S0S1 sẽ biến 10 thành 01 và chọn sai I1.", "edits": {}
+  },
+  {
+    "id": "mux12", "lesson": "mips-mux",
+    "prerequisites": ["Chỉ số các nguồn MUX bắt đầu ở 0.", "Hai bit 11 biểu diễn 1×2+1×1 trong hệ nhị phân."],
+    "steps": ["Từ S1S0=11, lấy S1=1 và S0=1.", "Tính S=2+1=3.", "Chọn nguồn I3, là nguồn thứ tư vì các nguồn được đánh số từ 0."],
+    "check": "Cả hai bit chọn đều bằng 1 nên đây là chỉ số lớn nhất của MUX bốn nguồn: 4−1=3.",
+    "pitfall": "Nguồn thứ tư có tên I3, không phải I4.", "edits": {}
+  },
+  {
+    "id": "mux13", "lesson": "mips-mux",
+    "prerequisites": ["DEMUX có một đầu vào dữ liệu và nhiều đường ra khả dĩ.", "Mã chọn xác định đích nhận tín hiệu dữ liệu D."],
+    "steps": ["Đầu vào dữ liệu chỉ có D; các bit chọn không phải các nguồn dữ liệu khác.", "Nếu mã chọn là 2, dữ liệu D được chuyển đến Y2.", "Đó là đưa một đầu vào tới một ngõ ra được chọn."],
+    "check": "Với dạng tích cực cao, S=2,D=1 cho Y2=1; D=0 làm Y2=0. Đầu ra theo dữ liệu chứ không chỉ theo địa chỉ.",
+    "pitfall": "Decoder thuần giải mã địa chỉ; DEMUX còn truyền giá trị đầu vào dữ liệu riêng.", "edits": {}
+  },
+  {
+    "id": "mux14", "lesson": "mips-mux",
+    "prerequisites": ["Ký hiệu 1→4 của DEMUX đếm một đường dữ liệu vào và bốn đường dữ liệu ra.", "Đường chọn chỉ điều khiển đích, được đếm riêng với đường dữ liệu."],
+    "steps": ["Đọc số sau mũi tên của 1→4 là 4.", "Liệt kê các đích dữ liệu Y0,Y1,Y2,Y3.", "Có bốn đường ra; một thời điểm chỉ chọn một trong bốn đích."],
+    "check": "Hai bit chọn tạo 00,01,10,11 tương ứng đúng bốn đường ra vừa liệt kê.",
+    "pitfall": "Hai là số bit chọn chứ không phải số đường dữ liệu ra.", "edits": {}
+  },
+  {
+    "id": "mux15", "lesson": "mips-mux",
+    "prerequisites": ["DEMUX 1→8 có tám đích dữ liệu.", "b bit chọn tạo 2^b tổ hợp địa chỉ đích."],
+    "steps": ["Cần mã cho các đích Y0 đến Y7.", "Hai bit tạo 4 mã chưa đủ; ba bit tạo 8 mã vừa đủ.", "Số bit chọn là 3."],
+    "check": "Chỉ số đích lớn nhất 7 viết thành 111₂ đúng ba bit; mỗi mã ba bit dùng cho một đích.",
+    "pitfall": "Một đầu vào dữ liệu không có nghĩa chỉ cần một bit chọn; bit chọn phụ thuộc số đích.", "edits": {}
+  },
+  {
+    "id": "mux16", "lesson": "mips-mux",
+    "prerequisites": ["DEMUX tích cực cao đưa D đến đường có chỉ số S và đặt các đường khác bằng 0.", "Mã S1S0 có giá trị 2S1+S0."],
+    "steps": ["Đổi 01₂ thành chỉ số 0×2+1=1.", "DEMUX định tuyến D=1 tới đường Y1.", "Y1=1, các đường Y0,Y2,Y3 bằng 0."],
+    "check": "Với S1=0,S0=1, phương trình Y1=D×(NOT S1)×S0=1×1×1=1.",
+    "pitfall": "Chỉ số chọn là 1 vì bit phải có trọng số 1; không đảo thành Y2.",
+    "edits": {"t": "DEMUX 1 → 4 tích cực cao có D = 1, S1S0 = 01. Đâu là ngõ ra nhận 1?"}
+  },
+  {
+    "id": "mux17", "lesson": "mips-mux",
+    "prerequisites": ["Decoder biến mã nhị phân thành vị trí đường tích cực.", "Encoder chuẩn biến vị trí duy nhất đang tích cực thành mã nhị phân."],
+    "steps": ["Chiều decoder là mã→đường, chẳng hạn 11→Y3.", "Đề yêu cầu chiều ngược với chỉ một dây tích cực: vị trí 3→mã 11.", "Khối làm việc ấy là encoder."],
+    "check": "Ghép decoder 2→4 với encoder 4→2 trong điều kiện một đường tích cực sẽ khôi phục mã vào ban đầu.",
+    "pitfall": "MUX xuất giá trị nguồn, không xuất số thứ tự nguồn đang bật.", "edits": {}
+  },
+  {
+    "id": "mux18", "lesson": "mips-mux",
+    "prerequisites": ["Data selector nghĩa là bộ chọn nguồn dữ liệu.", "MUX có nhiều đầu vào dữ liệu và một đầu ra mang giá trị nguồn được chọn."],
+    "steps": ["Từ selector yêu cầu chọn một nguồn trong I0,I1,... .", "Cần một đầu ra Y với quy tắc Y=I[S].", "Khối phù hợp là MUX."],
+    "check": "Ví dụ I0=0,I1=1: đổi S từ 0 sang 1 đổi Y từ 0 sang 1, thể hiện chọn nguồn.",
+    "pitfall": "DEMUX chọn nơi nhận một nguồn có sẵn, không chọn nguồn đầu vào.", "edits": {}
+  },
+  {
+    "id": "mux19", "lesson": "mips-mux",
+    "prerequisites": ["Data distributor nghĩa là phân phối một tín hiệu đến đích được chọn.", "DEMUX có một nguồn D và nhiều đầu ra, được điều khiển bởi mã chọn."],
+    "steps": ["Bài cần một nguồn được đưa đến một trong nhiều nơi nhận.", "Đường ra mang chỉ số S nhận D, ví dụ S=3 đưa D tới Y3.", "Đó là chức năng DEMUX."],
+    "check": "Giữ D=1 rồi đổi S từ 0 sang 3 làm đường nhận dữ liệu chuyển từ Y0 sang Y3; nguồn vẫn chỉ có một.",
+    "pitfall": "Decoder chỉ tạo tín hiệu giải mã, không có nguồn dữ liệu D riêng cần phân phối.", "edits": {}
+  },
+  {
+    "id": "mux20", "lesson": "mips-mux",
+    "prerequisites": ["MUX chọn một trong nhiều đầu vào để nối ra một đầu ra.", "DEMUX nối một đầu vào tới một trong nhiều đầu ra."],
+    "steps": ["Viết chiều MUX: I0,I1,...→Y, nên nó chọn nguồn.", "Viết chiều DEMUX: D→Y0,Y1,... với một đường ra được chọn, nên nó chọn đích.", "Ghép hai nhận xét được MUX chọn nguồn, DEMUX chọn đích."],
+    "check": "MUX 4→1 có bốn nguồn và một đích; DEMUX 1→4 có một nguồn và bốn đích, đúng hai vai trò khác nhau.",
+    "pitfall": "Từ gom và chia chỉ mô tả hướng đường dữ liệu, không có nghĩa cộng các nguồn hoặc phát đồng thời đến mọi đích.", "edits": {}
+  },
+  {
+    "id": "mips1", "lesson": "mips-registers",
+    "prerequisites": ["MIPS32 dùng các thanh ghi đa dụng rộng 32 bit.", "Một byte gồm 8 bit; một word MIPS32 gồm 4 byte."],
+    "steps": ["Đề hỏi độ rộng một thanh ghi, không hỏi số thanh ghi.", "Đổi word MIPS32 sang bit: 4×8=32.", "Mỗi thanh ghi đa dụng rộng 32 bit."],
+    "check": "Thanh ghi viết đủ bằng 8 chữ số hex; mỗi chữ số chứa 4 bit nên 8×4=32 bit.",
+    "pitfall": "64 bit là độ rộng thanh ghi của MIPS64, không áp dụng cho MIPS32.", "edits": {}
+  },
+  {
+    "id": "mips2", "lesson": "mips-registers",
+    "prerequisites": ["Tệp thanh ghi là tập các thanh ghi được chọn bằng số hiệu.", "Trường số hiệu thanh ghi MIPS32 dài 5 bit, chứa các chỉ số 0 đến 31."],
+    "steps": ["Năm bit tạo 2^5=32 số hiệu.", "Các số hiệu từ 0 đến 31 có 31−0+1=32 giá trị, bao gồm $zero số 0.", "Tệp có 32 thanh ghi đa dụng theo cách đếm này."],
+    "check": "Số hiệu 00000 là $zero và 11111 là $ra, cả hai đầu miền đều đã được tính.",
+    "pitfall": "Không trừ $zero để trả lời 31; đề nói kể cả $zero.", "edits": {}
+  },
+  {
+    "id": "mips3", "lesson": "mips-registers",
+    "prerequisites": ["Địa chỉ trở về là nơi tiếp tục chương trình gọi sau khi hàm hoàn tất.", "$ra là thanh ghi return address; jal ghi địa chỉ liên kết vào nó."],
+    "steps": ["Nhận diện dữ liệu cần giữ là địa chỉ trở về, không phải đỉnh ngăn xếp.", "Lệnh gọi jal đặt địa chỉ liên kết vào $ra.", "Theo quy ước, thanh ghi cần tìm là $ra; hàm có thể lưu giá trị ấy ra stack nếu cần."],
+    "check": "Lệnh trở về jr $ra đọc chính thanh ghi này làm đích nhảy, phù hợp vai trò lưu địa chỉ về.",
+    "pitfall": "PC đổi khi chạy vào hàm; không dùng PC như bản lưu địa chỉ trở về.", "edits": {}
+  },
+  {
+    "id": "mips5", "lesson": "mips-registers",
+    "prerequisites": ["Ngăn xếp giữ dữ liệu tạm theo quy tắc thêm và lấy tại đỉnh.", "$sp là stack pointer, chứa địa chỉ đỉnh ngăn xếp hiện tại."],
+    "steps": ["Cụm đỉnh ngăn xếp tương ứng stack top.", "Thanh ghi theo dõi vị trí ấy mang tên stack pointer, viết $sp.", "Kết luận là $sp; $fp là mốc khung, $ra là địa chỉ về và $gp là mốc dữ liệu toàn cục."],
+    "check": "Cấp 8 byte bằng addi $sp,$sp,-8 thay đổi chính con trỏ đỉnh, còn $ra không cần thay đổi.",
+    "pitfall": "$fp có thể là mốc cố định của khung hàm, không phải đỉnh hiện tại khi stack thay đổi.", "edits": {}
+  },
+  {
+    "id": "mips6", "lesson": "mips-instructions",
+    "prerequisites": ["add rd,rs,rt cộng hai giá trị thanh ghi và ghi kết quả vào rd.", "Tràn có dấu là kết quả vượt miền −2^31 đến 2^31−1 của số nguyên 32 bit; add gây ngoại lệ trong trường hợp đó."],
+    "steps": ["Đề cần hai nguồn đều là thanh ghi.", "add có mẫu rd,rs,rt và kiểm tra tràn có dấu; addi thay nguồn thứ hai bằng hằng.", "Trong các tên đã cho, add đáp ứng cả hai điều kiện."],
+    "check": "Nếu cộng 0x7FFFFFFF với 1 bằng add, kết quả toán học 2147483648 vượt cực đại 2147483647 và gây ngoại lệ tràn.",
+    "pitfall": "addu bỏ bẫy tràn nhưng không nằm trong các lựa chọn; addi có hằng nên không đúng yêu cầu hai nguồn thanh ghi.", "edits": {}
+  },
+  {
+    "id": "mips7", "lesson": "mips-instructions",
+    "prerequisites": ["Trong cú pháp add rd,rs,rt, rd là đích còn rs và rt là hai nguồn.", "Khi không tràn, add ghi tổng giá trị hai nguồn vào đích."],
+    "steps": ["Đối chiếu add $t0,$t1,$t2 với mẫu: rd=$t0,rs=$t1,rt=$t2.", "Đọc hai nguồn $t1 và $t2 rồi tính tổng của chúng.", "Ghi tổng vào $t0, nên $t0=$t1+$t2."],
+    "check": "Thử $t1=5,$t2=3 cho $t0=8; cả $t1 và $t2 giữ nguyên, loại các đáp án ghi vào nguồn.",
+    "pitfall": "Không hiểu toán hạng cuối là đích; MIPS viết đích trước trong lệnh add.", "edits": {}
+  },
+  {
+    "id": "mips8", "lesson": "mips-instructions",
+    "prerequisites": ["Immediate là giá trị hằng được mã hóa ngay trong lệnh.", "addi cộng một nguồn thanh ghi với hằng 16 bit được mở rộng dấu."],
+    "steps": ["Yêu cầu là cộng một hằng trực tiếp, nên cần nguồn immediate.", "Trong add,addi,addu,addm, tên addi mang dạng thanh ghi cộng hằng.", "Chọn lệnh addi: ví dụ addi $t0,$t0,1 tính giá trị cũ cộng 1."],
+    "check": "Nếu $t0=6, mẫu addi $t0,$t0,1 tạo 7 mà không cần thanh ghi khác giữ số 1.",
+    "pitfall": "Chữ u trong addu nói về cách xử lý tràn, không chỉ hằng tức thời.", "edits": {}
+  },
+  {
+    "id": "mips9", "lesson": "mips-instructions",
+    "prerequisites": ["addi rt,rs,imm đặt rt bằng giá trị rs cộng hằng imm nếu không tràn.", "Thứ tự toán hạng đầu là đích, thứ hai là nguồn thanh ghi."],
+    "steps": ["Trong addi $t0,$t1,10, đích là $t0 và nguồn là $t1.", "Hằng 10 là số dương nên phép tính là giá trị $t1 cộng 10.", "Viết kết quả $t0=$t1+10."],
+    "check": "Thay $t1=7 được 7+10=17; trừ 10 sẽ cho −3 và không khớp tên phép cộng với hằng dương.",
+    "pitfall": "Muốn giảm 10 phải viết immediate −10, không phải 10.", "edits": {}
+  },
+  {
+    "id": "mips10", "lesson": "mips-instructions",
+    "prerequisites": ["Load là chuyển dữ liệu từ bộ nhớ vào thanh ghi.", "Word MIPS32 dài 4 byte; lw viết tắt load word."],
+    "steps": ["Chiều được hỏi là bộ nhớ→thanh ghi.", "Kích thước cần đọc là một word, nên cần load word.", "Tên lệnh thật tương ứng là lw."],
+    "check": "Nếu $sp=1000 và word tại 1004 là 9, lw $t0,4($sp) đặt $t0=9 và không sửa word đó.",
+    "pitfall": "sw truyền theo chiều thanh ghi→bộ nhớ, ngược đề bài.", "edits": {}
+  },
+  {
+    "id": "mips11", "lesson": "mips-instructions",
+    "prerequisites": ["Store là chuyển dữ liệu từ thanh ghi ra bộ nhớ.", "sw là store word, ghi 32 bit từ thanh ghi nguồn tại địa chỉ tính được."],
+    "steps": ["Nguồn nằm trong thanh ghi và nơi nhận là ô nhớ.", "Cần cất một word nên dùng store word, viết sw.", "Chọn lệnh sw; ví dụ sw $t0,0($sp) ghi giá trị $t0 vào word bắt đầu tại $sp."],
+    "check": "Nếu $t0=12,$sp=1000, sau sw $t0,0($sp), word ở 1000 chứa 12 còn $t0 vẫn là 12.",
+    "pitfall": "Trong sw, toán hạng thanh ghi đầu tiên là nguồn; không áp quy tắc đích trước của add.", "edits": {}
+  },
+  {
+    "id": "mips12", "lesson": "mips-instructions",
+    "prerequisites": ["lw đúng dạng lw rt,offset(base), trong đó rt nhận word đọc từ bộ nhớ.", "Địa chỉ đọc bằng giá trị base cộng độ lệch theo byte; muốn xác định thao tác phải biết đủ các toán hạng."],
+    "steps": ["Mảnh còn lại chỉ là “lw sp)”, thiếu thanh ghi đích rt và phần offset(base) hoàn chỉnh, kể cả ký hiệu $ và dấu ngoặc mở.", "Tên lw gợi chiều đọc bộ nhớ→thanh ghi nhưng không xác nhận đích $t0 hoặc độ lệch 4.", "Ghi $t0 vào [$sp+4], cộng 4 vào $sp và chép $sp vào $t0 đều không mô tả thao tác lw.", "Nạp [$sp+4] vào $t0 chỉ đúng nếu tự bổ sung thành lw $t0,4($sp); không có dữ kiện xác thực để bổ sung.", "Chưa đủ dữ kiện để kết luận thao tác cụ thể; dùng lựa chọn thiếu dữ kiện."],
+    "check": "Hai lệnh đầy đủ lw $t0,4($sp) và lw $t1,8($sp) đều có thể bị cắt còn đuôi tương tự, nhưng khác đích và địa chỉ; mảnh văn bản không phân biệt được chúng.",
+    "pitfall": "Không biến khóa nguồn cũ thành bằng chứng để tự thêm đích $t0 và độ lệch 4 đã mất.", "edits": {}
+  },
+  {
+    "id": "mips13", "lesson": "mips-loops",
+    "prerequisites": ["Nhảy vô điều kiện không cần so sánh hai giá trị trước khi đổi đích chạy.", "j là lệnh nhảy trực tiếp dùng trường đích J-type trong vùng cho phép."],
+    "steps": ["Loại beq vì chỉ nhảy khi hai nguồn bằng nhau.", "Loại bne vì chỉ nhảy khi hai nguồn khác nhau; jumpif không phải tên lệnh cơ bản.", "j không cần điều kiện so sánh nên là lệnh cần tìm."],
+    "check": "Với j done, thay đổi bất kỳ giá trị $t0,$t1 không làm thay đổi việc chọn nhãn done làm đích.",
+    "pitfall": "Vô điều kiện không có nghĩa j mã hóa được mọi địa chỉ 32 bit; đề đã giới hạn trong vùng cho phép.", "edits": {}
+  },
+  {
+    "id": "mips14", "lesson": "mips-loops",
+    "prerequisites": ["beq là branch if equal, nghĩa là rẽ nhánh khi bằng nhau.", "Hai toán hạng thanh ghi của beq được đọc để so sánh và không bị lệnh này ghi lại."],
+    "steps": ["Đọc hai giá trị đang chứa trong $t0 và $t1.", "Kiểm tra điều kiện $t0=$t1.", "Nếu điều kiện đúng, đích nhánh là LOOP; lệnh nhảy khi hai giá trị bằng nhau."],
+    "check": "Thử cặp 5,5 thì điều kiện đúng; thử 5,3 thì sai. Hai ví dụ loại đáp án khác nhau và luôn nhảy.",
+    "pitfall": "LOOP là nhãn, không phải thanh ghi nhận giá trị; beq không chép $t1 sang $t0.", "edits": {}
+  },
+  {
+    "id": "mips15", "lesson": "mips-loops",
+    "prerequisites": ["Not equal nghĩa là hai giá trị không bằng nhau.", "bne là tên lệnh branch if not equal trong MIPS."],
+    "steps": ["Đề cần điều kiện rs≠rt.", "bne kiểm tra đúng điều kiện ấy; beq kiểm tra điều kiện rs=rt.", "Chọn lệnh bne; bneq và jne không phải tên lệnh MIPS cơ bản cần tìm."],
+    "check": "bne $t0,$zero,LOOP lấy nhánh khi $t0=1 và không lấy nhánh khi $t0=0.",
+    "pitfall": "jne quen trong x86 nhưng không dùng làm đáp án tên lệnh MIPS này.", "edits": {}
+  },
+  {
+    "id": "mips16", "lesson": "mips-formats",
+    "prerequisites": ["R-type có ba trường số hiệu thanh ghi rs,rt,rd và trường funct.", "add lấy hai nguồn thanh ghi rồi ghi một đích thanh ghi, không chứa immediate 16 bit."],
+    "steps": ["Viết mẫu add rd,rs,rt và xác định cần ba số hiệu thanh ghi.", "R-type chứa đúng rs,rt,rd, với funct phân biệt phép add.", "Kết luận add thuộc dạng R."],
+    "check": "Độ dài R là 6+5+5+5+5+6=32 bit, đủ ba trường thanh ghi trong một lệnh MIPS32.",
+    "pitfall": "I-type dành 16 bit cho hằng nên chỉ có hai trường thanh ghi, không phải dạng add.", "edits": {}
+  },
+  {
+    "id": "mips17", "lesson": "mips-formats",
+    "prerequisites": ["I-type có opcode 6 bit, rs 5 bit, rt 5 bit và immediate 16 bit.", "lw/sw dùng thanh ghi cơ sở và độ lệch 16 bit để tính địa chỉ."],
+    "steps": ["Trong lw/sw rt,offset(base), cần số hiệu base, số hiệu rt và hằng offset.", "Gán base vào rs, thanh ghi dữ liệu vào rt và offset vào immediate 16 bit.", "Bố cục này là I-type."],
+    "check": "6+5+5+16=32 bit và ví dụ 4($sp) đặt $sp vào trường rs, số 4 vào immediate.",
+    "pitfall": "Truy cập memory không tạo thêm dạng M; lw và sw vẫn dùng I.", "edits": {}
+  },
+  {
+    "id": "mips18", "lesson": "mips-formats",
+    "prerequisites": ["J-type có opcode 6 bit và chỉ số đích 26 bit.", "j là nhảy trực tiếp dùng chỉ số đích, không cần hai thanh ghi nguồn."],
+    "steps": ["Lệnh j cần mã thao tác và trường đích lớn.", "Dạng J dành 32−6=26 bit cho chỉ số đích.", "Kết luận j thuộc J-type."],
+    "check": "Ghép 4 bit cao PC+4, 26 bit chỉ số và 00 cho địa chỉ 32 bit, khớp cách j tạo đích.",
+    "pitfall": "Nhánh beq dùng I-type; không có dạng B riêng trong ba dạng cơ bản ở đây.", "edits": {}
+  },
+  {
+    "id": "mips19", "lesson": "mips-instructions",
+    "prerequisites": ["li đặt hằng vào thanh ghi được nêu, là giả lệnh ở mức hợp dịch.", "add đích,nguồn1,nguồn2 ghi tổng hai nguồn vào đích khi không tràn."],
+    "steps": ["Sau li $t0,5, có $t0=5.", "Sau li $t1,3, có $t1=3 và $t0 vẫn bằng 5.", "add $t2,$t0,$t1 tính 5+3=8 rồi ghi $t2.", "Kết quả $t2 là 8."],
+    "check": "Lấy tổng trừ nguồn thứ hai: 8−3=5, khớp nguồn thứ nhất.",
+    "pitfall": "2 là hiệu 5−3; phải đọc add là cộng.", "edits": {}
+  },
+  {
+    "id": "mips20", "lesson": "mips-instructions",
+    "prerequisites": ["li gán hằng được nêu vào thanh ghi đích.", "sub rd,rs,rt tính giá trị rs trừ giá trị rt, theo đúng thứ tự hai nguồn."],
+    "steps": ["li $t0,10 đặt $t0=10.", "li $t1,4 đặt $t1=4.", "sub $t2,$t0,$t1 tính 10−4=6 và ghi vào $t2.", "Kết quả $t2 là 6."],
+    "check": "Cộng trả lại số đã trừ: 6+4=10, đúng giá trị khởi đầu của $t0.",
+    "pitfall": "14 là tổng 10+4; đảo hai nguồn sẽ ra −6, cũng không phải lệnh đã cho.", "edits": {}
+  },
+  {
+    "id": "isa1", "lesson": "mips-isa",
+    "prerequisites": ["ISA là chữ viết tắt của tên một đặc tả tập lệnh CPU.", "Instruction là lệnh, set là tập hợp, architecture là kiến trúc."],
+    "steps": ["Ghép I với Instruction, nghĩa là lệnh.", "Ghép S với Set, nghĩa là tập hợp, và A với Architecture.", "Tên đầy đủ là Instruction Set Architecture."],
+    "check": "Dịch lại tên đã chọn thành kiến trúc tập lệnh, đúng đối tượng ISA mô tả.",
+    "pitfall": "S ở đây là Set, không phải System hay Software.", "edits": {}
+  },
+  {
+    "id": "isa2", "lesson": "mips-isa",
+    "prerequisites": ["ISA quy định mã lệnh và tác dụng mà phần mềm được phép trông đợi từ CPU.", "Giao diện là bộ quy ước để hai phía phối hợp mà không cần biết mọi chi tiết bên trong nhau."],
+    "steps": ["Phần mềm phát mã máy dựa vào quy tắc của ISA.", "CPU đọc mã ấy và thực hiện đúng hành vi được đặc tả.", "ISA xác định giao diện giữa phần mềm và bộ xử lý."],
+    "check": "Hai CPU khác mạch cộng vẫn có thể cùng thực hiện add 2+3 ra 5 theo một ISA; giao diện được giữ dù phần cứng khác.",
+    "pitfall": "Màn hình, mạng và công suất nguồn không quyết định nghĩa các mã lệnh CPU.", "edits": {}
+  },
+  {
+    "id": "isa3", "lesson": "mips-isa",
+    "prerequisites": ["Định dạng lệnh là cách chia các bit thành trường opcode và toán hạng.", "ISA phải thống nhất cách mã hóa để CPU và trình dịch hiểu cùng một chuỗi bit."],
+    "steps": ["Xét định dạng lệnh: thay vị trí opcode làm CPU giải mã khác, nên phần mềm cần biết quy tắc ấy.", "Bố cục phím, độ phân giải và dung lượng ổ đĩa là đặc điểm thiết bị, không phải cấu trúc lệnh máy.", "Mục thường được ISA quy định là định dạng lệnh."],
+    "check": "MIPS I-type chia 6+5+5+16 bit; trình hợp dịch phải dùng đúng bố cục này để tạo lw hoặc addi hợp lệ.",
+    "pitfall": "Dung lượng ổ cứng có thể đổi mà mã hóa add không thay đổi.", "edits": {}
+  },
+  {
+    "id": "isa4", "lesson": "mips-isa",
+    "prerequisites": ["Một họ ISA gồm các quy tắc lệnh máy cho bộ xử lý, ví dụ họ x86.", "Chuẩn kết nối mô tả trao đổi với thiết bị, như USB hoặc HDMI."],
+    "steps": ["x86 quy định các lệnh CPU như MOV và ADD.", "USB nối thiết bị, HDMI truyền hình/tiếng, SATA nối thiết bị lưu trữ.", "Trong các mục, họ ISA là x86."],
+    "check": "Trình biên dịch có thể chọn đích x86 để sinh mã CPU; không chọn HDMI làm tập lệnh đích.",
+    "pitfall": "Một chuẩn xuất hiện trong máy tính chưa chắc là kiến trúc tập lệnh.", "edits": {}
+  },
+  {
+    "id": "isa5", "lesson": "mips-isa",
+    "prerequisites": ["ARM có các kiến trúc tập lệnh cho bộ xử lý, gồm AArch32 và AArch64.", "HTML mô tả nội dung web; Ethernet và PCI mô tả các dạng kết nối hoặc truyền dữ liệu."],
+    "steps": ["Tìm mục quy định các thao tác CPU thực hiện bằng mã máy.", "ARM đáp ứng điều này; ba mục HTML,Ethernet,PCI có vai trò khác.", "Kiến trúc tập lệnh cần tìm là ARM."],
+    "check": "Mã AArch64 có lệnh ADD để CPU thực hiện; thẻ HTML không phải mã ADD của CPU.",
+    "pitfall": "Không lẫn tên kiến trúc CPU với tên ngôn ngữ trang web hoặc chuẩn ngoại vi.", "edits": {}
+  },
+  {
+    "id": "isa6", "lesson": "mips-isa",
+    "prerequisites": ["Instruction là đơn vị mệnh lệnh được CPU giải mã và thực hiện.", "Opcode nhận diện thao tác; các trường toán hạng chỉ dữ liệu hoặc cách tìm dữ liệu."],
+    "steps": ["Một instruction nêu thao tác CPU phải làm, có thể kèm các toán hạng.", "Ví dụ add $t0,$t1,$t2 yêu cầu cộng hai nguồn và ghi kết quả.", "Instruction là mệnh lệnh chỉ ra thao tác cần làm."],
+    "check": "CPU có thể thực hiện add nhưng không thể thực hiện một chip nhớ như một câu lệnh; chip chỉ có thể chứa mã lệnh.",
+    "pitfall": "Không nhầm nội dung lệnh với linh kiện dùng để lưu hoặc thực hiện nó.", "edits": {}
+  },
+  {
+    "id": "isa7", "lesson": "mips-isa",
+    "prerequisites": ["Lệnh số học thực hiện phép tính số như cộng, trừ, nhân.", "Lệnh điều khiển luồng chọn thứ tự chạy; lệnh nạp chuyển dữ liệu từ bộ nhớ vào thanh ghi."],
+    "steps": ["Cộng tạo tổng, trừ tạo hiệu, đều là kết quả số.", "Hai thao tác không chỉ chuyển dữ liệu hoặc chọn nhánh chạy.", "Chúng thuộc nhóm số học."],
+    "check": "sub với nguồn 10 và 4 cho kết quả 6 mà không cần thay đích chạy hoặc đọc RAM, đúng tính chất số học.",
+    "pitfall": "Nhánh có thể dùng so sánh nhưng mục đích của nó là đổi luồng, không tạo tổng hoặc hiệu cho chương trình.", "edits": {}
+  },
+  {
+    "id": "isa8", "lesson": "mips-instructions",
+    "prerequisites": ["Load là thao tác lấy giá trị từ bộ nhớ vào thanh ghi.", "Store truyền theo chiều ngược, từ thanh ghi tới bộ nhớ."],
+    "steps": ["Xác định nơi xuất phát là bộ nhớ.", "Nơi nhận là thanh ghi, nên dữ liệu đang được nạp vào CPU.", "Tên thao tác là Load."],
+    "check": "Word ở RAM chứa 25; lw đưa 25 vào $t0 mà vẫn giữ giá trị RAM, minh họa đúng chiều load.",
+    "pitfall": "Store nghe giống lưu dữ liệu nhưng hướng của nó ra bộ nhớ, ngược mũi tên đề bài.", "edits": {}
+  },
+  {
+    "id": "isa9", "lesson": "mips-instructions",
+    "prerequisites": ["Store cất dữ liệu từ thanh ghi vào ô nhớ.", "Add tạo tổng trong thanh ghi; jump thay đổi đường chạy, không tự cất dữ liệu."],
+    "steps": ["Đề cho nguồn là thanh ghi và đích là bộ nhớ.", "Thao tác cất theo chiều ấy là store.", "Chọn Store; ví dụ sw ghi word từ thanh ghi nguồn ra RAM."],
+    "check": "Nếu $t0=30, sw $t0,0($sp) làm word ở địa chỉ $sp nhận 30 mà không cần sửa $t0.",
+    "pitfall": "Load đọc vào thanh ghi nên không phải thao tác đang hỏi.", "edits": {}
+  },
+  {
+    "id": "isa10", "lesson": "mips-registers",
+    "prerequisites": ["Thanh ghi là vùng lưu trữ nhỏ nằm trong bộ xử lý.", "ALU là khối tính số học và logic, thường lấy toán hạng từ thanh ghi."],
+    "steps": ["CPU cần nơi giữ toán hạng và kết quả tạm ngay gần khối tính.", "Thanh ghi cung cấp vùng lưu nhỏ, truy cập rất nhanh cho mục đích ấy.", "Mô tả đúng là ô lưu nhỏ rất nhanh trong CPU."],
+    "check": "$t0 có thể nhận kết quả 5+3=8 để lệnh sau dùng ngay; nó không phải thiết bị lưu cả tệp lâu dài.",
+    "pitfall": "Ổ đĩa giữ tệp khi tắt máy; thanh ghi thông thường không đảm nhận vai trò lưu lâu dài ấy.", "edits": {}
+  },
+  {
+    "id": "isa11", "lesson": "mips-addressing",
+    "prerequisites": ["Toán hạng là dữ liệu mà một phép toán dùng.", "Chế độ định địa chỉ là quy tắc chỉ ra dữ liệu hoặc tính nơi lấy dữ liệu."],
+    "steps": ["Một toán hạng có thể là hằng, giá trị thanh ghi hoặc giá trị trong bộ nhớ.", "Cách phân biệt và tìm các loại dữ liệu ấy được gọi là chế độ định địa chỉ.", "Chế độ định địa chỉ mô tả cách chỉ ra hoặc lấy toán hạng."],
+    "check": "Cú pháp 4($sp) cho quy tắc địa chỉ=$sp+4 dù tổng dung lượng RAM không được nêu.",
+    "pitfall": "Dung lượng RAM nói có bao nhiêu chỗ lưu, không nói lấy toán hạng ở đâu.", "edits": {}
+  },
+  {
+    "id": "isa12", "lesson": "mips-addressing",
+    "prerequisites": ["Immediate là hằng được chứa trong các bit của chính lệnh.", "Register addressing chứa số hiệu thanh ghi rồi đọc giá trị của thanh ghi ấy."],
+    "steps": ["Đề nói chính giá trị hằng đã có trong lệnh, không cần đi theo con trỏ.", "Đó là đặc điểm của chế độ immediate.", "Chọn Immediate; trong addi $t0,$t1,7, số 7 là immediate."],
+    "check": "Thay hằng 7 bằng 8 cần đổi các bit immediate của mã lệnh, không cần thay dữ liệu trong thanh ghi giữ hằng.",
+    "pitfall": "Số hiệu thanh ghi cũng được mã hóa bằng bit nhưng nó chỉ nơi lấy giá trị, không phải chính hằng dữ liệu.", "edits": {}
+  },
+  {
+    "id": "isa13", "lesson": "mips-addressing",
+    "prerequisites": ["Register addressing lấy toán hạng từ một thanh ghi được nêu trong lệnh.", "Số hiệu thanh ghi là chỉ số chọn nơi đọc, khác giá trị đang lưu trong nó."],
+    "steps": ["Mã lệnh chỉ ra một thanh ghi, chẳng hạn $t1 có số hiệu 9.", "CPU đọc giá trị trong $t1, chẳng hạn 42, làm toán hạng.", "Toán hạng nằm ở thanh ghi."],
+    "check": "Giữ nguyên mã chọn $t1 nhưng thay giá trị $t1 từ 42 thành 50 thì toán hạng đọc được đổi thành 50.",
+    "pitfall": "Không dùng chỉ số 9 như toán hạng 9 khi thanh ghi số 9 đang chứa 42.", "edits": {}
+  },
+  {
+    "id": "isa14", "lesson": "mips-loops",
+    "prerequisites": ["Luồng điều khiển là thứ tự các lệnh được thực hiện.", "Branch chọn giữa đường tuần tự và đích nhánh theo điều kiện của lệnh."],
+    "steps": ["Bình thường chương trình đi theo các lệnh kế tiếp.", "Branch có thể chuyển đến nhãn khác khi điều kiện thỏa, như bne quay lại đầu vòng.", "Vai trò của nó là thay đổi trình tự lệnh."],
+    "check": "Trong vòng lặp, một bne lấy nhánh khiến lệnh ở đầu vòng chạy lại thay vì đi thẳng ra sau vòng.",
+    "pitfall": "Branch không tự lưu tệp hoặc nhập ký tự từ bàn phím.", "edits": {}
+  },
+  {
+    "id": "isa15", "lesson": "mips-isa",
+    "prerequisites": ["RISC là hướng thiết kế truyền thống nhấn mạnh các thao tác cơ bản tương đối đơn giản.", "Load/store là cách tách truy cập bộ nhớ khỏi phần lớn phép tính thanh ghi trong MIPS."],
+    "steps": ["Xét ví dụ MIPS: lw nạp dữ liệu, sau đó add cộng các nguồn thanh ghi.", "Chuỗi này tách công việc thành những thao tác cơ bản riêng.", "Đặc trưng phù hợp là các lệnh cơ bản tương đối đơn giản."],
+    "check": "MIPS có cả tệp thanh ghi lẫn lw/sw nên hai lựa chọn không thanh ghi và không truy cập nhớ đều có phản ví dụ.",
+    "pitfall": "Đơn giản không đồng nghĩa mọi lệnh chỉ mất một chu kỳ hoặc RISC không có lệnh bộ nhớ.", "edits": {}
+  },
+  {
+    "id": "isa16", "lesson": "mips-isa",
+    "prerequisites": ["CISC là hướng thiết kế có những lệnh tương đối phức tạp ở mức lập trình.", "Một lệnh nhận toán hạng nhớ có thể gộp truy cập dữ liệu với phép tính trong cùng một lệnh nhìn từ phần mềm."],
+    "steps": ["Ở x86, một số lệnh số học có thể nhận trực tiếp toán hạng trong bộ nhớ.", "Điều này thể hiện khả năng gộp nhiều thao tác ở mức lệnh.", "Đặc trưng phù hợp là có nhiều lệnh với thao tác tương đối phức tạp."],
+    "check": "x86 có ADD nên không thiếu số học; có toán hạng nhớ nên không thiếu hỗ trợ bộ nhớ, bác bỏ hai mô tả không hỗ trợ bộ nhớ và không có số học.",
+    "pitfall": "CISC không bắt buộc mọi lệnh đều phức tạp hoặc chậm hơn lệnh RISC.", "edits": {}
+  },
+  {
+    "id": "isa17", "lesson": "mips-isa",
+    "prerequisites": ["ISA đặc tả hành vi của lệnh và trạng thái mà phần mềm nhìn thấy.", "Vi kiến trúc là tổ chức phần cứng thực hiện hành vi ấy, như pipeline và cache."],
+    "steps": ["Phần mềm cần biết add cho tổng nào và ghi vào đâu: đó là ISA.", "Số tầng pipeline và cách triển khai mạch cộng là lựa chọn hiện thực: đó là vi kiến trúc.", "ISA quy định hành vi thấy được, vi kiến trúc hiện thực hành vi ấy."],
+    "check": "Thay số tầng pipeline mà vẫn giữ kết quả và nghĩa lệnh chứng tỏ hai khái niệm không đồng nhất.",
+    "pitfall": "Không xem ISA là một mạch vật lý; cùng đặc tả có thể có nhiều cách dựng mạch.", "edits": {}
+  },
+  {
+    "id": "isa18", "lesson": "mips-isa",
+    "prerequisites": ["ISA chứa tập lệnh, thanh ghi kiến trúc và chế độ định địa chỉ mà chương trình sử dụng.", "Quạt CPU là bộ phận tản nhiệt của sản phẩm, giúp đưa nhiệt ra môi trường."],
+    "steps": ["Tập lệnh quy định thao tác; thanh ghi kiến trúc quy định trạng thái; chế độ địa chỉ quy định tìm toán hạng.", "Cả ba điều trên đều cần để viết và chạy mã máy theo ISA.", "Thiết kế quạt CPU là mục nằm ngoài đặc tả ISA."],
+    "check": "Thay quạt phù hợp không đòi đổi các bit opcode của chương trình hoặc biên dịch lại vì ISA.",
+    "pitfall": "Thanh ghi kiến trúc khác các chi tiết phần cứng ẩn; các thanh ghi mà chương trình gọi tên thuộc ISA.", "edits": {}
+  },
+  {
+    "id": "isa19", "lesson": "mips-isa",
+    "prerequisites": ["Một ISA là đặc tả giao diện lệnh, không phải một bản bố trí transistor duy nhất.", "Tương thích ISA yêu cầu hành vi của các lệnh được hỗ trợ khớp đặc tả dù cách xử lý bên trong có thể khác."],
+    "steps": ["Hai chip có thể chọn cache, pipeline hoặc mạch tính khác nhau.", "Nếu cả hai vẫn giải mã cùng quy tắc và tạo đúng hành vi lệnh, chúng có thể cùng ISA.", "Lý do là có nhiều cách phần cứng thực hiện cùng giao diện."],
+    "check": "Một chip cache lớn hơn chip khác vẫn có thể thực hiện cùng lệnh add 2+3 thành 5; khác cache không buộc đổi ISA.",
+    "pitfall": "Cùng họ ISA không bảo đảm mọi phần mở rộng đều giống nhau; chỉ kết luận tương thích phần đặc tả cùng hỗ trợ.", "edits": {}
+  },
+  {
+    "id": "isa20", "lesson": "mips-isa",
+    "prerequisites": ["Trình biên dịch sinh mã máy theo ISA đích.", "CPU dùng quy tắc ISA để đọc mã ấy và thực hiện các thao tác đã quy định."],
+    "steps": ["Phía phần mềm cần cách biểu diễn lệnh bằng bit.", "Phía CPU cần hiểu đúng các bit và hành vi mà phần mềm yêu cầu.", "Vai trò chung nối hai phía là giao diện lệnh giữa phần mềm và CPU."],
+    "check": "Một trình biên dịch nhắm MIPS tạo mã MIPS mà CPU MIPS phù hợp có thể hiểu, dù sản phẩm dùng màn hình hoặc hệ điều hành khác.",
+    "pitfall": "ISA không quy định từng transistor hoặc chỉ cho phép một hệ điều hành duy nhất.", "edits": {}
+  },
+  {
+    "id": "fmt1", "lesson": "mips-formats",
+    "prerequisites": ["Một lệnh MIPS32 dài 32 bit.", "I-type dành 6 bit cho opcode, 5 bit cho rs và 5 bit cho rt; phần còn lại là immediate."],
+    "steps": ["Cộng độ rộng các trường cố định: 6+5+5=16 bit.", "Trừ khỏi độ dài lệnh: 32−16=16 bit.", "Immediate của I-type rộng 16 bit."],
+    "check": "Ghép lại 6+5+5+16=32, vừa một lệnh; 26 bit là trường đích J chứ không khớp I.",
+    "pitfall": "Không dùng 5 bit số hiệu thanh ghi làm độ rộng hằng immediate.", "edits": {}
+  },
+  {
+    "id": "fmt2", "lesson": "mips-formats",
+    "prerequisites": ["Nhánh MIPS lấy PC+4 làm địa chỉ mốc.", "Immediate nhánh có dấu tính theo word; đổi sang byte bằng nhân 4."],
+    "steps": ["PC=100 nên mốc sau lệnh nhánh là 100+4=104.", "Immediate=3 tương ứng 3×4=12 byte tiến lên.", "Đích=104+12=116 vì nhánh được lấy.", "Kết quả là địa chỉ byte 116."],
+    "check": "Tính ngược (116−(100+4))/4=3, khôi phục đúng immediate ban đầu.",
+    "pitfall": "112 do cộng 12 vào chính PC; 107 do coi immediate là byte.", "edits": {}
+  },
+  {
+    "id": "fmt3", "lesson": "mips-formats",
+    "prerequisites": ["Lệnh MIPS32 trong mô hình cơ bản dài 4 byte.", "Nhánh không lấy đi theo đường tuần tự; đề đã bỏ qua delay slot."],
+    "steps": ["Lệnh nhánh hiện tại bắt đầu ở byte 100.", "Không lấy nhánh nên không dùng offset đích.", "Tăng đúng chiều dài một lệnh: 100+4=104."],
+    "check": "Lệnh tại 100 chiếm các byte 100–103; byte đầu của lệnh kế tiếp là 104.",
+    "pitfall": "108 bỏ qua một lệnh; 101 chỉ tăng một byte và không đúng căn hàng lệnh.", "edits": {}
+  },
+  {
+    "id": "fmt4", "lesson": "mips-formats",
+    "prerequisites": ["J-type chứa chỉ số đích 26 bit bên cạnh opcode 6 bit.", "Địa chỉ lệnh căn hàng 4 byte có hai bit thấp bằng 00; đích j lấy 4 bit cao từ PC+4."],
+    "steps": ["Trường đích cung cấp 26 bit giữa của địa chỉ.", "Thêm hai bit 00 ở cuối tương đương dịch trái chỉ số 2 bit.", "Ghép bốn bit cao của PC+4 ở đầu để đủ 4+26+2=32 bit.", "Thứ tự ghép là 4 bit cao PC+4, trường 26 bit, rồi 00."],
+    "check": "Nếu PC+4=0x10000004 và index=3, đích=0x10000000 OR 12=0x1000000C: giữ vùng cao, phần thấp chia hết cho 4.",
+    "pitfall": "j ghép bit, không cộng trường 26 bit như một offset nhánh tương đối.", "edits": {}
+  },
+  {
+    "id": "fmt5", "lesson": "mips-formats",
+    "prerequisites": ["Số có dấu bù hai 16 bit nằm từ −2^15 đến 2^15−1.", "Độ lệch nhánh theo byte bằng immediate có dấu nhân 4 và được đo từ PC+4."],
+    "steps": ["Miền immediate là −32768 đến +32767.", "Đổi đầu dưới sang byte: −32768×4=−131072.", "Đổi đầu trên sang byte: 32767×4=131068.", "Kết quả là −131072 đến +131068 byte, bước 4 vì hai immediate liên tiếp cách 1 word."],
+    "check": "Số độ lệch là (131068−(−131072))/4+1=65536=2^16, khớp toàn bộ mã immediate.",
+    "pitfall": "Đầu trên nhỏ hơn độ lớn đầu dưới 4 byte vì miền có dấu có một mã dành cho 0.", "edits": {}
+  },
+  {
+    "id": "isaexp1", "lesson": "mips-isa",
+    "prerequisites": ["Opcode mở rộng dành tiền tố riêng cho từng dạng rồi dùng các bit không còn là toán hạng để tăng số opcode.", "Một địa chỉ 4 bit có 16 giá trị; hai địa chỉ chiếm 8 bit trong lệnh 11 bit.", "Một opcode phải dùng được mọi tổ hợp địa chỉ của dạng ấy để đếm theo mô hình tiền tố này."],
+    "steps": ["Dạng hai địa chỉ còn 11−2×4=3 bit opcode, tạo 2^3=8 tiền tố.", "Vì phải có dạng hai địa chỉ, dành ít nhất 1 tiền tố cho nó.", "Còn nhiều nhất 8−1=7 tiền tố để mở rộng cho dạng một địa chỉ.", "Dạng một địa chỉ chỉ dùng 4 bit địa chỉ, nên mỗi tiền tố được thêm 4 bit opcode, tạo 16 thao tác.", "Số thao tác một địa chỉ tối đa=7×16=112."],
+    "check": "112 thao tác một địa chỉ dùng 112×16=1792 chuỗi bit; một thao tác hai địa chỉ dùng 16×16=256. Tổng 1792+256=2048=2^11, vừa hết không gian mà không chồng lấn.",
+    "pitfall": "128 opcode một địa chỉ dùng hết mọi mã và không còn dạng hai địa chỉ như đề yêu cầu.",
+    "edits": {"t": "Máy đồ chơi dùng opcode mở rộng không chồng lấn, lệnh 11 bit có một hoặc hai địa chỉ 4 bit; mỗi opcode hỗ trợ mọi địa chỉ của dạng ấy và cả hai dạng phải tồn tại. Tối đa bao nhiêu mã thao tác một địa chỉ?"}
+  },
+  {
+    "id": "isaexp2", "lesson": "mips-isa",
+    "prerequisites": ["Một tiền tố hai địa chỉ trong lệnh 11 bit dài 3 bit, để lại 8 bit cho hai địa chỉ.", "Mỗi tiền tố dành cho dạng một địa chỉ mở rộng thêm 4 bit opcode, sinh 16 thao tác.", "Dùng hết không gian mã nghĩa mọi chuỗi 11 bit đều thuộc một opcode và bộ toán hạng hợp lệ, không chồng lấn."],
+    "steps": ["Gọi k là số opcode hai địa chỉ, tức số tiền tố 3 bit dành cho dạng đó.", "Cả hai dạng tồn tại nên 1≤k≤7 trong tổng 8 tiền tố.", "Các tiền tố còn lại cho (8−k)×16 opcode một địa chỉ khi dùng hết mã.", "Tổng thao tác T=k+16(8−k)=128−15k giảm khi k tăng.", "Chọn k=7 được T=7+16=23, là tổng số thao tác nhỏ nhất."],
+    "check": "7 opcode hai địa chỉ dùng 7×256=1792 chuỗi; 16 opcode một địa chỉ dùng 16×16=256. Tổng 2048=2^11, có đủ cả hai dạng.",
+    "pitfall": "Không đếm tiền tố cuối dùng để mở rộng như opcode thứ tám của dạng hai địa chỉ; nếu làm vậy sẽ đếm thừa thành 24.",
+    "edits": {"t": "Máy đồ chơi dùng opcode mở rộng không chồng lấn, lệnh 11 bit có một hoặc hai địa chỉ 4 bit; mỗi opcode hỗ trợ mọi địa chỉ của dạng ấy. Phải có cả hai dạng và dùng hết không gian mã. Tổng số thao tác ít nhất?"}
+  },
+  {
+    "id": "bitops1", "lesson": "mips-instructions",
+    "prerequisites": ["add chỉ nhận hai thanh ghi nguồn và tạo một tổng.", "Gộp hai nhóm số thành một tổng làm số nhóm độc lập giảm đúng một."],
+    "steps": ["Ban đầu có bốn nhóm a,b,c,d, cuối cùng cần một nhóm a+b+c+d.", "Mỗi add chỉ giảm số nhóm đi một nên cần ít nhất 4−1=3 lệnh.", "Dựng cách đạt giới hạn: u=a+b, v=c+d, kết quả=u+v.", "Có đúng ba add nên số lệnh ít nhất là 3."],
+    "check": "Khai triển (a+b)+(c+d) cho đủ cả bốn biến với hệ số 1; sau hai phép gộp vẫn còn ít nhất hai nhóm nên không thể ít hơn ba.",
+    "pitfall": "Không tính thêm một lệnh chép nếu add cuối ghi thẳng vào thanh ghi đích.",
+    "edits": {"t": "Giả sử các phép cộng không tràn. Cộng bốn biến độc lập trong bốn thanh ghi bằng add hai nguồn. Ít nhất cần mấy lệnh add?"}
+  },
+  {
+    "id": "bitops2", "lesson": "mips-bits",
+    "prerequisites": ["AND với 1 giữ bit, AND với 0 xóa bit.", "Một chữ F hệ mười sáu biểu diễn bốn bit 1; mặt nạ là mẫu bit dùng để lọc dữ liệu."],
+    "steps": ["Cần giữ 12 bit thấp nên đặt 12 bit phải cùng bằng 1.", "12/4=3 chữ F ở cuối, phần cao còn 20 bit bằng 0.", "Mặt nạ 32 bit là 0x00000FFF."],
+    "check": "Thử 0x0000ABCD AND 0x00000FFF = 0x00000BCD; chữ A bị xóa và ba chữ số thấp BCD được giữ.",
+    "pitfall": "0xFFFFF000 xóa chính 12 bit thấp; 0x0000FFFF giữ tới 16 bit.", "edits": {}
+  },
+  {
+    "id": "bitops3", "lesson": "mips-bits",
+    "prerequisites": ["XOR với 1 đảo một bit: 0 thành 1, 1 thành 0.", "Word MIPS32 có 32 bit, tương đương tám chữ số hex."],
+    "steps": ["Muốn đảo mọi bit, mặt nạ XOR phải có giá trị 1 ở cả 32 vị trí.", "Mỗi F chứa bốn bit 1 nên cần 32/4=8 chữ F.", "Mặt nạ là 0xFFFFFFFF."],
+    "check": "0x12345678 XOR 0xFFFFFFFF = 0xEDCBA987; XOR lần nữa với cùng mặt nạ trả lại 0x12345678.",
+    "pitfall": "Hằng 1 chỉ đảo bit 0; 0x0000FFFF chỉ đảo 16 bit thấp.", "edits": {}
+  },
+  {
+    "id": "bitops4", "lesson": "mips-bits",
+    "prerequisites": ["lui đưa hằng 16 bit vào nửa cao và đặt nửa thấp của đích bằng 0.", "ori mở rộng hằng bằng các bit 0 phía cao rồi thực hiện OR từng bit; OR với 0 giữ bit cũ."],
+    "steps": ["Sau lui $t0,0xAAAA, thanh ghi là 0xAAAA0000.", "Hằng ori 0xF0F0 được mở rộng bằng 0 thành 0x0000F0F0.", "OR: 0xAAAA0000 OR 0x0000F0F0 = 0xAAAAF0F0.", "Giá trị cuối của $t0 là 0xAAAAF0F0."],
+    "check": "Tách kết quả: (0xAAAAF0F0 >> 16)=0xAAAA và (0xAAAAF0F0 AND 0xFFFF)=0xF0F0, đúng hai nửa cần ghép.",
+    "pitfall": "Không mở rộng dấu 0xF0F0 thành 0xFFFFF0F0; ori dùng mở rộng bằng 0.", "edits": {}
+  },
+  {
+    "id": "loops1", "lesson": "mips-loops",
+    "prerequisites": ["beq chuyển đến nhãn khi hai nguồn bằng nhau, không lấy nhánh khi khác nhau.", "$zero đọc luôn là 0; add $s0,$zero,$zero tính 0+0 và ghi $s0=0.", "Không delay slot nghĩa nhánh được lấy có thể bỏ qua ngay lệnh đứng sau nó."],
+    "steps": ["Nếu $s1=$s2, beq đi thẳng tới Exit, nằm sau lệnh add.", "Khi ấy add bị bỏ qua và không đặt lại $s0.", "Nếu $s1≠$s2, beq không nhảy và chương trình đi xuống add.", "add ghi 0+0=0 vào $s0 khi $s1 khác $s2."],
+    "check": "Thử $s0 ban đầu=9: với $s1=$s2=2, $s0 vẫn 9; với $s1=2,$s2=3, $s0 thành 0.",
+    "pitfall": "Đừng áp delay slot cổ điển vào đề đã ghi không delay slot; nếu áp sẽ sai kết luận về add.", "edits": {}
+  },
+  {
+    "id": "loops2", "lesson": "mips-loops",
+    "prerequisites": ["Khoảng số nguyên từ 0 đến 9 kể cả hai đầu có 9−0+1=10 giá trị.", "Mỗi lượt cộng 5 làm a tăng đúng 5 so với giá trị trước lượt đó."],
+    "steps": ["Đếm i=0,1,...,9 được mười lượt.", "Tổng phần tăng là 10×5=50.", "Cộng giá trị ban đầu a=3: 3+50=53.", "Kết quả cuối là a=53."],
+    "check": "Sau lượt thứ 9, a=3+9×5=48; lượt cuối i=9 thêm 5 thành 53, khớp tổng mười lượt.",
+    "pitfall": "50 quên a ban đầu; 48 chỉ tính chín lượt.", "edits": {}
+  },
+  {
+    "id": "loops3", "lesson": "mips-addressing",
+    "prerequisites": ["Word MIPS32 dài 32 bit, tương đương 4 byte.", "Mảng bắt đầu ở A[0]; địa chỉ đầu A[i] bằng base cộng i lần kích thước phần tử."],
+    "steps": ["Chỉ số cần lấy là 39; đây là phần tử thứ 40 vì bắt đầu từ 0.", "Độ dời từ A[0] là 39×4=156 byte.", "Địa chỉ đầu A[39]=1000+156=1156.", "Phần tử này bắt đầu ở 1156 và trải tới byte 1159."],
+    "check": "Cả mảng chiếm 40×4=160 byte, từ 1000 đến 1159; word cuối bắt đầu bốn byte trước mốc sau mảng 1160, tức 1156.",
+    "pitfall": "1160 là địa chỉ ngay sau mảng; 1159 là byte cuối của A[39], không phải địa chỉ bắt đầu.", "edits": {}
+  },
+  {
+    "id": "loops4", "lesson": "mips-loops",
+    "prerequisites": ["beq chỉ lấy nhánh khi hai giá trị bằng nhau.", "Giá trị đem so sánh là giá trị sau các lệnh cập nhật trước nhánh trong cùng lượt."],
+    "steps": ["Khởi tạo $t1=20,$t2=10 rồi vào thân Loop lần đầu.", "Cộng 10 vào $t2: 10+10=20.", "Giảm $t1: 20−1=19.", "Kiểm tra beq $t1,$zero,Loop: 19≠0 nên không quay lại.", "Thoát sau đúng một lượt, $t2=20."],
+    "check": "Điều kiện quay lại đã sai ngay lần đầu, nên không có đường thực hiện lượt thứ hai; 210 chỉ có thể xuất hiện nếu đổi điều kiện để chạy đủ 20 lượt.",
+    "pitfall": "Tên nhãn Loop không buộc chương trình lặp 20 lần; đọc nhầm beq thành bne sẽ chọn sai 210.", "edits": {}
+  },
+  {
+    "id": "loops5", "lesson": "mips-loops",
+    "prerequisites": ["Một lượt cộng giá trị i hiện tại rồi mới tăng i theo thứ tự đề cho.", "Điều kiện i khác 4 được kiểm tra sau khi tăng; khi i=4 thì vòng thoát."],
+    "steps": ["Bắt đầu i=0,tổng=0; cộng 0 được 0 rồi tăng i=1, tiếp tục.", "Lượt i=1 cho tổng=1 rồi i=2; lượt i=2 cho tổng=3 rồi i=3.", "Lượt i=3 cho tổng=6 rồi tăng i=4.", "Vì 4 không khác 4, vòng thoát trước khi cộng 4; tổng cuối bằng 6."],
+    "check": "Tập số hạng là 0,1,2,3; dùng công thức 4×(4−1)/2=6 cho cùng kết quả.",
+    "pitfall": "10 là tổng có thêm 4, nhưng 4 chỉ là giá trị bộ đếm lúc thoát.", "edits": {}
+  },
+  {
+    "id": "loops6", "lesson": "mips-loops",
+    "prerequisites": ["Số lệnh động đếm từng lần CPU thực hiện lệnh, kể cả cùng một dòng lặp lại.", "Một bne cuối vòng vẫn được thực hiện ở lần kiểm tra sai để thoát."],
+    "steps": ["Ba lệnh khởi tạo chạy một lần nên đóng góp 3.", "Mỗi lượt chạy add,addi,bne là 3 lệnh.", "Bốn lượt đóng góp 4×3=12 lệnh, bao gồm bne cuối không lấy nhánh.", "Tổng số lệnh động là 3+12=15."],
+    "check": "Đếm theo loại: 3 khởi tạo + 4 add + 4 addi + 4 bne = 15, khớp cách đếm theo lượt.",
+    "pitfall": "14 đã bỏ lần bne cuối; 6 chỉ là số dòng mã tĩnh nếu ba lệnh khởi tạo đều khác dòng.", "edits": {}
+  },
+  {
+    "id": "loops7", "lesson": "mips-loops",
+    "prerequisites": ["CPI là tổng số chu kỳ chia tổng số lệnh động.", "Các nhóm lệnh đóng góp số chu kỳ bằng số lần thực hiện nhân chu kỳ mỗi lần."],
+    "steps": ["Tổng số lệnh là 11+4=15.", "Nhóm một nhịp tốn 11×1=11 chu kỳ.", "Bốn bne tốn 4×4=16 chu kỳ; tổng 11+16=27.", "CPI=27/15=1,8."],
+    "check": "Mọi lệnh có ít nhất 1 chu kỳ, nền là 15; bốn bne thêm 3 chu kỳ mỗi lệnh nên thêm 12, tổng 27, chia 15 vẫn là 1,8.",
+    "pitfall": "(1+4)/2=2,5 coi hai nhóm có cùng số lệnh, trong khi số lượng là 11 và 4.", "edits": {}
+  },
+  {
+    "id": "loops8", "lesson": "mips-loops",
+    "prerequisites": ["bne được lấy khi hai giá trị so sánh khác nhau.", "Lần kiểm tra không lấy nhánh vẫn được tính là một lần chạy lệnh bne.", "Độ dời so với base là hiệu con trỏ trừ base."],
+    "steps": ["Ban đầu độ dời là 10; mỗi lượt giảm 1 trước khi kiểm tra.", "Các độ dời tại bne lần lượt là 9,8,7,6,5,4,3,2,1,0.", "Có mười giá trị nên bne được chạy 10 lần.", "Chín giá trị 9 đến 1 khác 0 nên lấy nhánh 9 lần; lần cuối 0 thì thoát.", "Kết quả là 10 lần chạy, 9 lần lấy nhánh."],
+    "check": "Để giảm độ dời từ 10 xuống 0 cần đúng 10 lần giảm; mỗi lần giảm đi kèm một bne, và chỉ bne cuối không quay lại.",
+    "pitfall": "Không bỏ lần kiểm tra ở con trỏ=base; cũng không thêm kiểm tra trước lần giảm đầu tiên.", "edits": {}
+  },
+  {
+    "id": "loops9", "lesson": "mips-loops",
+    "prerequisites": ["Đề quy ước mỗi dòng, kể cả ulw, được đếm là một lệnh.", "Lệnh khởi tạo ngoài vòng chỉ chạy một lần; các dòng trong vòng chạy theo số lượt."],
+    "steps": ["Hai lệnh khởi tạo đóng góp 2 lần thực hiện.", "Mỗi lượt có ulw,add,addi,bne, tức 4 lệnh theo quy ước.", "Mười lượt tạo 10×4=40 lần thực hiện, kể cả bne cuối.", "Tổng số lệnh là 2+40=42."],
+    "check": "Đếm riêng 10 ulw + 10 add + 10 addi + 10 bne + 2 khởi tạo = 42, khớp phép nhân theo lượt.",
+    "pitfall": "Không tự khai triển ulw thành nhiều lệnh máy khi đề đã quy ước mỗi dòng là một lệnh; 41 là bỏ bne cuối.", "edits": {}
+  },
+  {
+    "id": "loops10", "lesson": "mips-addressing",
+    "prerequisites": ["Mỗi word MIPS32 chiếm bốn byte liên tiếp kể từ địa chỉ đầu.", "Byte khác nhau được đếm theo hợp các vùng đọc, mỗi địa chỉ chỉ tính một lần.", "Đề cho phép đọc không căn hàng; không thay bằng giả thiết lw chỉ đọc địa chỉ chia hết cho 4."],
+    "steps": ["Lượt bắt đầu base+10 đọc các độ dời 10,11,12,13.", "Lượt sau bắt đầu base+9 đọc 9,10,11,12, chỉ bổ sung byte 9.", "Tiếp tục lùi từng byte đến lượt base+1, vùng cuối đọc 1,2,3,4.", "Hợp các vùng là mọi độ dời từ 1 đến 13, không có khoảng trống.", "Số byte khác nhau=13−1+1=13."],
+    "check": "Lần đầu có 4 byte mới, chín lần đọc sau mỗi lần thêm 1 byte thấp hơn: 4+9=13.",
+    "pitfall": "10×4=40 là số byte tính cả lần đọc trùng, không phải số địa chỉ byte khác nhau.", "edits": {}
+  }
+]

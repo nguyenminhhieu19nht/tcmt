@@ -1,0 +1,238 @@
+[
+  {
+    "id": "cache1", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Bộ nhớ là nơi giữ lệnh và dữ liệu để máy dùng lại.", "Dung lượng là lượng dữ liệu chứa được; độ trễ là thời gian chờ một yêu cầu; giá mỗi bit là tiền cho cùng một lượng lưu trữ."],
+    "steps": ["Muốn CPU ít chờ thì cần tầng nhớ có độ trễ thấp.", "Muốn giữ nhiều dữ liệu với tiền vừa phải thì cần tầng có dung lượng lớn, giá mỗi bit thấp.", "Ghép tầng nhanh nhỏ với tầng lớn rẻ đáp ứng cả hai nhu cầu; chọn cân bằng tốc độ, sức chứa và giá."],
+    "check": "Một cache nhỏ đặt trước RAM lớn cho thấy cả hai tầng vẫn cần thiết: cache giúp truy cập nhanh, RAM chứa phần dữ liệu lớn hơn.",
+    "pitfall": "Giảm thời gian CPU đợi dữ liệu không tự làm tăng tần số đồng hồ CPU.", "edits": {}
+  },
+  {
+    "id": "cache2", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Thanh ghi là chỗ giữ toán hạng nhỏ ngay trong lõi CPU.", "Cache giữ bản sao các khối nhớ; RAM là bộ nhớ chính; HDD lưu dữ liệu bằng đĩa quay."],
+    "steps": ["HDD phải truy xuất thiết bị lưu trữ nên không phải tầng nhanh nhất.", "RAM và cache phục vụ dữ liệu cho lõi, còn thanh ghi cấp toán hạng trực tiếp cho phép tính.", "Trong bốn lựa chọn, tầng thường có độ trễ thấp nhất là thanh ghi CPU."],
+    "check": "Phép cộng hai thanh ghi đã có toán hạng không cần chờ một lần đọc RAM hay HDD.",
+    "pitfall": "Cache nhanh so với RAM nhưng vẫn thường chậm hơn truy cập thanh ghi.", "edits": {}
+  },
+  {
+    "id": "cache3", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Nhanh đến chậm ở đây là thứ tự độ trễ truy cập tăng dần.", "Thanh ghi ở lõi; cache đệm dữ liệu; RAM chứa vùng đang làm việc; SSD/HDD lưu lâu dài."],
+    "steps": ["Đặt thanh ghi trước cache vì toán hạng trong thanh ghi được dùng trực tiếp.", "Đặt cache trước RAM vì cache phục vụ các bản sao thường dùng với độ trễ thấp hơn.", "Đặt SSD/HDD sau RAM; chọn thứ tự thanh ghi → cache → RAM → SSD/HDD."],
+    "check": "Chuỗi đã chọn không có cặp đảo như RAM đứng trước thanh ghi hoặc cache đứng trước thanh ghi.",
+    "pitfall": "Đề hỏi tốc độ truy cập thường gặp, không hỏi tầng nào có dung lượng lớn nhất.", "edits": {}
+  },
+  {
+    "id": "cache4", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Cache là bộ đệm giữ bản sao các khối dữ liệu hay có khả năng được dùng.", "Trung bình là tổng thời gian của nhiều lượt chia cho số lượt, nên không phải mọi lượt đều cần nhanh bằng nhau."],
+    "steps": ["Khi khối đã ở cache, CPU có thể lấy dữ liệu mà không đợi tầng RAM chậm hơn.", "Khi khối chưa có, vẫn phải lấy từ tầng dưới; cache không xóa mọi lần chờ.", "Nhiều lượt nhanh xen ít lượt chậm làm giảm độ trễ trung bình; chọn mục tiêu đó."],
+    "check": "Nếu 90 lượt mất 2 ns và 10 lượt mất 52 ns thì trung bình là 7 ns, thấp hơn 52 ns của mọi lượt đều phải xuống RAM theo mô hình này.",
+    "pitfall": "Giữ bản sao dữ liệu không làm tăng dung lượng ổ đĩa hay thay thế các thanh ghi thực hiện lệnh.", "edits": {}
+  },
+  {
+    "id": "cache5", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Địa chỉ là số chỉ vị trí dữ liệu trong bộ nhớ.", "Cục bộ thời gian là dùng lại cùng dữ liệu sau thời gian ngắn; cục bộ không gian là dùng các địa chỉ gần nhau."],
+    "steps": ["Đề nói dùng lại cùng địa chỉ, tức vị trí không đổi.", "Điểm gần nhau nằm ở thời gian giữa hai lần dùng.", "Chọn temporal locality, nghĩa là cục bộ thời gian."],
+    "check": "Đọc biến đếm tại địa chỉ 100 rồi lại đọc địa chỉ 100 trong vòng lặp giữ nguyên vị trí, đúng tính thời gian.",
+    "pitfall": "Chữ locality không tự có nghĩa là địa chỉ lân cận; cần đọc xem đề lặp cùng địa chỉ hay đổi sang địa chỉ bên cạnh.", "edits": {}
+  },
+  {
+    "id": "cache6", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Không gian địa chỉ là dãy vị trí bộ nhớ được đánh số.", "Cục bộ không gian là xu hướng truy cập gần vị trí vừa truy cập; cục bộ thời gian là quay lại cùng vị trí."],
+    "steps": ["Ở đây địa chỉ tiếp theo gần địa chỉ trước, không yêu cầu trùng địa chỉ.", "Sự gần nhau thuộc vị trí trong dãy địa chỉ.", "Vì thế chọn spatial locality, tức cục bộ không gian."],
+    "check": "Hai phần tử liên tiếp A[0], A[1] nằm sát nhau nếu mảng liên tục, minh họa đúng kiểu đề mô tả.",
+    "pitfall": "Pipeline nói về chồng lấp công đoạn thực hiện lệnh, không mô tả khoảng cách địa chỉ.", "edits": {}
+  },
+  {
+    "id": "cache7", "lesson": "memory-hit-amat",
+    "prerequisites": ["Dòng cache là một chỗ chứa khối dữ liệu cùng thông tin nhận dạng.", "Tag là nhãn nhận ra khối; bit valid bằng 1 nghĩa là dòng có nội dung hợp lệ."],
+    "steps": ["Xác định phạm vi tìm theo địa chỉ: ánh xạ trực tiếp kiểm dòng do index chọn; ánh xạ theo tập kiểm các way trong tập do index chọn; fully associative kiểm mọi dòng trong tập duy nhất.", "Trong đúng phạm vi đó, tìm dòng có valid=1 và tag trùng tag của địa chỉ đang hỏi.", "Khi có dòng thỏa cả phạm vi, valid và tag, đó là cache hit; chọn tìm thấy đúng khối hợp lệ trong cache."],
+    "check": "Dòng valid=0 dù có tag giống vẫn không cho hit; dòng valid=1 có tag khác cũng không cho hit. Với cache nhiều tập, tag giống ở tập khác không đủ vì index đã chọn một tập cụ thể.",
+    "pitfall": "Không tìm tag tùy ý trên toàn cache khi ánh xạ chỉ cho phép một dòng hoặc một tập; trong phạm vi hợp lệ, valid phải bằng 1 và tag phải khớp.",
+    "edits": {
+      "e": "Hit khi dòng được index chọn (ánh xạ trực tiếp), hoặc một way trong tập được index chọn (ánh xạ theo tập), có valid=1 và tag khớp tag của địa chỉ yêu cầu. Fully associative chỉ có một tập nên có thể kiểm mọi dòng trong tập duy nhất đó.",
+      "d": ["Hit khi dòng được index chọn (ánh xạ trực tiếp), hoặc một way trong tập được index chọn (ánh xạ theo tập), có valid=1 và tag khớp tag của địa chỉ yêu cầu. Fully associative chỉ có một tập nên có thể kiểm mọi dòng trong tập duy nhất đó.", "Xóa hoặc vô hiệu hóa dòng làm dữ liệu không còn sẵn hợp lệ.", "Hit tại tầng đang xét không bắt buộc đọc HDD hay tầng dưới.", "Hit cho phép CPU tiếp tục dùng dữ liệu, không phải dừng tiến trình.", "Chọn tìm thấy đúng khối hợp lệ trong cache: chỉ xét dòng hoặc tập mà địa chỉ được ánh xạ tới, rồi yêu cầu valid=1 và tag khớp; fully associative xét mọi dòng trong tập duy nhất."]
+    }
+  },
+  {
+    "id": "cache8", "lesson": "memory-hit-amat",
+    "prerequisites": ["Cache miss là không tìm được bản dữ liệu hợp lệ tại tầng đang xét.", "Tầng dưới là nơi tiếp theo được hỏi, ví dụ L2 sau L1 hoặc RAM sau cache cuối."],
+    "steps": ["Yêu cầu đọc không có khối hợp lệ trong cache hiện tại.", "Bộ nhớ phải tiếp tục tìm khối ở tầng dưới, chẳng hạn L1 miss thì hỏi L2.", "Chọn phải hỏi tầng dưới; việc đợi dữ liệu không có nghĩa CPU dừng hẳn."],
+    "check": "Cache vừa khởi tạo rỗng vẫn phục vụ được chương trình bằng cách nạp khối khi miss, nên miss không đồng nghĩa cache đầy hoặc máy hỏng.",
+    "pitfall": "Tầng dưới của L1 thường là L2, không nhất thiết là ổ đĩa.", "edits": {}
+  },
+  {
+    "id": "cache9", "lesson": "memory-hit-amat",
+    "prerequisites": ["Hit rate là số lượt trúng chia tổng số lượt truy cập.", "Miss rate là số lượt trượt chia cùng tổng số lượt; một lượt thuộc đúng một trong hai loại."],
+    "steps": ["Lấy tổng tỷ lệ hit và miss bằng 100%.", "Trừ tỷ lệ hit 90%: miss=100%−90%=10%.", "Chọn miss rate bằng 10%."],
+    "check": "Với 100 lượt, 90 hit để lại đúng 10 miss; 90+10=100.",
+    "pitfall": "Dùng 90% làm miss rate sẽ đếm phần trúng thêm lần nữa.", "edits": {}
+  },
+  {
+    "id": "cache10", "lesson": "memory-hit-amat",
+    "prerequisites": ["Độ trễ là thời gian từ lúc gửi yêu cầu đến lúc nhận được đáp ứng.", "Dung lượng đo bằng byte, còn thời gian có thể đo bằng giây hoặc ns; 1 ns là một phần tỷ giây."],
+    "steps": ["Đọc từ khóa độ trễ truy cập, tức chờ một yêu cầu bộ nhớ được đáp ứng.", "Đại lượng phải là thời gian, chẳng hạn 50 ns.", "Chọn thời gian chờ lấy dữ liệu; dung lượng, số thanh RAM và lượng dữ liệu đã lưu không phải thời gian."],
+    "check": "Một RAM 8 GiB và một RAM 16 GiB có thể có độ trễ tương tự; số byte không tự xác định thời gian chờ.",
+    "pitfall": "Độ trễ một yêu cầu và băng thông nhiều byte mỗi giây là hai đại lượng khác nhau.", "edits": {}
+  },
+  {
+    "id": "cache11", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Địa chỉ ảo là địa chỉ chương trình sử dụng; địa chỉ vật lý chỉ nơi dữ liệu thực sự ở RAM.", "Trang là một khối địa chỉ; hệ điều hành có thể giữ trang đang cần trong RAM và dùng tệp hoặc vùng hoán đổi để hỗ trợ trang khác."],
+    "steps": ["Bộ nhớ ảo tách không gian chương trình nhìn thấy khỏi các vị trí RAM đang có.", "Với phân trang theo nhu cầu, chỉ các trang hiện cần mới phải hiện diện trong RAM; các trang khác có thể được hỗ trợ bởi ổ lưu trữ.", "Chọn dùng ổ lưu trữ hỗ trợ các trang chưa ở RAM; việc thực thi vẫn cần RAM."],
+    "check": "Một trang lấy từ tệp trên SSD phải được đưa vào khung RAM trước khi CPU dùng qua ánh xạ hiện diện, nên SSD không thay hoàn toàn RAM.",
+    "pitfall": "Không phải mọi page fault đều đọc ổ đĩa: có thể cấp trang toàn số 0 hoặc xử lý trang chia sẻ khi ghi.", "edits": {}
+  },
+  {
+    "id": "cache12", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Tiến trình là một chương trình đang chạy với trạng thái và không gian địa chỉ riêng.", "Ánh xạ là quy tắc ghép địa chỉ ảo của tiến trình với nơi chứa dữ liệu vật lý và quyền truy cập."],
+    "steps": ["Mỗi chương trình dùng địa chỉ logic của chính nó thay vì tự chọn vị trí RAM toàn máy.", "Hệ điều hành và phần cứng dùng ánh xạ để quản lý vị trí, sự hiện diện và quyền của các trang.", "Chọn cung cấp không gian địa chỉ logic và quản lý bộ nhớ; số lõi hay tần số CPU không do ánh xạ quyết định."],
+    "check": "Hai tiến trình đều đọc địa chỉ ảo 4096 nhưng có thể được dịch tới hai khung khác nhau, chứng minh địa chỉ logic không phải vị trí RAM chung cố định.",
+    "pitfall": "Đừng chỉ hiểu bộ nhớ ảo là thêm dung lượng bằng ổ đĩa; không gian địa chỉ và cách quản lý mới là mục tiêu tổng quát.", "edits": {}
+  },
+  {
+    "id": "cache13", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Địa chỉ theo byte gán một số cho mỗi byte.", "Trang là một khối trong không gian địa chỉ ảo; khung trang là chỗ cùng kích thước trong RAM để chứa trang hiện diện."],
+    "steps": ["Trang phải gồm một nhóm địa chỉ ảo có kích thước xác định.", "Ví dụ trang 4 KiB gồm 4096 vị trí byte, khác thanh ghi hay lõi xử lý.", "Chọn khối địa chỉ ảo có kích thước xác định; khi hiện diện nó được ánh xạ vào một khung vật lý."],
+    "check": "Với trang 4096 byte, các địa chỉ 0 đến 4095 cùng thuộc trang 0, địa chỉ 4096 bắt đầu trang 1.",
+    "pitfall": "Dòng cache và trang đều là khối nhưng phục vụ mục đích khác nhau và thường có kích thước rất khác.", "edits": {}
+  },
+  {
+    "id": "cache14", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Trang hợp lệ là trang thuộc vùng tiến trình được phép dùng theo điều kiện đề.", "Trang chưa hiện diện là trang chưa có khung RAM sẵn cho truy cập; page fault là ngoại lệ cần hệ điều hành xử lý."],
+    "steps": ["Đề đã cho thao tác đọc một trang hợp lệ nhưng chưa hiện diện.", "Khi dịch địa chỉ, phần cứng phát hiện trang không sẵn trong RAM và báo page fault.", "Chọn trang cần dùng chưa ở RAM; hệ điều hành có thể chuẩn bị trang, cập nhật ánh xạ rồi cho thử lại."],
+    "check": "Nếu trang đã ở RAM nhưng dữ liệu chưa có trong cache thì chỉ cần nạp khối cache, không có lý do phát sinh page fault vì thiếu trang.",
+    "pitfall": "Ngoài phạm vi giả thiết này, vi phạm quyền hoặc địa chỉ không hợp lệ cũng có thể gây ngoại lệ trang; không suy rằng mọi page fault đều cứu được bằng nạp từ đĩa.", "edits": {}
+  },
+  {
+    "id": "cache15", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Dịch địa chỉ là biến địa chỉ ảo thành địa chỉ vật lý theo ánh xạ trang.", "MMU là phần cứng quản lý bộ nhớ, dùng thông tin dịch và quyền; ALU thực hiện phép tính số học và logic."],
+    "steps": ["Xác định việc đề hỏi là dịch địa chỉ, không phải cộng số hay cấp điện.", "MMU lấy ánh xạ số trang ảo sang số khung vật lý và kiểm tra quyền.", "Ghép khung với độ dời để truy cập RAM; chọn MMU."],
+    "check": "Nếu địa chỉ ảo có trang 2, độ dời 5 và bảng trang cho trang 2 vào khung 9 thì MMU dùng khung 9, vẫn giữ độ dời 5.",
+    "pitfall": "ALU có thể tính địa chỉ hiệu dụng của lệnh nhưng không thay chức năng dịch trang của MMU.", "edits": {}
+  },
+  {
+    "id": "cache16", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Memory nghĩa là bộ nhớ; management nghĩa là quản lý; unit nghĩa là đơn vị hay bộ phận.", "MMU là phần cứng hỗ trợ dịch địa chỉ và kiểm tra quyền truy cập bộ nhớ."],
+    "steps": ["Ghép chữ M đầu với Memory, tức bộ nhớ.", "Ghép chữ M thứ hai với Management, tức quản lý.", "Ghép U với Unit; chọn tên đầy đủ Memory Management Unit."],
+    "check": "Dịch ngược tên thành đơn vị quản lý bộ nhớ khớp việc MMU dịch địa chỉ và kiểm tra quyền của trang.",
+    "pitfall": "Main Memory Utility cũng có chữ đầu M M U nhưng utility là tiện ích, không phải tên bộ phận này.", "edits": {}
+  },
+  {
+    "id": "cache17", "lesson": "memory-virtual-translation",
+    "prerequisites": ["Một bản dịch ghi số trang ảo tương ứng số khung vật lý và các quyền liên quan.", "TLB là bộ đệm các bản dịch để tránh phải tra bảng trang đầy đủ ở mỗi lần truy cập."],
+    "steps": ["CPU cần biết trang ảo đang hỏi nằm ở khung vật lý nào.", "Nếu bản dịch đã nằm trong TLB, MMU có thể dùng nó thay cho việc đi tra bảng trang.", "Vì vậy TLB lưu các bản dịch địa chỉ vừa dùng, không chứa nội dung tệp hay kết quả phép cộng."],
+    "check": "Hai địa chỉ 4096 và 4100 với trang 4 KiB có chung số trang ảo 1, nên có thể dùng chung một bản dịch TLB dù đọc hai byte khác vị trí.",
+    "pitfall": "TLB miss chỉ thiếu bản dịch trong bộ đệm; trang vẫn có thể đang ở RAM và được tìm thấy bằng bảng trang.", "edits": {}
+  },
+  {
+    "id": "cache18", "lesson": "memory-hit-amat",
+    "prerequisites": ["AMAT là thời gian truy cập trung bình trên nhiều lượt đọc.", "Hit time 2 ns được trả ở mỗi lượt; miss penalty 50 ns là phần chờ thêm chỉ trả khi trượt.", "90% viết thành 0,9; phần còn lại là 0,1 tức 10%."],
+    "steps": ["Tính miss rate=1−0,9=0,1.", "Phần chờ thêm trung bình là 0,1×50=5 ns.", "Cộng thời gian tra cache ở mọi lượt: AMAT=2+5=7 ns.", "Chọn 7 ns; một lượt miss riêng lẻ mất 2+50=52 ns."],
+    "check": "Tính độc lập theo hai nhóm: 90 lượt hit mất 90×2=180 ns, 10 lượt miss mất 10×52=520 ns; (180+520)/100=7 ns.",
+    "pitfall": "Không dùng 0,9×2+0,1×50 vì 50 ns là phần thêm, còn tổng thời gian một miss là 52 ns.", "edits": {}
+  },
+  {
+    "id": "cache19", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Mảng liên tiếp đặt các phần tử kế nhau trong bộ nhớ.", "Một block cache chứa nhiều byte liền nhau; cục bộ không gian tận dụng các địa chỉ gần nhau."],
+    "steps": ["Duyệt tuần tự đọc A[0] rồi A[1], A[2] nên các địa chỉ ở gần nhau.", "Nạp block chứa A[0] có thể đã lấy theo những phần tử kế tiếp, giảm các lần phải xuống tầng dưới.", "Chọn duyệt tuần tự mảng liên tiếp; lặp đúng một biến là cục bộ thời gian."],
+    "check": "Nếu phần tử 4 byte và block 16 byte, A[0] bắt đầu đúng đầu block thì A[0] đến A[3] cùng nằm trong block đó.",
+    "pitfall": "Chỉ đọc ngẫu nhiên nhiều nơi không đảm bảo dùng các byte đã được nạp kèm trong cùng block.", "edits": {}
+  },
+  {
+    "id": "cache20", "lesson": "memory-hierarchy-locality",
+    "prerequisites": ["Giá mỗi bit so sánh chi phí cho cùng lượng thông tin, không phải tổng giá một thiết bị.", "Tầng nhanh thường nhỏ và đắt mỗi bit; tầng thấp thường lớn hơn và chậm hơn."],
+    "steps": ["Một tầng vừa lớn, rẻ và nhanh nhất không phải cách bộ nhớ thông thường được xây dựng.", "Giữ dữ liệu hay dùng ở tầng nhanh nhỏ, phần lớn dữ liệu ở tầng lớn rẻ hơn.", "Chọn phối hợp nhiều mức để cân bằng giá, dung lượng và tốc độ."],
+    "check": "Một L1 nhỏ vẫn giúp vòng lặp dùng lại vài biến, trong khi RAM lớn giữ những phần chương trình chưa được dùng tới.",
+    "pitfall": "Tổng giá của một thanh RAM lớn có thể cao hơn một cache nhỏ; điều cần so sánh là giá trên mỗi bit.", "edits": {}
+  },
+  {
+    "id": "map1", "lesson": "memory-cache-mapping",
+    "prerequisites": ["Ánh xạ trực tiếp buộc mỗi block vào một dòng xác định.", "Phép mod lấy số dư chia nguyên; 8 dòng đánh số 0 đến 7."],
+    "steps": ["Áp dụng dòng=số block mod số dòng=19 mod 8.", "Chia 19=2×8+3 nên số dư là 3.", "Đặt block 19 vào dòng 3; chọn 3."],
+    "check": "Các block 3, 11, 19 cách nhau 8 đều cho số dư 3; và 0≤3<8 nên chỉ số hợp lệ.",
+    "pitfall": "Thương 2 là phần tag của số block trong cấu hình này, không phải chỉ số dòng.", "edits": {}
+  },
+  {
+    "id": "map2", "lesson": "memory-cache-mapping",
+    "prerequisites": ["1 KiB bằng 1024 byte; dung lượng cache dữ liệu không tính tag và bit điều khiển.", "Một dòng giữ một block; 2-way nghĩa là mỗi tập có hai dòng."],
+    "steps": ["Đổi 4 KiB=4×1024=4096 byte dữ liệu.", "Chia cho block 16 byte được 4096/16=256 dòng.", "Mỗi tập có 2 dòng nên số tập=256/2=128; chọn 128."],
+    "check": "Nhân ngược 128 tập×2 dòng/tập×16 byte/dòng=4096 byte, đúng 4 KiB.",
+    "pitfall": "256 là số dòng; muốn ra số tập còn phải chia cho số way là 2.", "edits": {}
+  },
+  {
+    "id": "map3", "lesson": "memory-cache-mapping",
+    "prerequisites": ["Địa chỉ byte phân biệt từng byte; offset chọn byte trong block.", "Index chọn dòng hoặc tập; tag nhận ra block nào đang ở vị trí đó.", "k bit chọn được 2^k vị trí, nên 16 vị trí cần 4 bit và 64 vị trí cần 6 bit."],
+    "steps": ["Block 16 byte=2^4 byte nên offset rộng 4 bit.", "Cache trực tiếp 64 dòng=2^6 dòng nên index rộng 6 bit.", "Địa chỉ có 32 bit, vì thế tag=32−6−4=22 bit.", "Chọn 22 bit, không phải 6 bit index hay 4 bit offset."],
+    "check": "Nhân số khả năng của ba trường: 2^22×64×16=2^32, phủ đủ không gian địa chỉ 32 bit.",
+    "pitfall": "Chỉ trừ index sẽ ra 26 bit và còn tính nhầm cả offset vào tag.", "edits": {}
+  },
+  {
+    "id": "map4", "lesson": "memory-cache-mapping",
+    "prerequisites": ["Associative nghĩa là cho phép nhiều vị trí chứa đối với một block.", "Fully associative coi cả cache là một tập, nên không buộc block vào một dòng theo phép mod."],
+    "steps": ["Cache chỉ có một tập chứa toàn bộ các dòng.", "Block mới có thể dùng bất kỳ dòng trống nào; nếu đầy thì chính sách thay thế chọn một dòng để lấy chỗ.", "Vì quy tắc ánh xạ không hạn chế dòng cụ thể, chọn bất kỳ dòng nào."],
+    "check": "Với bốn dòng, hai block 0 và 4 có thể nằm ở hai dòng khác nhau, trong khi cache trực tiếp bốn dòng buộc cả hai vào dòng 0.",
+    "pitfall": "Bất kỳ dòng nào mô tả khả năng đặt block; khi cache đầy vẫn phải tuân theo chính sách chọn nạn nhân.", "edits": {}
+  },
+  {
+    "id": "vm1", "lesson": "memory-page-replacement",
+    "prerequisites": ["Ba khung rỗng chứa tối đa ba trang cùng lúc; trang chưa có làm phát sinh yêu cầu nạp.", "LRU loại trang có lần sử dụng gần nhất xa nhất trong quá khứ; một lần đọc trúng cũng làm mới thứ tự dùng."],
+    "steps": ["Đọc A, B, C lần lượt lấp ba khung; thứ tự từ lâu dùng nhất tới mới dùng nhất là A,B,C.", "Đọc lại A là hit, đổi thứ tự gần đây thành B,C,A.", "Đọc D là miss khi cả ba khung đã đầy.", "Trang đứng đầu thứ tự LRU là B nên loại B; ba trang còn lại là A,C,D."],
+    "check": "Ngay trước D, lần dùng cuối của A ở lượt 4, B ở lượt 2, C ở lượt 3; 2 nhỏ nhất nên B lâu chưa dùng nhất.",
+    "pitfall": "A vào sớm nhất nhưng vừa dùng ở lượt 4; chọn A là dùng FIFO thay vì LRU.", "edits": {}
+  },
+  {
+    "id": "vm2", "lesson": "memory-page-replacement",
+    "prerequisites": ["FIFO loại trang được nạp vào trước nhất trong các trang còn ở RAM.", "Hàng đợi FIFO giữ thứ tự vào; đọc lại trang đã có không đổi thời điểm nạp của nó."],
+    "steps": ["Nạp A rồi B rồi C vào ba khung; hàng đợi từ cũ tới mới là A,B,C.", "Đọc lại A không nạp trang mới nên hàng đợi vẫn A,B,C.", "D chưa ở RAM, cần thay một trang vì ba khung đầy.", "Lấy đầu hàng đợi A ra rồi thêm D vào cuối, được B,C,D; chọn A."],
+    "check": "Thời điểm nạp của A,B,C lần lượt là lượt 1,2,3; A có thời điểm nhỏ nhất dù được đọc lại ở lượt 4.",
+    "pitfall": "Dời A xuống cuối khi đọc trúng sẽ biến hàng theo lần sử dụng thành LRU, không còn FIFO.", "edits": {}
+  },
+  {
+    "id": "vm3", "lesson": "memory-virtual-translation",
+    "prerequisites": ["1 KiB=1024 byte và trang 4 KiB chứa 4096 byte.", "Offset là độ dời từ đầu trang, bắt đầu tại 0; k bit biểu diễn 2^k vị trí."],
+    "steps": ["Đổi 4 KiB=4×1024=4096 byte.", "Địa chỉ theo byte cần chọn một trong 4096 vị trí từ 0 đến 4095.", "Vì 4096=2^12 nên offset cần 12 bit; chọn 12."],
+    "check": "Giá trị lớn nhất của 12 bit là 2^12−1=4095, đúng byte cuối trang; 11 bit chỉ tới 2047 là thiếu.",
+    "pitfall": "Không dùng con số 4 trong 4 KiB làm số bit; phải đổi toàn bộ kích thước ra byte trước.", "edits": {}
+  },
+  {
+    "id": "vm4", "lesson": "memory-io-bandwidth",
+    "prerequisites": ["Bit là một chữ số 0 hoặc 1; một byte gồm đúng 8 bit.", "Độ rộng bus dữ liệu là số bit truyền song song trong một lượt dùng đủ các đường dữ liệu."],
+    "steps": ["Một lượt đầy đủ mang 32 bit theo đề.", "Đổi sang byte bằng phép chia 32/8=4.", "Chọn 4 byte mỗi lượt; chưa có tần suất truyền nên chưa tính byte mỗi giây."],
+    "check": "Đổi ngược 4 byte×8 bit/byte=32 bit, khớp độ rộng bus.",
+    "pitfall": "32 bit không phải 32 byte; cũng không thể suy rằng mỗi chu kỳ chỉ có một lượt truyền nếu đề chưa nói.", "edits": {}
+  },
+  {
+    "id": "vm5", "lesson": "memory-io-bandwidth",
+    "prerequisites": ["Nhập là nhận thông tin từ người dùng hay bên ngoài vào máy; xuất là đưa thông tin từ máy ra ngoài.", "Một thiết bị có thể kết hợp phần nhập và phần xuất trong cùng vỏ."],
+    "steps": ["Màn hình cảm ứng hiển thị hình ảnh từ máy cho người nhìn, đó là xuất.", "Lớp cảm ứng báo vị trí chạm từ người dùng về máy, đó là nhập.", "Thiết bị có đủ hai chiều thông tin nên chọn màn hình cảm ứng; các lựa chọn khác đã được giới hạn chỉ một chức năng."],
+    "check": "Khi chạm phím ảo, tọa độ chạm đi vào máy còn chữ được vẽ đi ra màn hình, quan sát được cả hai chiều.",
+    "pitfall": "Phân loại theo thông tin của chức năng đã nêu, không theo dây điện hay các tín hiệu điều khiển phụ của giao tiếp.", "edits": {}
+  },
+  {
+    "id": "trace1", "lesson": "memory-cache-mapping",
+    "prerequisites": ["Dung lượng dữ liệu cache chia kích thước block cho số dòng.", "Offset chọn byte trong block, index chọn dòng trực tiếp, tag là phần bit địa chỉ còn lại.", "Hai vị trí cần 1 bit, bốn vị trí cần 2 bit, tám vị trí cần 3 bit."],
+    "steps": ["Cache có 32/8=4 dòng.", "Mỗi block 8=2^3 byte nên offset cần 3 bit.", "Bốn dòng bằng 2^2 nên index cần 2 bit.", "Tag=32−2−3=27 bit; theo thứ tự đề hỏi chọn 27,2,3."],
+    "check": "Tách địa chỉ 36: block=36//8=4, offset=4, index=4 mod 4=0, tag=4//4=1; ghép (1×4+0)×8+4=36.",
+    "pitfall": "Số 32 byte là dung lượng cache, còn 32 bit là độ rộng địa chỉ; lấy log2(32 byte) làm index sẽ bỏ quên block.", "edits": {}
+  },
+  {
+    "id": "trace2", "lesson": "memory-cache-traces",
+    "prerequisites": ["Block 8 byte gom các địa chỉ 0–7 thành block 0, 8–15 thành block 1, cứ thế tiếp tục.", "Cache rỗng có các dòng chưa hợp lệ; lần miss đọc sẽ nạp cả block theo mô hình của đề."],
+    "steps": ["Địa chỉ 4 có block=4//8=0 và offset=4; cache rỗng nên miss.", "Nạp block 0 gồm byte 0–7 vào dòng 0 vì 0 mod 4=0.", "Địa chỉ 0 cũng có block=0//8=0, offset=0; dòng 0 vẫn giữ đúng block nên hit.", "Chọn kết quả miss rồi hit."],
+    "check": "So bằng khoảng địa chỉ: cả 4 lẫn 0 đều nằm trong đoạn 0≤địa chỉ≤7 đã được nạp ở lượt đầu.",
+    "pitfall": "Địa chỉ byte khác nhau vẫn có thể dùng chung một block; không tự đếm thành hai miss.", "edits": {}
+  },
+  {
+    "id": "trace3", "lesson": "memory-cache-traces",
+    "prerequisites": ["Chia nguyên địa chỉ cho 8 cho số block; lấy block mod 4 cho dòng trực tiếp.", "Một dòng chỉ giữ một block; nạp block mới vào dòng đã dùng sẽ thay block cũ.", "Hit cần đúng block còn ở cache ngay trước lượt đọc, không chỉ từng xuất hiện trong quá khứ."],
+    "steps": ["Chia 20,16,0,4,52,16,20 cho 8 lấy phần nguyên, được block 2,2,0,0,6,2,2.", "Lượt 1 đọc block 2: miss và nạp dòng 2; lượt 2 đọc lại block 2: hit.", "Lượt 3 đọc block 0: miss và nạp dòng 0; lượt 4 đọc lại block 0: hit.", "Lượt 5 đọc block 6: 6 mod 4=2, miss và đẩy block 2; lượt 6 cần block 2 nên miss và đẩy block 6.", "Lượt 7 đọc block 2 vừa nạp nên hit; toàn dãy M,H,M,H,M,M,H có 3 hit, chọn 3."],
+    "check": "Các lượt hit là vị trí 2,4,7; bốn lượt còn lại là miss, nên 3+4=7 lượt. Cuối dãy dòng 0 giữ block 0 và dòng 2 giữ block 2.",
+    "pitfall": "Địa chỉ 16 đã đọc ở lượt 2 nhưng block của nó bị 52 đẩy ra ở lượt 5; lượt 6 không được tính hit.", "edits": {}
+  },
+  {
+    "id": "trace4", "lesson": "memory-cache-traces",
+    "prerequisites": ["Cold miss là lần đầu tiên gặp một block trong vết truy cập.", "Conflict miss xảy ra do các block tranh vị trí bắt buộc dù cache đủ tổng chỗ chứa chúng.", "Cache trực tiếp bốn dòng đặt block b tại dòng b mod 4."],
+    "steps": ["Địa chỉ 4 thuộc block 4//8=0; địa chỉ 36 thuộc block 36//8=4.", "Hai block đều vào dòng 0 vì 0 mod 4=0 và 4 mod 4=0.", "Sau khi mỗi block đã được đọc lần đầu, đọc luân phiên 4,36 tiếp tục thay block 0 bằng 4 rồi thay 4 bằng 0.", "Cache chứa được bốn block trong khi chỉ cần giữ hai; nguyên nhân là tranh dòng chứ không thiếu tổng dung lượng.", "Chọn conflict miss vì các miss lặp lại do hai block tranh cùng dòng."],
+    "check": "Nếu cho phép đặt block ở bất kỳ dòng nào với cùng dung lượng, block 0 và 4 cùng tồn tại sau hai lần nạp và các lượt sau đều hit; sự khác biệt do ánh xạ trực tiếp.",
+    "pitfall": "Lần đầu đọc địa chỉ 36 vẫn là cold miss của block 4, dù không phải lần truy cập đầu tiên của toàn dãy.",
+    "edits": {"t": "Cache trực tiếp 4 dòng, block 8 byte. Sau khi cả hai block chứa địa chỉ byte 4 và 36 đã được đọc ít nhất một lần, các lượt đọc luân phiên tiếp tục đẩy nhau dù còn dòng trống. Những miss lặp lại này thuộc loại nào?"}
+  }
+]

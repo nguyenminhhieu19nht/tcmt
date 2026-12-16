@@ -251,15 +251,16 @@ function sprint() {
   const total = blocks.flatMap(b => b.questions).length;
   const missed = blocks.flatMap(b => b.missed).length;
   const unseen = blocks.flatMap(b => b.unseen).length;
-  const last = db.results.find(r => r.sprint?.term === db.term);
-  const pending = db.run?.sprint?.term === db.term ? db.run : null;
+  const last = db.results.find(r => r.sprint?.term === db.term && r.sprint.kind !== "pareto");
+  const pending = db.run?.sprint?.term === db.term && db.run.sprint.kind !== "pareto" ? db.run : null;
   const current = pending && (pending.end || (pending.sprint.days === db.days && pending.sprint.mode === db.sprintMode)) ? pending : null;
   const testButton = `<button class="primary" data-sprint="test">${last ? "Thi lại" : "Làm đề"} · ${test.length} câu ${icon("clock")}</button>`;
   const days = Array.from({ length: db.days }, (_, i) => i + 1);
   main.innerHTML = `<div class="sprint">
     <section class="row intro"><div><h1>Ôn cấp tốc</h1><small>Học từ đầu theo từng dạng bài, rồi tự kiểm tra vào ngày cuối.</small></div>${segment()}</section>
+    ${sprintTabs("sprint")}
     ${sprintControls(total)}
-    ${pending && !current ? resume() : ""}
+    ${db.run && !current ? resume() : ""}
     <section class="box sprint-next">
       <div class="over">${period()} · ${current ? "Đang học dở" : next ? `Ngày ${next.day} · ${unseen === total ? "Bắt đầu từ đây" : correctFirst ? "Chữa lỗi" : "Học tiếp từ đây"}` : "Đã làm đúng hết phần luyện"}</div>
       <h2>${current ? current.label : next ? next.title : "Tự kiểm tra trong 20 phút"}</h2>
@@ -309,11 +310,14 @@ function startSprint(key, full) {
 }
 
 function sprintTopic(id) {
+  if (run?.sprint?.kind === "pareto") return paretoTopic(id, run.sprint.term);
   const topics = run.sprint.term ? finalTopics : midTopics;
   return topics.find(t => t.ids.includes(id) || t.test.includes(id));
 }
 function sprintHint(q, i, show) {
+  if (run?.sprint?.kind === "pareto") return paretoHint(q, i, show);
   const t = sprintTopic(q.id);
+  if (!t) return "";
   if (!show && run.sprint.mode === "solo") return `<small>${t.title} · Trả lời để xem gợi ý và ví dụ.</small>`;
   const open = !show && (!i || sprintTopic(run.ids[i - 1]) !== t);
   const stage = t.test.includes(q.id) ? "Tự kiểm tra" : t.ids.indexOf(q.id) < 5 ? "Cốt lõi" : "Luyện thêm";
@@ -321,11 +325,261 @@ function sprintHint(q, i, show) {
     <p>${t.rule}</p><p><b>Ví dụ mẫu.</b> ${t.example}</p><p><b>Lưu ý.</b> ${t.trap}</p></details>`;
 }
 function sprintSummary() {
+  if (run?.sprint?.kind === "pareto") return paretoSummary();
   const weak = new Set(run.ids.filter((id, i) => run.answers[i] !== byId.get(id).a)
-    .map(id => sprintTopic(id).title));
+    .map(id => sprintTopic(id)?.title || "Kiến thức cần xem lại"));
   const { next, correctFirst } = sprintPlan(run.sprint.term);
   return `<div class="sprint-recap">${weak.size ? `<strong>Dạng cần xem lại</strong><ul>${[...weak].map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
     ${next ? `<p>Gợi ý tiếp theo · Ngày ${next.day} · ${next.title}</p>` : ""}
     <div class="actions">${!weak.size && !run.end ? next ? `<button class="primary" data-sprint="${next.index}">${correctFirst ? "Chữa lỗi" : "Học tiếp"} ${icon("arrow")}</button>` : `<button class="primary" data-sprint="test">Làm đề 20 phút ${icon("clock")}</button>` : ""}
     <button class="link" data-go="sprint">Về lộ trình ${icon("arrow")}</button></div></div>`;
+}
+
+function sprintTabs(active) {
+  return `<nav class="study-tabs" aria-label="Cách ôn cấp tốc">${[
+    ["sprint", "Lịch học 1–5 ngày"], ["pareto", "Ôn 80/20"], ["foundations", "Kiến thức căn bản"],
+  ].map(([view, label]) => `<button data-go="${view}" ${active === view ? 'class="active" aria-current="page"' : ""}>${label}</button>`).join("")}</nav>`;
+}
+
+// These are editorial selections, not a random sample or a priority-score filter.
+// Every core ID is intentional; the 15 test IDs in each term stay outside its core.
+const paretoSelections = [
+  [
+    ["intro1 b1-5 b1-8 b1-16 digits1 digits4", "b1-6 base2-0",
+      "Trọng số vị trí và số bit là nền cho đổi hệ, địa chỉ và kích thước bộ nhớ.",
+      "Đổi số và xác định sức chứa khi số bit hoặc dữ kiện thay đổi.",
+      "Ghi cơ số và số bit trước; lập cột trọng số, rồi kiểm tra kết quả bằng phép đổi ngược."],
+    ["b1-14 b1-11 base6-1 base11-0 combex3", "b1-12 base13-1",
+      "Một cách nhóm bit dùng chung cho hệ 8, hex, địa chỉ; phân biệt BCD giúp tránh nhầm mã với giá trị.",
+      "Đổi qua nhị phân và kiểm tra từng chữ số BCD thay vì nhớ chuỗi mẫu.",
+      "Xác định đây là hệ đếm hay mã BCD; chia nhóm từ phải sang trái và giữ đủ bit trong mỗi nhóm."],
+    ["b1-24 b1-25 b1-28 b1-30 b1-33", "b1-29",
+      "Hiểu độ rộng và mã có dấu giúp đọc số âm, kiểm tra miền giá trị và phát hiện cách biểu diễn sai.",
+      "Đọc một chuỗi bit theo đúng mã và độ rộng, kể cả khi bit trái là 1.",
+      "Ghi rõ số bit và loại mã; kiểm tra dấu, miền biểu diễn và đổi ngược để xác nhận."],
+    ["b3-1 b3-3 b3-9 b3-12 b3-20", "b3-19",
+      "Theo dấu đầu ra từng cổng là cách chung để đọc biểu thức, bộ cộng và mạch nhiều tầng.",
+      "Tính mạch nhiều cổng theo thứ tự và xử lý dấu phủ định đúng vị trí.",
+      "Đặt tên cho các kết quả trung gian; đi từ đầu vào qua từng cổng, xử lý dấu đảo tại đúng tầng."],
+    ["b2-11 b2-13 b2-15 b2-37 combex1", "b2-20",
+      "Phần bù, hấp thụ và De Morgan rút nhiều biểu thức khác nhau về vài phép biến đổi có thể kiểm tra.",
+      "Từ điều kiện bằng lời viết biểu thức và rút gọn, rồi thử bảng chân trị.",
+      "Khoanh phạm vi mỗi dấu phủ định; chỉ dùng một luật ở mỗi bước và thử lại các tổ hợp đầu vào."],
+    ["b4-6 b4-10 b4-11 b4-15 b4-18", "b4-13 b4-20",
+      "Quy tắc nhóm và giữ biến không đổi áp dụng từ bản đồ nhỏ đến bài nhiều biến.",
+      "Nhóm cả qua biên, bỏ biến thay đổi và kiểm tra các ô đã phủ.",
+      "Ghi tọa độ theo mã Gray; tìm nhóm hợp lệ lớn, đánh dấu biến cố định và kiểm tra không phủ nhầm ô 0."],
+    ["b5-1 b5-6 b5-7 b5-9 b5-8", "b5-19",
+      "Tách tổng và nhớ nối kiến thức cổng logic với phép cộng nhiều bit.",
+      "Đếm tổng đầu vào rồi tách bit kết quả và bit nhớ cho dữ kiện mới.",
+      "Liệt kê tất cả đầu vào, kể cả nhớ vào nếu có; phân biệt ngõ tổng với nhớ ra và kiểm tra bằng phép cộng."],
+    ["b5-11 b5-13 b5-15 b5-17 b5-12", "b5-18",
+      "Nhận dạng chiều dữ liệu và dây chọn giúp đọc MUX, DEMUX, decoder lẫn datapath về sau.",
+      "Suy ra số dây chọn hoặc đường dữ liệu từ cấu hình thay vì học từng tên mạch.",
+      "Vẽ chiều đi của dữ liệu; đếm riêng dữ liệu, mã chọn và các ngõ ra trước khi xác định chức năng."],
+    ["b6-2 b6-4 b6-9 b6-8 b6-17", "b6-10 b6-18",
+      "Trạng thái cũ và cạnh clock giải thích được flip-flop, thanh ghi và mọi chuỗi cập nhật đồng bộ.",
+      "Lập bảng trạng thái sau từng cạnh và kiểm tra điều kiện thời gian đầu vào.",
+      "Ghi trạng thái ban đầu và cạnh kích hoạt; tạo một hàng cho mỗi cạnh, dùng đầu vào tại cạnh đó."],
+    ["b6-12 b6-14 latch1 latch3 latch5", "latch4 latch6",
+      "Đếm trạng thái và theo dấu dịch bit là hai thao tác dùng lại cho bộ đếm, thanh ghi và địa chỉ.",
+      "Tính số phần tử nhớ, điểm quay vòng và nội dung thanh ghi sau nhiều xung.",
+      "Đếm đủ số trạng thái kể cả 0; với dịch bit, viết đầy đủ từng trạng thái và đánh dấu đầu nhận bit mới."],
+  ],
+  [
+    ["cpu1 cpu13 isa10 org2", "perf6",
+      "Vai trò CPU, ALU, thanh ghi và bộ nhớ tạo khung để lần theo mọi lệnh.",
+      "Giải thích dữ liệu nằm ở đâu và khối nào xử lý nó trong một thao tác mới.",
+      "Vẽ đường đi từ nơi giữ dữ liệu đến khối xử lý, rồi tới nơi nhận kết quả; tách chức năng của từng khối."],
+    ["isa2 mips7 mips9 mips19", "mips20",
+      "Đọc toán hạng và theo dấu thanh ghi áp dụng cho phép tính, vòng lặp và truy cập mảng.",
+      "Chạy tay một đoạn MIPS với giá trị đầu vào khác, không dựa vào tên thanh ghi.",
+      "Lập bảng thanh ghi ban đầu; đọc từng lệnh và chỉ cập nhật thanh ghi đích sau khi đã lấy các nguồn."],
+    ["mips10 mips11 path18 loops3", "isa9",
+      "Chiều load/store và địa chỉ cơ sở cộng độ lệch là nền của mảng và đường dữ liệu.",
+      "Tính địa chỉ phần tử và giải thích chiều chuyển dữ liệu ở lệnh bộ nhớ mới.",
+      "Ghi đơn vị của địa chỉ, kích thước phần tử và chiều truyền dữ liệu; tách chỉ số mảng khỏi offset đã cho."],
+    ["mips14 fmt2 loops5 loops6", "fmt3",
+      "Tách cập nhật trạng thái và điều kiện nhánh giúp đếm vòng lặp lẫn số lệnh động.",
+      "Theo dấu PC và biến sau từng lượt, bao gồm lần kiểm tra kết thúc.",
+      "Ghi PC, điều kiện và giá trị trước/sau mỗi lượt; chỉ đếm lệnh thật sự được thực thi theo đường đã đi."],
+    ["ctrl3 ctrl6 ctrl12 ctrl13", "ctrl14",
+      "Suy tín hiệu từ nơi nhận kết quả giúp đọc nhiều lệnh mà không thuộc cả bảng điều khiển.",
+      "Từ tác dụng của lệnh suy ra bộ nhớ hoặc thanh ghi nào được phép ghi.",
+      "Mô tả tác dụng của lệnh bằng lời; đánh dấu nguồn và nơi nhận, rồi suy tín hiệu nào cần được bật."],
+    ["mux9 mux11 mips16 ctrl10", "fmt1",
+      "Đường chọn MUX kết nối mã lệnh với nguồn ALU; cách đếm bit dùng lại ở nhiều sơ đồ.",
+      "Đọc mã chọn từ 0 và chọn đúng nguồn theo dạng lệnh.",
+      "Đếm các ngõ dữ liệu và ghi nhãn từ 0; xác định trường lệnh và nguồn cần đi qua từng bộ chọn."],
+    ["calc1 calc2 calc3 cmp3 mixcost1", "cost2 cmp2",
+      "Chu kỳ, CPI có trọng số và CPU time là một chuỗi công thức cho cả bài tính lẫn so sánh máy.",
+      "Chuẩn hóa đơn vị, cộng tổng nhịp và so thời gian khi CPI hoặc tần số thay đổi.",
+      "Ghi đơn vị từng đại lượng; đổi về cùng hệ, tính tổng nhịp theo từng nhóm rồi mới tính thời gian hoặc so sánh."],
+    ["pipe2 pipe4 pipe7 pipe9", "pipe8 pipe13",
+      "Phân biệt độ trễ và thông lượng tránh lỗi phổ biến khi tính tổng thời gian pipeline.",
+      "Đếm nhịp từ trạng thái rỗng và đổi sang thời gian cho số tầng, số lệnh mới.",
+      "Vẽ vài nhịp đầu và đánh dấu lúc lệnh đầu/cuối hoàn tất; phân biệt một lệnh đi hết với hai lần hoàn tất liên tiếp."],
+    ["hazard1 hazard2 pipe15 stages5", "pipe18",
+      "Thời điểm dữ liệu sẵn sàng và tầng chậm nhất giải thích stall thay vì học số nhịp cố định.",
+      "Nhận diện phụ thuộc, suy nhịp chờ và cộng phụ phí vào chu kỳ.",
+      "Đánh dấu lúc giá trị được tạo và lúc lệnh sau cần nó; xét đường forwarding và độ trễ từng tầng theo giả thiết đề."],
+    ["cache5 cache6 cache9 cache18", "cache8",
+      "Cục bộ thời gian, không gian và tỷ lệ miss nối hành vi truy cập với độ trễ trung bình.",
+      "Phân tích mẫu truy cập và tính AMAT khi tỷ lệ hoặc chi phí thay đổi.",
+      "Xác định cùng địa chỉ hay địa chỉ gần nhau; kiểm tra phần trăm và xem chi phí miss là cộng thêm hay tổng thời gian."],
+    ["map1 map2 map3 trace3", "trace4",
+      "Tách block, tập và offset dùng được cho cache trực tiếp lẫn nhiều way và bảng truy cập dài.",
+      "Tự dựng bảng cache, tính tag/index/offset và theo dấu hit/miss.",
+      "Chuẩn hóa dung lượng sang byte, tính số block/tập; ghi block, dòng/tập và trạng thái cache sau từng truy cập."],
+    ["cache15 cache17 vm3 vm1", "vm2 vm4",
+      "Dịch địa chỉ, độ dời và lịch sử dùng trang nối kiến thức bit với quản lý bộ nhớ.",
+      "Tách trang/offset và mô phỏng thay trang theo đúng chính sách.",
+      "Ghi kích thước trang theo byte; theo dấu khung, thứ tự nạp và lần dùng gần nhất riêng biệt để áp dụng đúng chính sách."],
+  ],
+];
+
+function validateParetoSelection(term) {
+  const selection = paretoSelections[term];
+  const topics = term ? finalTopics : midTopics;
+  if (!selection || selection.length !== topics.length) throw new Error(`Pareto: invalid topic selection for term ${term}`);
+  const seen = new Set();
+  const counts = [0, 0];
+  selection.forEach((block, index) => {
+    block.slice(0, 2).forEach((list, stage) => {
+      if (!list?.trim()) throw new Error(`Pareto: empty selection in term ${term}, group ${index + 1}`);
+      list.split(" ").forEach(id => {
+        const q = byId.get(id);
+        if (!q) throw new Error(`Pareto: unknown question ID ${id}`);
+        if (+(q.c >= 7) !== +term) throw new Error(`Pareto: question ${id} belongs to another term`);
+        if (seen.has(id)) throw new Error(`Pareto: duplicate or overlapping question ID ${id}`);
+        seen.add(id);
+        counts[stage]++;
+      });
+    });
+  });
+  const expected = term ? 49 : 51;
+  if (counts[0] !== expected || counts[1] !== 15)
+    throw new Error(`Pareto: expected ${expected} core and 15 test questions, found ${counts[0]} and ${counts[1]}`);
+}
+
+function paretoPlan(term = db.term) {
+  validateParetoSelection(term);
+  const topics = term ? finalTopics : midTopics;
+  const blocks = paretoSelections[term].map(([ids, heldOut, why, skill, cue], index) => {
+    const questions = ids.split(" ").map(id => byId.get(id));
+    const unseen = questions.filter(q => db.log[q.id]?.last === undefined);
+    const missed = questions.filter(wrong);
+    return {
+      ...topics[index], index, why, skill, cue, ids: ids.split(" "),
+      test: heldOut.split(" "), questions, unseen, missed,
+      correct: questions.filter(q => db.log[q.id]?.last === q.a).length,
+    };
+  });
+  const questions = blocks.flatMap(b => b.questions);
+  const missed = blocks.flatMap(b => b.missed);
+  const unseen = blocks.flatMap(b => b.unseen);
+  const test = blocks.flatMap(b => b.test).map(id => byId.get(id));
+  return {
+    term, blocks, questions, core: questions, test, missed, unseen,
+    total: bank.filter(q => +(q.c >= 7) === +term).length,
+    correct: questions.length - missed.length - unseen.length,
+    next: blocks.find(b => b.missed.length || b.unseen.length),
+  };
+}
+
+function paretoTopic(id, term = db.term) {
+  return paretoPlan(term).blocks.find(b => b.ids.includes(id) || b.test.includes(id));
+}
+
+function paretoLesson(q) {
+  return q?.lesson
+    ? `<button class="link" data-lesson="${q.lesson}">Học kiến thức căn bản ${icon("arrow")}</button>`
+    : `<button class="link" data-go="foundations">Học kiến thức căn bản ${icon("arrow")}</button>`;
+}
+
+function pareto() {
+  setup("sprint");
+  // Keep the shared navigation highlighted, while term changes return to this view.
+  page = "pareto";
+  const plan = paretoPlan();
+  const { blocks, questions, test, next, correct, missed, unseen, total } = plan;
+  const last = db.results.find(r => r.sprint?.kind === "pareto" && r.sprint.term === db.term);
+  const pending = db.run?.sprint?.kind === "pareto" && db.run.sprint.term === db.term ? db.run : null;
+  const seenTest = test.filter(q => db.log[q.id]?.last !== undefined).length;
+  main.innerHTML = `<div class="sprint pareto">
+    <section class="row intro"><div><h1>Ôn 80/20</h1><small>Chọn ít dạng nền tảng, học cách giải để áp dụng cho nhiều câu.</small></div>${segment()}</section>
+    ${sprintTabs("pareto")}
+    <section class="box pareto-principle"><div class="over">${period()} · Ưu tiên kiến thức có thể dùng lại</div>
+      <h2>${questions.length}/${total} câu cốt lõi · khoảng 20%</h2>
+      <p>80/20 là nguyên tắc ưu tiên: tập trung trước vào một phần nhỏ kiến thức có ích cho nhiều dạng bài. Ở đây, ${questions.length} câu được chọn theo kỹ năng và quan hệ nền tảng, không chọn ngẫu nhiên hay chỉ lấy câu có mức ưu tiên cao.</p>
+      <p class="muted">20% là tỷ lệ câu trong thư viện, không phải tỷ lệ toàn bộ kiến thức. Không có cam kết đạt 80% điểm hay dự đoán đề thi. Cần học tiếp các phần còn lại khi có thời gian.</p>
+      <ol class="pareto-method"><li>Đọc bài nền</li><li>Xem ví dụ mẫu</li><li>Tự luyện cốt lõi</li><li>Kiểm tra không gợi ý</li><li>Chữa lỗi, thử lại</li></ol>
+      <div class="actions"><button class="link" data-go="foundations">Mở Kiến thức căn bản ${icon("arrow")}</button><button class="link" data-go="sprint">Chia lịch theo số ngày ›</button></div>
+    </section>
+    ${db.run && !pending ? resume() : ""}
+    <section class="box sprint-next pareto-next"><div class="over">${pending ? "Buổi Ôn 80/20 đang dở" : next ? `Ưu tiên ${next.index + 1}/${blocks.length}` : "Đã làm đúng phần cốt lõi"}</div>
+      <h2>${pending ? pending.label : next ? next.title : "Tự kiểm tra khả năng áp dụng"}</h2>
+      <p>${pending ? pending.end ? "Đồng hồ vẫn chạy khi rời đề. Tiếp tục và nộp bài để xem hướng dẫn giải." : "Tiếp tục lượt luyện; kết quả đã chấm được giữ trong tiến độ chung." : next ? next.why : "Làm đề riêng 15 câu trong 20 phút, rồi xem lại những kỹ năng còn sai hoặc bỏ trống."}</p>
+      <div class="actions">${pending ? `<button class="primary" data-act="resume">Tiếp tục câu ${pending.i + 1}/${pending.ids.length} ${icon("arrow")}</button>` : next ? `<button class="primary" data-pareto="next">${next.missed.length ? "Chữa lỗi rồi học tiếp" : "Bắt đầu kỹ năng này"} ${icon("arrow")}</button>` : `<button class="primary" data-pareto="test">Làm đề 20 phút ${icon("clock")}</button>`}
+        <button class="link" data-pareto="wrong" ${missed.length ? "" : "disabled"}>Ôn ${missed.length} câu cốt lõi sai</button></div>
+      <progress value="${correct}" max="${questions.length}" aria-label="Số câu cốt lõi đúng ở lần trả lời gần nhất"></progress>
+      <small>${correct}/${questions.length} đúng · ${missed.length} sai · ${unseen.length} chưa làm</small>
+      <small>Tiến độ dùng lần trả lời gần nhất ở mọi chế độ; đúng một lần chưa có nghĩa đã nắm chắc.</small>
+    </section>
+    <div class="row pareto-order"><h2>Thứ tự kỹ năng nên học</h2><button class="link" data-pareto="all">Luyện cả ${questions.length} câu ${icon("arrow")}</button></div>
+    <p class="muted">Đi theo thứ tự để dùng kiến thức trước cho phần sau. Mỗi nhóm có bài nền, ví dụ và mục tiêu áp dụng; câu kiểm tra không nằm trong các nhóm luyện dưới đây.</p>
+    <div class="pareto-grid">${blocks.map(b => `<section class="box pareto-block"><div class="row"><span class="pareto-number ${b.correct === b.questions.length ? "good" : ""}">${b.correct === b.questions.length ? "✓" : b.index + 1}</span><small>${b.questions.length} câu cốt lõi · ~${b.questions.length * 3} phút</small></div>
+      <h3>${b.title}</h3><p>${b.why}</p><p class="pareto-skill"><b>Sau khi học:</b> ${b.skill}</p>
+      <details class="pareto-example"><summary>Bài nền và ví dụ mẫu</summary><p>${b.rule}</p><p><b>Ví dụ.</b> ${b.example}</p><p><b>Lỗi dễ mắc.</b> ${b.trap}</p>${paretoLesson(b.questions[0])}</details>
+      <progress value="${b.correct}" max="${b.questions.length}" aria-label="Tiến độ ${b.title}"></progress><small>${b.correct}/${b.questions.length} đúng · ${b.missed.length} sai · ${b.unseen.length} chưa làm</small>
+      <div class="actions"><button class="link" data-pareto="${b.index}">Luyện ${b.questions.length} câu ${icon("arrow")}</button>${paretoLesson(b.questions[0])}</div>
+    </section>`).join("")}</div>
+    <section class="box pareto-test"><div class="over">Bước kiểm tra · ${period()}</div><h2>15 câu khác phần cốt lõi · 20 phút</h2>
+      <p>Đề dùng các kỹ năng đã học với câu khác, không có gợi ý hay đáp án trong lúc làm. Đồng hồ chạy cả khi rời trang; hết giờ tự chấm. Sau khi nộp, xem lời giải và luyện lại câu sai hoặc bỏ trống.</p>
+      <p class="muted">${seenTest ? `${seenTest}/15 câu đã từng làm ở chế độ khác; đề này không còn hoàn toàn mới với bạn.` : "Chưa có câu nào trong đề được ghi nhận đã trả lời."} Bộ 15 câu cố định để đối chiếu tiến bộ; thi lại có thể chịu ảnh hưởng của việc nhớ đáp án.</p>
+      <div class="actions"><button class="primary" data-pareto="test">${last ? "Làm lại đề" : "Bắt đầu kiểm tra"} ${icon("clock")}</button>${last ? `<button class="link" data-result="${db.results.indexOf(last)}">Kết quả gần nhất · ${last.score}/${last.ids.length} ›</button>` : ""}</div>
+    </section>
+    <p class="muted">Sau phần ưu tiên, thử câu chưa học ở các chương và giải thích cách làm bằng lời của bạn. Nếu vướng một bước, trở về bài căn bản tương ứng rồi đổi dữ kiện để tự kiểm tra.</p>
+    <div class="actions"><button class="link" data-go="home">Luyện tiếp theo chương ${icon("arrow")}</button><button class="link" data-go="exam">Làm đề đủ thời lượng ›</button></div>
+  </div>`;
+}
+
+function startPareto(key) {
+  // Archived results can belong to the other term; preserve that context on retry.
+  if (run?.sprint?.kind === "pareto" && ["quiz", "summary"].includes(page)) db.term = run.sprint.term;
+  const plan = paretoPlan();
+  const meta = { term: db.term, kind: "pareto", mode: "guided", version: 1 };
+  if (key === "test") return begin(mix(plan.test), "Ôn 80/20 · Tự kiểm tra", 20, { ...meta, stage: "test" });
+  if (key === "wrong") return begin(plan.missed, "Ôn 80/20 · Chữa câu cốt lõi sai", 0, { ...meta, stage: "mistakes" });
+  if (key === "all") return begin(plan.questions, "Ôn 80/20 · Toàn bộ cốt lõi", 0, { ...meta, stage: "core" });
+  const b = key === "next" ? plan.next : plan.blocks[Number(key)];
+  if (!b) return pareto();
+  const list = key === "next" ? [...b.missed, ...b.unseen] : b.questions;
+  return begin(list, `Ôn 80/20 · ${b.title}`, 0, { ...meta, stage: "core", block: b.index });
+}
+
+function paretoHint(q, i, show) {
+  if (run?.end && !review) return "";
+  const b = paretoTopic(q.id, run?.sprint?.term ?? db.term);
+  if (!b) return "";
+  if (!show) return `<section class="pareto-cue"><small>Kỹ năng ${b.index + 1} · ${b.title}</small><p><b>Cách bắt đầu.</b> ${b.cue}</p><small>Tự giải trước; ví dụ và các bước đối chiếu xuất hiện sau khi trả lời.</small>${paretoLesson(q)}</section>`;
+  return `<details class="sprint-hint pareto-hint" open><summary>Đối chiếu cách làm · ${b.title}</summary>
+    <p>${b.rule}</p><p><b>Ví dụ mẫu.</b> ${b.example}</p><p><b>Lỗi dễ mắc.</b> ${b.trap}</p>
+    <p><b>Áp dụng tiếp.</b> ${b.skill}</p>${paretoLesson(q)}</details>`;
+}
+
+function paretoSummary() {
+  const term = run.sprint.term;
+  const plan = paretoPlan(term);
+  const weak = new Map();
+  run.ids.forEach((id, i) => {
+    const q = byId.get(id);
+    if (!q || run.answers[i] === q.a) return;
+    const b = paretoTopic(id, term);
+    if (b) weak.set(b.index, b);
+  });
+  return `<div class="sprint-recap pareto-recap"><p>${run.end ? "Đề kiểm tra dùng 15 câu riêng; kết quả phản ánh lượt làm này, không dự báo điểm thi thật." : "Tiến độ cốt lõi cập nhật theo lần trả lời gần nhất ở mọi chế độ."}</p>
+    ${weak.size ? `<strong>Kỹ năng cần xem lại</strong><ul>${[...weak.values()].map(b => `<li><b>${b.title}.</b> ${b.skill} <button class="link" data-pareto="${b.index}">Luyện lại nhóm ${b.index + 1} ›</button></li>`).join("")}</ul><p>Dùng nút “Luyện câu sai và bỏ trống” phía trên để chữa đúng các câu trong lượt này, kể cả câu kiểm tra chưa trả lời.</p>` : `<p>Hãy đổi dữ kiện trong ví dụ và tự trình bày lại cách giải để kiểm tra mức hiểu.</p>`}
+    <div class="actions">${plan.next ? `<button class="primary" data-pareto="next">${plan.next.missed.length ? "Chữa lỗi" : "Học tiếp"} · Kỹ năng ${plan.next.index + 1} ${icon("arrow")}</button>` : !run.end ? `<button class="primary" data-pareto="test">Tự kiểm tra 20 phút ${icon("clock")}</button>` : ""}
+      <button class="link" data-go="pareto">Về Ôn 80/20 ${icon("arrow")}</button><button class="link" data-go="foundations">Kiến thức căn bản ›</button></div></div>`;
 }

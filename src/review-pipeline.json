@@ -1,0 +1,493 @@
+[
+  {
+    "id": "ctrl1", "lesson": "pipeline-control-signals",
+    "prerequisites": ["CPU là bộ xử lý thực hiện các lệnh của chương trình.", "Tín hiệu điều khiển là các bit chọn đường dữ liệu hoặc cho phép một khối thay đổi giá trị."],
+    "steps": ["Tách việc tính toán của ALU khỏi việc ra lệnh cho các khối hoạt động.", "Với sw, CU bật MemWrite để cất dữ liệu và tắt RegWrite để không sửa thanh ghi.", "Vì CU quyết định các tín hiệu phối hợp này, chọn Phát tín hiệu điều phối CPU."],
+    "check": "Nếu chỉ có ALU tính đúng địa chỉ nhưng MemWrite=0, sw vẫn không lưu được dữ liệu; cần CU điều phối thêm.",
+    "pitfall": "CU chọn phép tính nhưng ALU mới trực tiếp cộng hoặc trừ các toán hạng.", "edits": {}
+  },
+  {
+    "id": "ctrl2", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Lệnh máy là chuỗi bit mô tả một công việc CPU phải làm.", "Giải mã là nhận ra ý nghĩa của các bit lệnh để chọn hoạt động phần cứng."],
+    "steps": ["Lw yêu cầu đọc nhớ rồi ghi thanh ghi, còn sw yêu cầu ghi nhớ.", "Hai lệnh đều dùng ALU cộng địa chỉ nên riêng ALU không quyết định được chiều đọc hay ghi.", "Khối giải mã để phát các tín hiệu khác nhau đó là Control Unit."],
+    "check": "Register File và Data Memory nhận tín hiệu cho phép; chúng không tự giải mã cả lệnh để quyết định các khối khác.",
+    "pitfall": "Đừng chọn bộ nhớ chỉ vì mã lệnh được lấy từ bộ nhớ: nơi chứa lệnh khác nơi hiểu lệnh.", "edits": {}
+  },
+  {
+    "id": "ctrl3", "lesson": "pipeline-control-design",
+    "prerequisites": ["Trường của lệnh là một nhóm bit có nhiệm vụ riêng trong mã lệnh.", "Opcode là trường nhận diện thao tác hoặc nhóm thao tác; funct phân biệt một số phép trong nhóm R."],
+    "steps": ["CU chính cần biết lệnh thuộc nhóm đọc nhớ, ghi nhớ, nhánh hay tính toán.", "Ở MIPS cơ bản, nó đọc opcode để phân nhóm trước; opcode 000000 cho biết nhóm R.", "Sau khi biết nhóm R, khối điều khiển ALU có thể xem funct; vì đề hỏi trường đầu tiên, chọn Opcode."],
+    "check": "Lw có opcode 100011 còn sw có opcode 101011; ngay trường opcode đã giúp chọn tín hiệu đọc/ghi khác nhau.",
+    "pitfall": "Funct không phải trường phân loại đầu tiên cho mọi lệnh; lw không dùng funct như lệnh R.", "edits": {}
+  },
+  {
+    "id": "ctrl4", "lesson": "pipeline-control-design",
+    "prerequisites": ["Bit là chữ số nhị phân chỉ nhận 0 hoặc 1.", "Mã thao tác là một mẫu bit quy ước để CPU biết loại công việc của lệnh."],
+    "steps": ["Đọc opcode như phần mô tả công việc, không phải giá trị được đem tính.", "Ví dụ 100011 ở MIPS32 cơ bản nhận diện lw, tức nạp một word từ nhớ.", "Với nhóm R, opcode chỉ nhận diện nhóm rồi mới dùng funct, nên chọn Mã chỉ thao tác hoặc nhóm thao tác."],
+    "check": "Thay thanh ghi đích trong một lệnh lw vẫn giữ opcode 100011; opcode không phải nội dung hay số hiệu thanh ghi.",
+    "pitfall": "Không khẳng định riêng opcode luôn xác định duy nhất phép ALU; nhóm R còn cần funct.", "edits": {}
+  },
+  {
+    "id": "ctrl5", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Thanh ghi là ô nhớ nhỏ trong CPU giữ toán hạng hoặc kết quả.", "RegWrite là bit cho phép cổng ghi của tập thanh ghi cập nhật một đích hợp lệ."],
+    "steps": ["Xét add: ALU tạo tổng nhưng tổng chỉ được giữ nếu cho phép ghi thanh ghi.", "CU phát RegWrite=1 cho công việc này.", "Trong bốn tên đã cho, chọn RegWrite; các tên về màu, màn hình hay phím không phải tín hiệu điều khiển datapath MIPS cơ bản."],
+    "check": "Sw vẫn dùng ALU nhưng đặt RegWrite=0, cho thấy đây là quyết định điều khiển tùy lệnh.",
+    "pitfall": "RegWrite là một bit cho phép, không phải chính tổng nhiều bit được ghi.", "edits": {}
+  },
+  {
+    "id": "ctrl6", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Cổng ghi gồm nơi nhận dữ liệu, nơi nhận số hiệu đích và tín hiệu cho phép ghi.", "RegWrite=1 cho phép ghi, còn RegWrite=0 giữ nguyên các thanh ghi đa dụng."],
+    "steps": ["Theo đường add, tổng từ ALU đi tới cổng dữ liệu ghi của Register File.", "Nếu RegWrite=0 thì có tổng trên dây nhưng đích không được cập nhật.", "Vậy RegWrite quyết định Có ghi thanh ghi không."],
+    "check": "Lw và add đều cần RegWrite=1 dù một lệnh đọc nhớ còn lệnh kia tính tổng; tín hiệu này không chọn đọc RAM hay phép ALU.",
+    "pitfall": "Bật RegWrite chưa chọn nguồn dữ liệu hay số hiệu đích; các MUX và đường chọn đích làm phần đó.", "edits": {}
+  },
+  {
+    "id": "ctrl7", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Bộ nhớ dữ liệu chứa các giá trị chương trình đọc hoặc ghi bằng địa chỉ.", "MemRead là tín hiệu cho phép đọc bộ nhớ dữ liệu trong sơ đồ học ở đây."],
+    "steps": ["Với lw, ALU trước hết tính địa chỉ cần đọc.", "MemRead cho phép bộ nhớ xuất nội dung tại địa chỉ đó; RegWrite mới cho phép lưu nội dung vào thanh ghi.", "Đề hỏi riêng MemRead nên chọn Đọc dữ liệu."],
+    "check": "Sw cần ghi thay vì đọc, nên dùng MemWrite; đổi MemRead thành RegWrite sẽ điều khiển nhầm khối.",
+    "pitfall": "MemRead trong câu là của Data Memory, không phải tín hiệu lấy lệnh ở Instruction Memory.", "edits": {}
+  },
+  {
+    "id": "ctrl8", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Ghi bộ nhớ là thay nội dung tại một địa chỉ bằng dữ liệu mới.", "MemWrite là bit cho phép cổng ghi của bộ nhớ dữ liệu hoạt động."],
+    "steps": ["Sw đưa địa chỉ ALU tính vào Address và nội dung thanh ghi nguồn vào WriteData.", "CU bật MemWrite để bộ nhớ nhận dữ liệu này tại thời điểm ghi.", "Chọn Ghi bộ nhớ dữ liệu, không chọn ghi thanh ghi hay tăng PC."],
+    "check": "Với lw phải giữ MemWrite=0 để nội dung được đọc không bị một thao tác ghi ngoài ý muốn thay thế.",
+    "pitfall": "Tín hiệu có chữ Write chưa đủ phân biệt khối: MemWrite ghi nhớ, RegWrite ghi tập thanh ghi.", "edits": {}
+  },
+  {
+    "id": "ctrl9", "lesson": "pipeline-control-signals",
+    "prerequisites": ["ALU nhận hai toán hạng đầu vào để thực hiện phép tính.", "MUX là mạch chọn một trong nhiều giá trị đầu vào đưa ra đầu ra."],
+    "steps": ["Add cần toán hạng ALU thứ hai là nội dung thanh ghi rt.", "Lw cần toán hạng thứ hai là offset đã mở rộng dấu để cộng địa chỉ.", "ALUSrc điều khiển MUX đổi giữa hai nguồn này, nên chọn Chọn nguồn đầu vào thứ hai của ALU."],
+    "check": "Giữ cùng phép cộng mà thay nguồn thứ hai từ thanh ghi sang offset đã biến đường tính tổng thành đường tính địa chỉ; phép ALU và nguồn ALU là hai lựa chọn riêng.",
+    "pitfall": "RegDst chọn số hiệu đích ghi, không chọn giá trị đi vào ALU.", "edits": {}
+  },
+  {
+    "id": "ctrl10", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Offset là độ lệch cộng với địa chỉ cơ sở để tìm địa chỉ dữ liệu.", "Mở rộng dấu sao chép bit dấu vào các bit cao mới để giữ nguyên số có dấu."],
+    "steps": ["Với lw dùng −4($sp), toán hạng đầu của ALU là nội dung $sp.", "Offset −4 được mở rộng từ 16 lên 32 bit mà vẫn bằng −4, rồi đưa vào ngõ số 1 của MUX ALUSrc.", "Theo quy ước đề, ALUSrc=1 chọn ngõ này; chọn Độ lệch đã mở rộng dấu."],
+    "check": "Nếu $sp=100 thì địa chỉ phải là 96. Dùng zero extension cho mẫu 16 bit của −4 lại cho offset 65532 và địa chỉ sai 65632.",
+    "pitfall": "Dữ liệu RAM chỉ có sau khi tính địa chỉ và đọc nhớ, nên không thể là offset dùng để tính chính địa chỉ đó.", "edits": {}
+  },
+  {
+    "id": "ctrl11", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Ghi trả là đưa kết quả cuối của lệnh về thanh ghi đích.", "MemToReg chọn giữa dữ liệu đọc từ nhớ và kết quả ALU trong datapath cơ bản."],
+    "steps": ["Add cần ghi tổng của ALU, trong khi lw cần ghi nội dung bộ nhớ.", "Cổng dữ liệu ghi của Register File vì thế nhận đầu ra một MUX có hai nguồn đó.", "MemToReg điều khiển MUX này, nên chọn Chọn giá trị ghi trả thanh ghi."],
+    "check": "Giả sử ALU tính địa chỉ 100 và M[100]=7: lw phải ghi 7, không phải 100. Chọn nguồn ghi trả quyết định đúng khác biệt này.",
+    "pitfall": "MemToReg không tự cho phép ghi: vẫn cần RegWrite=1.", "edits": {}
+  },
+  {
+    "id": "ctrl12", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Lw là nạp một word từ bộ nhớ vào thanh ghi rt.", "MemRead cho phép đọc nhớ, còn RegWrite cho phép cập nhật thanh ghi."],
+    "steps": ["Từ nghĩa của lw, xác định cần đọc bộ nhớ nên MemRead=1.", "Word vừa đọc phải trở thành nội dung thanh ghi rt nên RegWrite=1.", "Lw không cất dữ liệu vào RAM, nên các phương án bật MemWrite không phù hợp; chọn MemRead=1, RegWrite=1."],
+    "check": "Tắt một trong hai tín hiệu sẽ hoặc không có dữ liệu đọc, hoặc có dữ liệu nhưng không giữ được vào rt.",
+    "pitfall": "Cặp trong đáp án là hai tín hiệu cần thiết, chưa phải toàn bộ bảng điều khiển lw; còn phải chọn offset và nguồn ghi trả từ nhớ.", "edits": {}
+  },
+  {
+    "id": "ctrl13", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Sw là cất nội dung một thanh ghi vào bộ nhớ dữ liệu.", "MemWrite=1 cho phép bộ nhớ nhận giá trị mới tại địa chỉ được cung cấp."],
+    "steps": ["Sw đọc thanh ghi cơ sở để tính địa chỉ và đọc rt để lấy dữ liệu cần cất.", "Dữ liệu phải làm thay đổi RAM nên bắt buộc bật MemWrite.", "Sw không có đích thanh ghi để ghi trả; RegWrite tắt, còn MemToReg và RegDst không quyết định kết quả của sw."],
+    "check": "Với sw $ra,0($sp), sau lệnh M[$sp] phải bằng giá trị $ra trước lệnh; nếu MemWrite=0 thì ô nhớ giữ giá trị cũ.",
+    "pitfall": "Đừng bật RegWrite chỉ vì sw đọc thanh ghi: đọc nguồn không phải ghi đích.", "edits": {}
+  },
+  {
+    "id": "ctrl14", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Add kiểu R cộng hai thanh ghi nguồn rs, rt và ghi tổng vào rd nếu không có ngoại lệ.", "RegWrite cho phép ghi tập thanh ghi; MemRead và MemWrite điều khiển bộ nhớ dữ liệu."],
+    "steps": ["Hai nguồn của add được đọc từ Register File, không cần đọc RAM dữ liệu.", "ALU cộng hai nguồn và MUX ghi trả chọn chính tổng ALU.", "Để rd nhận tổng, phải bật RegWrite; chọn RegWrite trong các phương án."],
+    "check": "Nếu hai nguồn là 8 và 9, rd phải nhận 17 trong trường hợp không tràn; tắt RegWrite khiến rd giữ số cũ dù ALU đã ra 17.",
+    "pitfall": "MemToReg chọn RAM sẽ ghi nhầm nguồn; add dùng kết quả ALU, không dùng dữ liệu nhớ.", "edits": {}
+  },
+  {
+    "id": "ctrl15", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Beq là rẽ nhánh khi hai giá trị thanh ghi bằng nhau.", "Zero là cờ bằng 1 khi kết quả ALU bằng 0; AND chỉ bằng 1 khi cả hai đầu vào bằng 1."],
+    "steps": ["ALU trừ hai nguồn của beq; hai số bằng nhau làm Zero=1.", "CU đặt Branch=1 để xác nhận đây là lệnh nhánh có điều kiện bằng nhau.", "Mạch dùng PCSrc=Branch AND Zero, nên tín hiệu cần ghép với Zero là Branch."],
+    "check": "Một add tình cờ cho kết quả 0 có Zero=1 nhưng Branch=0, nên PCSrc=0 và CPU không nhảy nhầm.",
+    "pitfall": "Chỉ kiểm tra Zero chưa đủ: cần cả loại lệnh. Công thức này dành cho beq trong mạch đơn giản, không dùng nguyên xi cho bne.", "edits": {}
+  },
+  {
+    "id": "ctrl16", "lesson": "pipeline-control-design",
+    "prerequisites": ["CU nối cứng dùng mạch logic để tạo tín hiệu từ lệnh và trạng thái.", "CU vi chương trình đọc các vi lệnh trong bộ nhớ điều khiển để tạo một chuỗi bước nội bộ."],
+    "steps": ["Ở CU nối cứng, quan hệ giữa bit lệnh và tín hiệu được thực hiện bằng cổng logic hoặc mạch trạng thái.", "Ở CU vi chương trình, từ điều khiển được lấy từ bộ nhớ điều khiển theo trình tự vi lệnh.", "Vì khác ở cách tạo tín hiệu, chọn Logic cố định so với vi lệnh lưu trong bộ nhớ điều khiển."],
+    "check": "Cả hai kiểu đều có thể phát RegWrite và điều phối ALU; đổi cách tạo tín hiệu không xóa chức năng điều khiển CPU.",
+    "pitfall": "Nối cứng không đồng nghĩa bỏ clock; mạch điều khiển nối cứng vẫn có thể làm việc trong CPU đồng bộ.", "edits": {}
+  },
+  {
+    "id": "ctrl17", "lesson": "pipeline-control-design",
+    "prerequisites": ["Mạch tổ hợp tạo đầu ra dựa trên đầu vào hiện tại sau một độ trễ lan truyền.", "Bộ nhớ điều khiển chứa các từ điều khiển mà CU vi chương trình phải đọc."],
+    "steps": ["Tập lệnh đơn giản có thể được nhận diện bằng một mạng cổng logic tương đối gọn.", "CU nối cứng tạo trực tiếp các tín hiệu này thay vì cần thêm bước lấy vi lệnh từ bộ nhớ điều khiển.", "Với cách hỏi thường và đường trực tiếp, chọn Nối cứng."],
+    "check": "Ví dụ cổng giải mã opcode lw có thể đưa thẳng ra MemRead; ví dụ này đúng với cách nối cứng mô tả trong đáp án.",
+    "pitfall": "Đây là xu hướng thiết kế, không phải bảo đảm mọi CU nối cứng luôn nhanh hơn mọi CU vi chương trình ở mọi công nghệ.", "edits": {}
+  },
+  {
+    "id": "ctrl18", "lesson": "pipeline-control-design",
+    "prerequisites": ["Vi lệnh là chỉ dẫn nội bộ của CU vi chương trình cho một bước điều khiển.", "Từ điều khiển là nhóm bit chỉ các lựa chọn và thao tác cho phép của phần cứng."],
+    "steps": ["Một bước nội bộ có thể cùng lúc chọn nguồn MUX, chọn phép ALU và bật cổng ghi.", "Vi lệnh chứa hoặc mã hóa các quyết định mức thấp cho bước đó, có thể kèm thông tin chọn bước tiếp theo.", "Vì vậy chọn Từ điều khiển mức thấp."],
+    "check": "Một lệnh ISA phức tạp có thể cần nhiều vi lệnh liên tiếp; vi lệnh không đồng nhất với một lệnh ứng dụng trong RAM.",
+    "pitfall": "Không giới hạn vi lệnh vào một phép ALU: nó có thể điều khiển nhiều khối trong cùng bước.", "edits": {}
+  },
+  {
+    "id": "ctrl19", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Giải mã là biến mẫu bit lệnh thành hiểu biết về công việc cần làm.", "Datapath là các khối xử lý dữ liệu cùng dây nối giữa chúng."],
+    "steps": ["CU nhận opcode để biết, chẳng hạn, lệnh đang xét là sw.", "Nó phát tín hiệu chọn offset cho ALU, chọn cộng địa chỉ, bật MemWrite và tắt RegWrite.", "Các tín hiệu này phối hợp datapath thực hiện sw; chọn Giải mã → phát tín hiệu → phối hợp datapath."],
+    "check": "Nếu đổi sw thành lw thì phép cộng địa chỉ có thể giữ nguyên nhưng các tín hiệu đọc/ghi phải đổi; giải mã phải quyết định phối hợp phù hợp.",
+    "pitfall": "Các mũi tên mô tả quan hệ công việc của CU, không khẳng định luôn có ba chu kỳ riêng cho ba mục này.", "edits": {}
+  },
+  {
+    "id": "ctrl20", "lesson": "pipeline-control-signals",
+    "prerequisites": ["CPU gồm nhiều khối có nhiệm vụ riêng như thanh ghi, ALU và bộ nhớ.", "Một lệnh đúng phải dùng đúng nguồn, đúng phép xử lý và đúng nơi nhận kết quả."],
+    "steps": ["ALU chỉ tạo được giá trị từ các đầu vào được cấp, không tự quyết định toàn bộ đường đi.", "CU chọn đường và tín hiệu ghi để giá trị tới đúng đích vào đúng thời điểm.", "Chọn Để các khối phối hợp đúng theo lệnh."],
+    "check": "Add tính 8+9=17 nhưng ghi nhầm RAM thay vì rd vẫn là thực hiện sai; kết quả số học đúng chưa đủ.",
+    "pitfall": "CU không thay ALU: điều phối phép cộng khác với trực tiếp thực hiện phép cộng.", "edits": {}
+  },
+  {
+    "id": "path1", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Datapath là phần phần cứng chứa và biến đổi dữ liệu khi thực hiện lệnh.", "Đường truyền là các dây mang giá trị giữa các khối, ví dụ từ thanh ghi tới ALU."],
+    "steps": ["Theo lw, giá trị cơ sở đi từ thanh ghi tới ALU để tạo địa chỉ.", "Địa chỉ tới bộ nhớ; dữ liệu đọc trở lại thanh ghi qua MUX ghi trả.", "Các khối và đường nối này chính là datapath, nên chọn Khối phần cứng và đường truyền xử lý lệnh."],
+    "check": "Nếu bỏ ALU hoặc dây từ ALU tới bộ nhớ, đường lw bị đứt dù CU vẫn phát đúng tín hiệu; datapath cung cấp nơi thực hiện công việc.",
+    "pitfall": "Không hiểu chữ path thành kết nối mạng; ở đây nó là đường dữ liệu bên trong bộ xử lý.", "edits": {}
+  },
+  {
+    "id": "path2", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["IF là bước lấy mã lệnh từ bộ nhớ lệnh.", "PC là thanh ghi chuyên biệt giữ địa chỉ lệnh đang được lấy."],
+    "steps": ["IF phải cung cấp một địa chỉ cho Instruction Memory.", "Nếu PC=100, địa chỉ 100 đi tới ngõ địa chỉ bộ nhớ để lấy lệnh tại đó.", "Khối giữ địa chỉ này là Program Counter, nên chọn Program Counter."],
+    "check": "ALU tạo kết quả tính toán còn Data Memory chứa dữ liệu; không khối nào trong hai khối đó đảm nhiệm giữ địa chỉ IF như PC.",
+    "pitfall": "Trong pipeline, PC phục vụ lệnh ở IF; các lệnh đang ở EX hay WB là những lệnh khác, không cùng địa chỉ PC hiện tại.", "edits": {}
+  },
+  {
+    "id": "path3", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Địa chỉ là số xác định vị trí cần đọc trong bộ nhớ.", "MIPS cơ bản có lệnh dài 4 byte, nên đi tuần tự từ một lệnh sang lệnh kế bằng cách cộng 4 vào địa chỉ."],
+    "steps": ["Trước thao tác lấy lệnh, CPU phải biết vị trí sẽ đọc.", "PC đang giữ vị trí đó, ví dụ 100; nội dung tại 100 mới là mã lệnh cần lấy.", "Vì thế chọn Địa chỉ lệnh sắp lấy; sau đó nếu đi tuần tự, PC kế là 104."],
+    "check": "Thay mã add ở địa chỉ 100 bằng sub không buộc PC trước IF đổi khỏi 100; PC giữ vị trí chứ không giữ bản thân mã lệnh.",
+    "pitfall": "Cụm lệnh sắp lấy được xét tại thời điểm trước IF, không suy ra PC luôn chỉ một lệnh tương lai so với mọi tầng pipeline.", "edits": {}
+  },
+  {
+    "id": "path4", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Toán hạng là giá trị được đưa vào một phép tính.", "ALU là khối làm số học như cộng/trừ và logic như AND/OR theo tín hiệu chọn phép."],
+    "steps": ["Với add, ALU nhận hai toán hạng và xuất tổng.", "Với beq trong sơ đồ cơ bản, ALU trừ hai nguồn để kiểm tra hiệu bằng 0.", "Hai công việc đều là phép số học hoặc logic, nên chọn Làm phép số học và logic."],
+    "check": "Cặp nguồn 7,7 có thể cho tổng 14 hoặc hiệu 0 tùy tín hiệu ALUControl; đó là biến đổi giá trị chứ không phải lưu mã lệnh.",
+    "pitfall": "ALU không tự giữ tệp hoặc giải mã toàn bộ lệnh; đầu ra của nó cần khối khác chốt nếu muốn giữ lại.", "edits": {}
+  },
+  {
+    "id": "path5", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Thanh ghi đa dụng là ô nhỏ được lệnh chọn làm nguồn hoặc đích dữ liệu.", "Register File là tập các thanh ghi có cổng đọc và ghi theo số hiệu."],
+    "steps": ["Đề hỏi nơi tập hợp các thanh ghi, không hỏi nơi tính toán trên nội dung của chúng.", "Trong MIPS, số hiệu 8 chọn thanh ghi $t0 ở Register File.", "Chọn Register File; ALU và MUX chỉ xử lý hoặc chọn các giá trị đi qua."],
+    "check": "Muốn đọc $t1 thay $t0, ta đổi số hiệu đọc từ 8 sang 9 trên cùng tập thanh ghi, không đổi Instruction Memory hay ALU.",
+    "pitfall": "Từ File ở đây không có nghĩa là tệp trên ổ đĩa; đây là khối thanh ghi trong CPU.", "edits": {}
+  },
+  {
+    "id": "path6", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Cổng đọc xuất nội dung thanh ghi được chọn mà không làm mất nội dung đó.", "Cổng ghi cập nhật thanh ghi đích khi tín hiệu cho phép ghi được bật."],
+    "steps": ["Add cần hai nguồn, nên hai cổng đọc của Register File cấp nội dung rs và rt.", "Sau khi ALU tạo tổng, cổng ghi nhận tổng và số hiệu rd.", "Vì phục vụ cả đọc nguồn và ghi kết quả, chọn Đọc và ghi toán hạng thanh ghi."],
+    "check": "Sw cũng dùng hai giá trị đọc nhưng RegWrite=0, cho thấy đọc và ghi là hai chức năng có điều kiện riêng.",
+    "pitfall": "Đừng hiểu có cổng ghi nghĩa là mọi lệnh đều ghi; sw và beq không cập nhật thanh ghi đa dụng.", "edits": {}
+  },
+  {
+    "id": "path7", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Mã lệnh là chuỗi bit mã hóa thao tác và các trường của một lệnh máy.", "Instruction Memory là bộ nhớ cung cấp mã lệnh theo địa chỉ PC."],
+    "steps": ["PC đưa địa chỉ 100 vào bộ nhớ lệnh.", "Bộ nhớ trả mã lệnh ở 100, chẳng hạn mã của add; CU mới phân tích mã vừa lấy.", "Vậy thứ được giữ trong Instruction Memory là Mã lệnh chương trình."],
+    "check": "Đổi PC từ 100 sang 104 chọn một mã lệnh khác trong cùng bộ nhớ; PC là địa chỉ chọn, không phải nội dung lưu của mọi ô.",
+    "pitfall": "Không nhầm mã lệnh trong bộ nhớ với tín hiệu RegWrite do CU tạo sau giải mã.", "edits": {}
+  },
+  {
+    "id": "path8", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["Load đọc dữ liệu từ nhớ vào thanh ghi; store ghi dữ liệu từ thanh ghi ra nhớ.", "Địa chỉ hiệu dụng là địa chỉ cuối cùng ALU tính để chọn ô dữ liệu."],
+    "steps": ["Sơ đồ đề đã tách Instruction Memory cho mã lệnh và Data Memory cho dữ liệu.", "Lw dùng địa chỉ hiệu dụng để đọc Data Memory; sw dùng địa chỉ đó để ghi.", "Chọn Đọc và ghi dữ liệu cho load/store."],
+    "check": "Nếu sw ghi 7 vào M[100] rồi lw đọc M[100], thanh ghi nhận 7 mà không cần thay mã lệnh trong Instruction Memory.",
+    "pitfall": "Không suy ra mọi máy thực tế bắt buộc có hai chip nhớ riêng; câu đang xét datapath tách đường lệnh và dữ liệu.", "edits": {}
+  },
+  {
+    "id": "path9", "lesson": "pipeline-cpu-blocks",
+    "prerequisites": ["MUX là bộ chọn: nhiều đầu vào dữ liệu nhưng tại một thời điểm chỉ một nguồn được đưa ra.", "Tín hiệu chọn là bit điều khiển xác định ngõ vào nào được nối tới đầu ra."],
+    "steps": ["Giả sử MUX hai ngõ nhận giá trị 7 ở ngõ 0 và 4 ở ngõ 1.", "Select=0 đưa 7 ra, select=1 đưa 4 ra; không có bước cộng 7 với 4.", "Tác dụng cần chọn là Chọn một trong các đầu vào."],
+    "check": "Đổi tín hiệu chọn có thể đổi ngay đầu ra từ 7 sang 4 mà không có lần ghi nhớ nào; MUX không phải phần tử lưu trữ.",
+    "pitfall": "Hai giá trị có mặt ở hai ngõ không có nghĩa đầu ra chứa cả hai hoặc bằng tổng của chúng.", "edits": {}
+  },
+  {
+    "id": "path10", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Immediate là hằng được mã hóa ngay trong lệnh.", "ALUSrc chọn nguồn thứ hai của ALU giữa nội dung thanh ghi và immediate đã mở rộng phù hợp."],
+    "steps": ["Với add $t0,$t1,$t2, ngõ ALU thứ hai phải nhận nội dung $t2.", "Với lw $t0,4($t1), ngõ đó cần số 4 để cộng vào nội dung $t1.", "MUX trước ngõ thứ hai giúp cùng ALU dùng được hai nguồn này; chọn Chọn thanh ghi hoặc immediate."],
+    "check": "Nếu $t1=100 và $t2=7, hai lựa chọn tạo 107 cho add hoặc địa chỉ 104 cho lw, đúng hai công việc khác nhau.",
+    "pitfall": "MUX này đứng trước ALU nên không giữ kết quả ALU và cũng không giải mã opcode.", "edits": {}
+  },
+  {
+    "id": "path11", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Trong bù hai n bit, bit cao nhất có trọng số âm −2 mũ n−1.", "Mở rộng dấu tăng số bit bằng cách lặp bit cao nhất vào các vị trí mới."],
+    "steps": ["Đọc 1111 ở 4 bit bù hai: −8+4+2+1=−1.", "Mở rộng lên 8 bit bằng cách thêm bốn bit 1 ở bên trái, được 11111111.", "Giá trị mới là −128+127=−1, nên chọn Mở rộng độ rộng mà giữ nguyên giá trị có dấu."],
+    "check": "Với số dương 0111=7, lặp bit dấu 0 cho 00000111=7; quy tắc giữ giá trị ở cả hai dấu.",
+    "pitfall": "Thêm toàn số 0 vào 1111 cho 00001111=15, làm sai giá trị âm ban đầu.", "edits": {}
+  },
+  {
+    "id": "path12", "lesson": "pipeline-control-design",
+    "prerequisites": ["ALUOp là mã phân nhóm phép ALU do CU chính tạo trong sơ đồ cơ bản.", "ALU Control là khối đổi ALUOp và, khi cần, funct thành mã chọn thao tác ALU cụ thể."],
+    "steps": ["CU chính nhận opcode và có thể nhận ra một lệnh thuộc nhóm R.", "Để phân biệt add với sub trong nhóm này, ALU Control còn xét funct.", "Đầu ra ALU Control trực tiếp chọn cộng, trừ hay phép logic, nên chọn ALU Control."],
+    "check": "Hai lệnh R có cùng opcode nhưng funct khác nhau vẫn tạo hai phép ALU khác nhau; PC và Register File không thực hiện việc giải mã đó.",
+    "pitfall": "Không đồng nhất ALUOp với mã cuối ở chân ALU: ALUOp có thể còn cần qua giải mã funct.", "edits": {}
+  },
+  {
+    "id": "path13", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Opcode cho biết thao tác hoặc nhóm thao tác của lệnh máy.", "CU chính dùng opcode tạo các tín hiệu cho phép đọc/ghi và chọn đường dữ liệu."],
+    "steps": ["Nhận ra lw thì phải cho đọc Data Memory và ghi Register File.", "Nhận ra sw thì phải cho ghi Data Memory và chặn ghi Register File.", "Khối tạo các quyết định RegWrite, MemRead, MemWrite là Control Unit."],
+    "check": "ALU có thể cùng cộng cơ sở với offset cho cả lw và sw, nhưng bộ tín hiệu đọc/ghi khác nhau; kết quả ALU không tự thay thế giải mã CU.",
+    "pitfall": "Register File nhận RegWrite và Data Memory nhận MemRead/MemWrite; nơi nhận không phải nơi tạo các tín hiệu này.", "edits": {}
+  },
+  {
+    "id": "path14", "lesson": "pipeline-control-signals",
+    "prerequisites": ["RegWrite là tín hiệu cho phép cập nhật cổng ghi tập thanh ghi.", "$zero là thanh ghi MIPS có nội dung luôn bằng 0, không thay đổi khi bị chọn làm đích ghi."],
+    "steps": ["RegWrite=1 mở quyền ghi đối với một thanh ghi đích có thể thay đổi.", "Tại thời điểm ghi, dữ liệu được đưa vào đích đã chọn; PC và RAM có điều khiển riêng.", "Vì vậy chọn Ghi thanh ghi, đồng thời giữ ngoại lệ kiến trúc của $zero."],
+    "check": "Ghi 17 vào $t0 với RegWrite=1 có thể đổi $t0; thử cùng dữ liệu với đích $zero vẫn đọc lại 0.",
+    "pitfall": "RegWrite=1 không bảo đảm mọi số hiệu đích đều đổi, vì MIPS bỏ qua thao tác ghi vào $zero.", "edits": {}
+  },
+  {
+    "id": "path15", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Address là địa chỉ chọn ô nhớ, còn WriteData là giá trị mới cần đặt vào ô đó.", "MemWrite là tín hiệu cho phép cổng ghi bộ nhớ dữ liệu cập nhật nội dung."],
+    "steps": ["Đặt địa chỉ hiệu dụng lên Address và giá trị cần cất lên WriteData.", "Khi MemWrite=1, bộ nhớ được cho phép nhận giá trị mới theo quy tắc thời điểm ghi của mạch.", "Chọn Ghi RAM dữ liệu, không phải ghi Register File."],
+    "check": "Ví dụ sw với Address=104 và WriteData=7 phải làm M[104]=7, còn nội dung thanh ghi nguồn vẫn giữ nguyên.",
+    "pitfall": "MemWrite không tự tính Address; nếu địa chỉ sai thì tín hiệu ghi đúng vẫn làm thay đổi nhầm ô.", "edits": {}
+  },
+  {
+    "id": "path16", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Lw rt,offset(rs) đọc word tại địa chỉ nội dung rs cộng offset rồi ghi vào rt.", "WB là bước ghi trả kết quả vào tập thanh ghi."],
+    "steps": ["Với lw $t0,0($sp), ALU tính địa chỉ bằng nội dung $sp cộng 0.", "Data Memory trả word ở địa chỉ đó; MUX MemToReg chọn word này.", "RegWrite cho phép WB ghi word vào rt=$t0 trong Register File; chọn Register File."],
+    "check": "Nếu $sp=100 và M[100]=7 thì sau lw, $t0=7 còn M[100] vẫn bằng 7; đích cuối là thanh ghi chứ không phải bộ nhớ lệnh.",
+    "pitfall": "ALU tạo địa chỉ trung gian, nhưng lw phải ghi nội dung ở địa chỉ đó, không ghi chính địa chỉ vào $t0.", "edits": {}
+  },
+  {
+    "id": "path17", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Trong sw rt,offset(rs), rs giữ cơ sở địa chỉ và rt giữ giá trị cần cất.", "Cổng đọc thứ hai của Register File cung cấp nội dung thanh ghi rt."],
+    "steps": ["Với sw $t0,4($sp), đọc $sp cho cơ sở và đọc $t0 cho dữ liệu cất.", "ALU dùng $sp+4 để tạo địa chỉ, còn nội dung $t0 đi riêng tới WriteData của RAM.", "Giá trị cất vì thế đến từ Register File; chọn Register File."],
+    "check": "Nếu $sp=100 và $t0=7 thì M[104] phải nhận 7, không phải 104; hai đường địa chỉ và dữ liệu có giá trị khác nhau.",
+    "pitfall": "ALUSrc chọn offset cho ALU không làm mất đường rt tới WriteData; sw vẫn cần đọc rt.", "edits": {}
+  },
+  {
+    "id": "path18", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Địa chỉ cơ sở là giá trị trong thanh ghi rs của lệnh load/store.", "Offset của lw/sw là độ lệch có dấu tính theo byte, được mở rộng dấu trước khi cộng."],
+    "steps": ["Đọc giá trị cơ sở, trong ví dụ là 100.", "Giữ offset âm bằng mở rộng dấu, nên −4 vẫn là −4 khi đưa vào ALU.", "Cộng 100+(−4)=96; chọn Giá trị cơ sở + offset mở rộng dấu."],
+    "check": "Địa chỉ 96 nằm trước cơ sở 100 đúng 4 byte; lấy 96−100 được lại offset −4.",
+    "pitfall": "Không nhân offset lw/sw với 4: offset đã tính theo byte. Việc dịch trái 2 thuộc cách tạo địa chỉ nhánh beq.", "edits": {}
+  },
+  {
+    "id": "path19", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Hai số bằng nhau khi và chỉ khi hiệu của chúng bằng 0.", "Zero là cờ báo kết quả ALU bằng 0; beq dùng cờ này để kiểm tra điều kiện nhánh."],
+    "steps": ["Đưa hai nội dung thanh ghi nguồn của beq vào ALU.", "Chọn trừ; ví dụ hai nguồn 7 và 7 cho 7−7=0, nên Zero=1.", "Vậy ALU So sánh hai nguồn bằng phép trừ, còn bộ cộng nhánh riêng tạo địa chỉ đích."],
+    "check": "Đổi nguồn thứ hai thành 6 cho hiệu 1, Zero=0, nên beq không lấy nhánh; phép trừ phân biệt đúng hai tình huống.",
+    "pitfall": "Hiệu chỉ phục vụ so sánh, beq không ghi hiệu vào thanh ghi và không dùng tổng hai nguồn làm địa chỉ nhánh.", "edits": {}
+  },
+  {
+    "id": "path20", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["IF lấy mã lệnh; ID giải mã và đọc nguồn; EX tính toán hoặc tính địa chỉ.", "MEM truy cập bộ nhớ dữ liệu khi lệnh cần; WB ghi kết quả thanh ghi khi lệnh có đích."],
+    "steps": ["Lw phải lấy mã lệnh IF rồi giải mã và đọc thanh ghi cơ sở ở ID.", "EX cộng cơ sở với offset; sau khi có địa chỉ, MEM mới đọc được dữ liệu.", "WB dùng dữ liệu vừa đọc để cập nhật đích; thứ tự đầy đủ là IF → ID → EX → MEM → WB."],
+    "check": "Đưa MEM trước EX sẽ chưa có địa chỉ load; đưa WB trước MEM sẽ chưa có dữ liệu để ghi, nên các phương án đảo thứ tự không làm được lw.",
+    "pitfall": "Năm bước chức năng không có nghĩa datapath đơn chu kỳ mất năm nhịp; bản đơn chu kỳ hoàn thành các công việc cần thiết trong một chu kỳ dài.", "edits": {}
+  },
+  {
+    "id": "pipe1", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Pipeline chia việc thực hiện lệnh thành các tầng có thể đồng thời làm những lệnh khác nhau.", "Thông lượng là số lệnh hoàn tất trong một đơn vị thời gian."],
+    "steps": ["Khi lệnh 1 ở ID, tầng IF có thể lấy lệnh 2 thay vì chờ lệnh 1 kết thúc.", "Khi dây chuyền đầy, các tầng cùng làm việc và lý tưởng mỗi nhịp có thêm một lệnh hoàn tất.", "Lợi ích chính là Tăng thông lượng nhờ chồng lấp các lệnh."],
+    "check": "Hai lệnh qua năm tầng cần 6 nhịp lý tưởng thay vì 10 lượt bước nối tiếp; số lệnh vẫn là hai, chỉ lịch thực hiện thay đổi.",
+    "pitfall": "Đừng suy ra một lệnh tự bỏ qua các tầng hoặc chương trình bớt lệnh khi được pipeline hóa.", "edits": {}
+  },
+  {
+    "id": "pipe2", "lesson": "pipeline-instruction-paths",
+    "prerequisites": ["Mỗi tầng pipeline đảm nhiệm một phần việc rồi giao kết quả cho tầng sau ở nhịp kế.", "Năm tầng MIPS cơ bản là lấy lệnh, giải mã/đọc nguồn, thực thi, truy cập dữ liệu và ghi trả."],
+    "steps": ["Ghép lấy lệnh với IF và giải mã/đọc thanh ghi với ID.", "Ghép tính toán hoặc địa chỉ với EX, truy cập bộ nhớ dữ liệu với MEM.", "Bước cuối ghi trả là WB; chọn IF, ID, EX, MEM, WB."],
+    "check": "Theo một lw: mã lệnh → thanh ghi cơ sở → địa chỉ ALU → word từ RAM → thanh ghi đích, đúng thứ tự năm tầng đã chọn.",
+    "pitfall": "Cộng, nhân và chia là các thao tác tính toán, không phải ba tầng bắt buộc mà mọi lệnh lần lượt phải đi qua.", "edits": {}
+  },
+  {
+    "id": "pipe3", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Chốt ở cạnh xung là giữ giá trị hiện tại để dùng ổn định trong chu kỳ kế tiếp.", "Thanh ghi pipeline nằm giữa hai tầng, giữ dữ liệu và tín hiệu điều khiển đang đi cùng một lệnh."],
+    "steps": ["Cuối EX, địa chỉ của lw đã tính xong nhưng MEM sẽ dùng nó ở chu kỳ sau.", "Thanh ghi EX/MEM giữ địa chỉ đó ngay cả khi ALU chuyển sang tính cho lệnh kế.", "Chọn Giữ kết quả trung gian."],
+    "check": "Nếu không giữ, ALU đổi sang kết quả lệnh mới có thể làm MEM nhận nhầm địa chỉ của lệnh khác; khối trung gian ngăn việc trộn lệnh.",
+    "pitfall": "Thanh ghi pipeline không chỉ chứa kết quả số học; còn có thể mang dữ liệu store, số hiệu đích và các bit điều khiển.", "edits": {}
+  },
+  {
+    "id": "pipe4", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Độ trễ một lệnh là thời gian từ lúc lệnh bắt đầu tới lúc lệnh đó hoàn tất.", "Một nanôgiây, viết ns, bằng một phần tỉ giây; các tầng 2 ns đồng đều cho nhịp 2 ns khi bỏ phụ phí."],
+    "steps": ["Lệnh phải đi qua đủ 5 tầng, mỗi tầng chiếm một nhịp.", "Thời gian của 5 nhịp là 5×2=10 ns.", "Chọn 10 ns, dù các lệnh khác có thể cùng chạy ở tầng khác."],
+    "check": "Các mốc kết thúc tầng của riêng lệnh này là 2,4,6,8,10 ns; mốc cuối là 10 ns.",
+    "pitfall": "2 ns là thời gian một tầng hoặc khoảng cách đầu ra khi đầy, không phải độ trễ đi qua cả năm tầng.", "edits": {}
+  },
+  {
+    "id": "pipe5", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Đơn phát lý tưởng cho phép đưa vào dây chuyền tối đa một lệnh mới mỗi nhịp.", "Pipeline đã đầy và không stall có thể hoàn tất một lệnh ở mỗi nhịp liên tiếp."],
+    "steps": ["Đề hỏi khoảng cách hai lần hoàn tất sau khi đầy, nên không tính lại thời gian làm đầy.", "Mỗi nhịp ra một lệnh và một nhịp dài 2 ns.", "Khoảng cách cần tìm là 1×2=2 ns; chọn 2 ns."],
+    "check": "Nếu một lệnh xong lúc 10 ns và lệnh kế lúc 12 ns thì khoảng cách là 12−10=2 ns, dù mỗi lệnh riêng cần năm tầng.",
+    "pitfall": "Chọn 10 ns là trả lời độ trễ của một lệnh thay vì khoảng cách hai đầu ra.", "edits": {}
+  },
+  {
+    "id": "pipe6", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Không chồng lấp nghĩa là các công việc của lệnh đang xét thực hiện lần lượt.", "Tổng thời gian các bước nối tiếp bằng tổng độ dài của từng bước."],
+    "steps": ["Có 5 bước và mỗi bước mất 2 ns.", "Cộng 2+2+2+2+2=10 ns, tương đương 5×2.", "Chọn 10 ns."],
+    "check": "Sau 4 bước mới qua 8 ns, còn bước thứ năm 2 ns nên kết thúc ở 10 ns.",
+    "pitfall": "Số 5 chỉ đếm bước, chưa có đơn vị thời gian; cần nhân với 2 ns mỗi bước.", "edits": {}
+  },
+  {
+    "id": "pipe7", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Pipeline rỗng chưa có lệnh nào đang ở các tầng phía sau.", "Với k tầng và n lệnh đơn phát không stall, lệnh đầu cần k nhịp rồi mỗi lệnh sau thêm một nhịp."],
+    "steps": ["Lệnh 1 vào nhịp 1 và hoàn tất cuối nhịp 5.", "Còn 10−1=9 lệnh, lần lượt hoàn tất trong 9 nhịp tiếp theo.", "Tổng là 5+9=14 chu kỳ; chọn 14."],
+    "check": "Lệnh 10 được lấy ở nhịp 10 rồi đi qua bốn tầng sau ở nhịp 11,12,13,14, nên xong tại nhịp 14.",
+    "pitfall": "10 nhịp mới chỉ tính số lần đưa lệnh vào, chưa đợi lệnh cuối ra khỏi pipeline.", "edits": {}
+  },
+  {
+    "id": "pipe8", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Số tầng k xác định số chu kỳ lệnh đầu phải đi qua.", "Không stall và đơn phát nghĩa là các lệnh sau có thể nối tiếp vào mỗi chu kỳ."],
+    "steps": ["Với 4 tầng, lệnh đầu hoàn tất ở chu kỳ 4.", "Trong 8 lệnh có 7 lệnh sau, mỗi lệnh thêm một chu kỳ.", "Cộng 4+7=11 chu kỳ; chọn 11."],
+    "check": "Lệnh 8 bắt đầu ở chu kỳ 8, qua tầng 2 ở 9, tầng 3 ở 10 và tầng 4 ở 11.",
+    "pitfall": "Đừng dùng số 5 từ mô hình MIPS quen thuộc: câu này đã cho rõ chỉ có 4 tầng.", "edits": {}
+  },
+  {
+    "id": "pipe9", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Số chu kỳ và thời gian là hai đại lượng khác nhau.", "Thời gian bằng số chu kỳ nhân độ dài một chu kỳ khi nhịp cố định."],
+    "steps": ["Pipeline 5 tầng rỗng chạy 10 lệnh cần 5+10−1=14 chu kỳ.", "Mỗi chu kỳ dài 2 ns nên tổng thời gian là 14×2=28 ns.", "Chọn 28 ns."],
+    "check": "Lệnh đầu xong sau 5×2=10 ns; chín lệnh còn lại thêm 9×2=18 ns, cộng được 28 ns.",
+    "pitfall": "20 ns chỉ tính 10 nhịp đưa lệnh vào; còn thiếu 4 nhịp để lệnh cuối đi hết.", "edits": {}
+  },
+  {
+    "id": "pipe10", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Chạy tuần tự nghĩa là lệnh sau chỉ bắt đầu sau khi lệnh trước hoàn tất.", "Nếu mỗi công việc dài bằng nhau, tổng thời gian bằng số công việc nhân thời gian một công việc."],
+    "steps": ["Có 10 lệnh thực hiện lần lượt, mỗi lệnh mất 10 ns.", "Không có đoạn thời gian dùng chung, nên cộng đủ 10 lần 10 ns.", "10×10=100 ns; chọn 100 ns."],
+    "check": "Năm lệnh đầu đã cần 50 ns; năm lệnh sau cũng cần 50 ns, tổng 100 ns.",
+    "pitfall": "Không dùng công thức n+k−1 vì đề này không có chồng lấp pipeline.", "edits": {}
+  },
+  {
+    "id": "pipe11", "lesson": "pipeline-clock-performance",
+    "prerequisites": ["Tăng tốc là tỉ số thời gian cũ chia thời gian mới cho cùng một công việc.", "Tỉ số hai thời gian cùng đơn vị không có đơn vị; giá trị lớn hơn 1 nghĩa là chạy nhanh hơn."],
+    "steps": ["Đặt thời gian cũ là 100 ns và thời gian pipeline mới là 28 ns.", "Tính S=100/28=25/7=3,571428… .", "Làm tròn hai chữ số thập phân được 3,57 lần; chọn 3,57."],
+    "check": "Nhân ngược 28×3,57=99,96 ns, gần 100 ns đúng sai số làm tròn.",
+    "pitfall": "5 tầng không bảo đảm tăng tốc đúng 5 lần với chỉ 10 lệnh; thời gian làm đầy vẫn chiếm một phần tổng thời gian.", "edits": {}
+  },
+  {
+    "id": "pipe12", "lesson": "pipeline-clock-performance",
+    "prerequisites": ["Thông lượng đếm số kết quả hoàn tất trong một khoảng thời gian.", "Độ trễ đo thời gian một lệnh riêng phải chờ từ bắt đầu tới kết thúc."],
+    "steps": ["Muốn đo thông lượng, đếm số lệnh đã hoàn tất, không chỉ số tầng hay thời gian IF.", "Chia số lệnh hoàn tất cho thời gian quan sát.", "Chọn Số lệnh hoàn tất mỗi đơn vị thời gian."],
+    "check": "Hoàn tất một lệnh mỗi 2 ns cho 1/2=0,5 lệnh/ns; đơn vị lệnh/ns đúng là số kết quả chia thời gian.",
+    "pitfall": "Thời gian đi hết các tầng có đơn vị ns/lệnh xét độ trễ, không phải số lệnh trên một đơn vị thời gian.", "edits": {}
+  },
+  {
+    "id": "pipe13", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Đầy nghĩa là dây chuyền đã qua phần làm đầy ban đầu.", "Trong pipeline đơn phát lý tưởng, mỗi chu kỳ hoàn tất thêm một lệnh."],
+    "steps": ["Đề cho chu kỳ 2 ns và hỏi thời gian để hoàn tất thêm một lệnh khi đã đầy.", "Một lệnh bổ sung tương ứng một chu kỳ bổ sung.", "1×2 ns=2 ns; chọn 2 ns."],
+    "check": "Các lần xong ở 10,12,14 ns có hiệu liên tiếp đều là 2 ns; trung bình hai lệnh bổ sung trong 4 ns cũng cho 2 ns mỗi lệnh.",
+    "pitfall": "0,5 là thông lượng tính bằng lệnh/ns; không gắn nhầm đơn vị ns vào số nghịch đảo đó.", "edits": {}
+  },
+  {
+    "id": "pipe14", "lesson": "pipeline-clock-performance",
+    "prerequisites": ["Độ trễ tầng là thời gian tầng đó cần để đầu ra ổn định.", "Các tầng đồng bộ dùng chung chu kỳ nên chu kỳ phải đủ dài cho tầng chậm nhất."],
+    "steps": ["So bốn độ trễ 2,3,4,2 ns và tìm lớn nhất là 4 ns.", "Đề bỏ qua phụ phí thanh ghi nên không cộng thêm thời gian chốt.", "Chu kỳ tối thiểu là 4 ns; chọn 4 ns."],
+    "check": "Ở nhịp 4 ns, cả bốn tầng đều xong; thử nhịp 3 ns thì tầng 4 ns còn thiếu 1 ns nên không hợp lệ.",
+    "pitfall": "11 ns là tổng độ trễ logic nối tiếp, không phải chu kỳ của các tầng đang làm các lệnh khác nhau đồng thời.", "edits": {}
+  },
+  {
+    "id": "pipe15", "lesson": "pipeline-clock-performance",
+    "prerequisites": ["Phụ phí thanh ghi trong bài là thời gian cộng thêm vào mỗi chu kỳ để truyền và chốt giữa tầng.", "Chu kỳ tối thiểu bằng độ trễ tầng lớn nhất cộng phụ phí đã cho."],
+    "steps": ["Trong 2,3,5,2 ns, tầng chậm nhất cần 5 ns.", "Cộng phụ phí thanh ghi 1 ns cho một nhịp: 5+1=6 ns.", "Chọn 6 ns."],
+    "check": "Chu kỳ 6 ns dành 1 ns cho phụ phí và còn 5 ns cho logic, vừa đủ tầng chậm nhất; nhịp 5 ns chỉ còn 4 ns cho logic nên thiếu.",
+    "pitfall": "Không cộng 1 ns bốn lần vào một chu kỳ; mỗi chu kỳ dùng mức phụ phí một ranh giới tầng theo mô hình đề.",
+    "edits": {"d": ["5 quên chuyển khay.", "max(2,3,5,2) + 1 = 6 ns.", "8 cộng hai tầng chậm thay vì lấy max.", "13 ns là tổng độ trễ các tầng 2+3+5+2=12 ns cộng phụ phí 1 ns; tính chu kỳ pipeline phải lấy tầng chậm nhất cộng phụ phí, không cộng nối tiếp các tầng.", "Đề đủ dữ kiện để chọn «6 ns». max(2,3,5,2) + 1 = 6 ns."]}
+  },
+  {
+    "id": "pipe16", "lesson": "pipeline-hazards",
+    "prerequisites": ["Stall là tạm giữ một lệnh để chờ dữ liệu hoặc tài nguyên cần thiết.", "Bubble là chỗ trống trong pipeline không được gây ghi thanh ghi hoặc ghi nhớ ngoài ý muốn."],
+    "steps": ["Xét add ngay sau lw cần giá trị mà bộ nhớ chưa trả về.", "Mạch giữ lệnh add chưa tiến vào EX và có thể chèn một bubble cho nhịp chờ.", "Khi dữ liệu sẵn sàng, add tiếp tục; chọn Lệnh tạm phải chờ trước khi tiến tiếp."],
+    "check": "Trong lúc phần đầu chờ, lệnh lw ở phía sau đường đi vẫn có thể tiến tới MEM/WB để tạo dữ liệu; stall không nhất thiết làm mọi tầng dừng.",
+    "pitfall": "Không hiểu stall là CPU hỏng hoặc clock ngừng; số nhịp vẫn tăng trong khi lệnh đang chờ.", "edits": {}
+  },
+  {
+    "id": "pipe17", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Với pipeline rỗng k tầng chạy n lệnh, phần lý tưởng cần n+k−1 chu kỳ.", "Tổng chu kỳ stall là số nhịp chờ thực sự làm lịch hoàn tất kéo dài thêm."],
+    "steps": ["Tính lịch lý tưởng cho 20 lệnh qua 5 tầng: 20+5−1=24 chu kỳ.", "Đề cho tổng cộng 3 chu kỳ stall, nên cộng 3 đúng một lần.", "24+3=27 chu kỳ; chọn 27."],
+    "check": "Lệnh đầu và 19 đầu ra sau cần 5+19=24 nhịp khi không chờ; ba nhịp không tạo tiến triển cần thiết dời mốc cuối sang 27.",
+    "pitfall": "3 là tổng stall của cả lượt chạy, không phải mỗi lệnh đều chờ 3 nhịp.", "edits": {}
+  },
+  {
+    "id": "pipe18", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Độ dài nhịp chuyển số chu kỳ thành thời gian bằng phép nhân.", "Các nhịp stall vẫn tiêu tốn thời gian như các nhịp xử lý bình thường."],
+    "steps": ["Phần lý tưởng cần 5+20−1=24 nhịp.", "Cộng 3 nhịp chờ thành 27 nhịp tổng.", "Nhân nhịp 2 ns: 27×2=54 ns; chọn 54 ns."],
+    "check": "Không stall mất 24×2=48 ns; ba nhịp chờ tốn 6 ns, nên 48+6=54 ns.",
+    "pitfall": "Cộng trực tiếp số 3 vào 48 ns sẽ trộn chu kỳ với thời gian; phải đổi 3 nhịp thành 6 ns trước.", "edits": {}
+  },
+  {
+    "id": "pipe19", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Độ trễ riêng là thời gian một lệnh ở trong bộ xử lý.", "Chồng lấp là để các lệnh khác nhau dùng các tầng khác nhau cùng lúc."],
+    "steps": ["Pipeline không bỏ công việc lấy lệnh, giải mã, tính toán hay ghi trả mà một lệnh cần.", "Nó cho lệnh sau bắt đầu trước khi lệnh trước kết thúc, nên lợi chủ yếu nằm ở nhiều lệnh cùng tiến triển.", "Chọn Mỗi lệnh vẫn qua các tầng cần thiết."],
+    "check": "Năm tầng 2 ns vẫn cho độ trễ 10 ns một lệnh như năm bước nối tiếp; nếu thêm phụ phí thanh ghi, độ trễ còn có thể tăng.",
+    "pitfall": "Tốc độ ra một lệnh mỗi nhịp sau khi đầy không có nghĩa một lệnh riêng chỉ ở trong CPU một nhịp.", "edits": {}
+  },
+  {
+    "id": "pipe20", "lesson": "pipeline-clock-performance",
+    "prerequisites": ["Thời gian trung bình mỗi lệnh của cả lượt chạy bằng tổng thời gian chia số lệnh hoàn tất.", "Khi số lệnh tăng rất lớn, một phần làm đầy cố định chia cho số lệnh sẽ tiến gần 0."],
+    "steps": ["Với n lệnh, 5 tầng và nhịp 2 ns, tổng thời gian lý tưởng là 2(n+4) ns.", "Chia cho n được 2(n+4)/n=2+8/n ns/lệnh.", "Khi n rất lớn, 8/n tiến tới 0 nên trung bình tiến tới 2 ns/lệnh; chọn 2 ns."],
+    "check": "n=100 cho 208/100=2,08 ns/lệnh; n=1000 cho 2008/1000=2,008 ns/lệnh, càng gần 2 từ phía trên.",
+    "pitfall": "Đây là trung bình theo cả lượt chạy, không phải độ trễ của từng lệnh; độ trễ lý tưởng một lệnh vẫn 10 ns.", "edits": {}
+  },
+  {
+    "id": "ctl1", "lesson": "pipeline-control-design",
+    "prerequisites": ["ALUControl là mã bit điều khiển thao tác cụ thể của ALU.", "Một bảng mã là quy ước ghép từng mẫu bit với một chức năng; mẫu bit không tự mang ý nghĩa phép toán nếu chưa biết quy ước."],
+    "steps": ["Dùng bảng mã 4 bit đang được câu hỏi viện dẫn: AND=0000, OR=0001, cộng=0010, trừ=0110.", "Đối chiếu chuỗi 0110 với từng mục: nó khớp mã trừ.", "Chọn Trừ; không đổi 0110 sang số thập phân để suy ra tên phép."],
+    "check": "Với nguồn 7 và 7, mã trừ 0110 cho kết quả 0 và bật Zero, phù hợp cách beq so sánh bằng nhau trong sơ đồ này.",
+    "pitfall": "Mã 0110 không phải chuẩn bắt buộc của mọi ALU; chỉ sử dụng bảng quy ước được đề chỉ định.", "edits": {}
+  },
+  {
+    "id": "ctl2", "lesson": "pipeline-control-signals",
+    "prerequisites": ["Lệnh R add rd,rs,rt đọc rs và rt, rồi ghi rd.", "RegDst chọn trường số hiệu đích: ngõ 0 là rt và ngõ 1 là rd trong sơ đồ MIPS cơ bản đang xét."],
+    "steps": ["Phân tích add $t0,$t1,$t2: rd=$t0, rs=$t1 và rt=$t2.", "RegDst=1 chọn trường rd làm số hiệu thanh ghi được ghi.", "Vì vậy chọn rd; phép tính sẽ ghi $t0 khi RegWrite bật."],
+    "check": "Nếu chọn rt thay rd, lệnh sẽ ghi đè nguồn $t2 thay vì đích $t0, trái nghĩa add đã cho.",
+    "pitfall": "RegDst chọn số hiệu thanh ghi đích, không chọn giá trị tổng đi vào thanh ghi đó; MemToReg chọn nguồn giá trị ghi trả.", "edits": {}
+  },
+  {
+    "id": "hazard1", "lesson": "pipeline-hazards",
+    "prerequisites": ["Phụ thuộc dữ liệu xảy ra khi lệnh sau cần kết quả do lệnh trước tạo ra.", "RAW, đọc sau ghi, là nguy cơ lệnh sau đọc trước khi giá trị mới của lệnh trước sẵn sàng."],
+    "steps": ["Add đầu là bên tạo giá trị mới và có đích $t0.", "Lệnh kế có nguồn $t0, nên phải dùng kết quả mới của add, không dùng nội dung cũ.", "Đề nói kết quả chưa sẵn sàng khi đọc, đúng nguy cơ RAW; chọn RAW, đọc sau ghi."],
+    "check": "Thay nguồn của lệnh kế thành một thanh ghi độc lập như $t3 sẽ bỏ liên hệ với đích $t0, trong khi tài nguyên dùng vẫn có thể giữ nguyên; dấu hiệu ở đây là dữ liệu.",
+    "pitfall": "RAW gọi theo thứ tự chương trình ghi rồi đọc; nguy cơ xảy ra vì pipeline làm thao tác đọc vật lý tới quá sớm.", "edits": {}
+  },
+  {
+    "id": "hazard2", "lesson": "pipeline-hazards",
+    "prerequisites": ["Ghi trả thông thường giữ kết quả vào Register File ở WB.", "Forwarding là đường đưa kết quả đã có từ tầng phía sau tới đầu vào nơi cần dùng, trước lần đọc lại thông thường từ thanh ghi."],
+    "steps": ["Add tạo tổng ở cuối EX nhưng còn chưa tới WB để ghi Register File.", "Nếu lệnh kế cần tổng ở EX, đường forwarding có thể lấy tổng từ EX/MEM đưa thẳng tới MUX đầu vào ALU.", "Chọn Chuyển kết quả thẳng tới nơi đang cần."],
+    "check": "Với lw, dữ liệu chỉ ra cuối MEM; lệnh dùng ngay vẫn phải chờ nếu cần ở EX cùng nhịp đó. Vì vậy forwarding không bảo đảm hết mọi stall.",
+    "pitfall": "Đường tắt chỉ chuyển được kết quả đã tồn tại; nó không tạo được dữ liệu tương lai hoặc tăng số thanh ghi kiến trúc.", "edits": {}
+  },
+  {
+    "id": "stages1", "lesson": "pipeline-clock-performance",
+    "prerequisites": ["MHz là triệu chu kỳ mỗi giây; chu kỳ tính bằng ns bằng 1000 chia tần số MHz.", "Datapath đơn chu kỳ hoàn tất một lệnh mỗi chu kỳ dài, còn pipeline rỗng cần thêm số tầng trừ một nhịp để đi hết lượt chạy."],
+    "steps": ["100 MHz cho chu kỳ 1000/100=10 ns; bốn lệnh đơn chu kỳ cần 4×10=40 ns.", "500 MHz cho chu kỳ 1000/500=2 ns.", "Pipeline 5 tầng rỗng chạy 4 lệnh cần 5+4−1=8 nhịp, tức 8×2=16 ns.", "Chọn 40 ns và 16 ns theo đúng thứ tự hai máy."],
+    "check": "Pipeline hoàn tất bốn lệnh ở 10,12,14,16 ns; máy đơn chu kỳ hoàn tất ở 10,20,30,40 ns.",
+    "pitfall": "4×2=8 ns chỉ đếm bốn lần đưa lệnh vào pipeline; lệnh cuối chưa tới WB khi nhịp thứ tư kết thúc.", "edits": {}
+  },
+  {
+    "id": "stages2", "lesson": "pipeline-hazards",
+    "prerequisites": ["Một cổng bộ nhớ trong mô hình này chỉ phục vụ một truy cập trong một thời điểm.", "Xung đột cấu trúc xảy ra khi các lệnh đồng thời cần chung tài nguyên mà phần cứng không đáp ứng đủ."],
+    "steps": ["IF yêu cầu đọc mã lệnh và MEM đồng thời yêu cầu đọc dữ liệu.", "Cả hai cùng tới một bộ nhớ chỉ có một cổng, nên không thể phục vụ đủ hai truy cập cùng lúc.", "Đây là Xung đột cấu trúc; cần chờ hoặc thêm khả năng truy cập như tách đường nhớ."],
+    "check": "Nếu có hai cổng độc lập hoặc hai bộ nhớ thích hợp cho hai yêu cầu thì xung đột này biến mất dù hai lệnh và các giá trị thanh ghi không đổi.",
+    "pitfall": "Không gọi RAW chỉ vì có hai thao tác đọc: RAW đòi hỏi lệnh sau cần giá trị do lệnh trước ghi.", "edits": {}
+  },
+  {
+    "id": "stages3", "lesson": "pipeline-hazards",
+    "prerequisites": ["Không forwarding nghĩa là lệnh dùng kết quả phải đợi đọc được giá trị mới từ tập thanh ghi.", "Ghi WB nửa đầu và đọc ID nửa sau cùng nhịp cho phép ID thấy ngay giá trị vừa được WB ghi trong nhịp đó."],
+    "steps": ["Lệnh 1 đi IF1, ID2, EX3, MEM4, WB5.", "Lệnh 2 đáng lẽ ID3 nhưng phải giữ ở ID trong nhịp 3 và 4, rồi đọc giá trị mới ở nửa sau nhịp 5.", "Nó tiếp tục EX6, MEM7, WB8; lịch bị kéo dài thêm 2 nhịp.", "Năm lệnh lý tưởng cần 5+5−1=9 nhịp, cộng 2 được 11; chọn 11."],
+    "check": "Khi không có nguy cơ khác, lệnh 3,4,5 lần lượt WB ở nhịp 9,10,11 sau WB8 của lệnh 2; mốc cuối xác nhận 11.",
+    "pitfall": "Đợi tới ID6 sẽ thêm thừa một nhịp vì đề đã cho phép ghi rồi đọc trong cùng nhịp 5.", "edits": {}
+  },
+  {
+    "id": "stages4", "lesson": "pipeline-hazards",
+    "prerequisites": ["EX/MEM là thanh ghi pipeline giữ kết quả vừa được EX tạo ra.", "Forwarding EX/MEM tới EX đưa kết quả ALU của lệnh trước tới ALU lệnh sau ở chu kỳ kế."],
+    "steps": ["Với cặp ALU liền nhau, lệnh tạo kết quả ở EX nhịp 3.", "Cuối nhịp 3 kết quả được giữ trong EX/MEM; lệnh dùng cần nó ở EX nhịp 4, nên đường forwarding cấp kịp.", "Không cần stall cho phụ thuộc duy nhất này.", "Năm lệnh qua năm tầng cần 5+5−1=9 nhịp; chọn 9."],
+    "check": "Cặp đầu vẫn EX3 và EX4 rồi WB5 và WB6; các lệnh tiếp theo WB7, WB8, WB9, đúng lịch không chờ.",
+    "pitfall": "Không áp dụng một nhịp chờ load-use cho cặp này: kết quả ALU có sớm hơn dữ liệu do lw đọc ở MEM.", "edits": {}
+  },
+  {
+    "id": "stages5", "lesson": "pipeline-hazards",
+    "prerequisites": ["Load-use là cặp lw rồi lệnh kế dùng ngay giá trị vừa nạp.", "Trong MIPS năm tầng chuẩn ở đề, dữ liệu lw chỉ có cuối MEM; forwarding không đưa giá trị về một thời điểm sớm hơn lúc nó được tạo ra."],
+    "steps": ["Lấy cặp phụ thuộc ở đầu lịch để xét: lw có EX3 và MEM4, nên dữ liệu chỉ có cuối nhịp 4.", "Nếu không chờ, add cần dữ liệu ở EX4, quá sớm so với lúc MEM4 trả dữ liệu.", "Chèn một bubble để add thực hiện EX5 và nhận dữ liệu đã sẵn qua forwarding.", "Năm lệnh cần 9 nhịp lý tưởng cộng 1 nhịp chờ bằng 10; chọn 10."],
+    "check": "Ở lịch minh họa, lw WB5, add EX5/MEM6/WB7, các lệnh còn lại WB8,WB9,WB10; dời vị trí cặp trong năm lệnh vẫn chỉ thêm một nhịp.",
+    "pitfall": "Có forwarding không đồng nghĩa không chờ: đường truyền không thể đưa dữ liệu cuối nhịp 4 tới đầu nhịp 4.", "edits": {}
+  },
+  {
+    "id": "stages6", "lesson": "pipeline-overlap-time",
+    "prerequisites": ["Lệnh động là mỗi lần một lệnh được thực thi, kể cả khi cùng dòng lệnh được lặp nhiều lần.", "Lịch pipeline lý tưởng bỏ các nhịp chờ và phạt nhánh; pipeline rỗng năm tầng thêm bốn nhịp ngoài số lệnh động."],
+    "steps": ["Khởi tạo từ 10, giảm trước rồi bne: các giá trị sau giảm lần lượt là 9,8,7,6,5,4,3,2,1,0, nên có 10 vòng.", "Mỗi vòng thực hiện một lệnh giảm và một bne, tổng 10×2=20 lệnh động trong vòng.", "Cộng một lệnh khởi tạo và một lệnh sau vòng: n=1+20+1=22.", "Chỉ tính lý tưởng nên số nhịp là 22+5−1=26; chọn 26."],
+    "check": "Bne thực hiện 10 lần: 9 lần lấy nhánh và lần cuối không lấy nhánh. Cộng 10 giảm, 10 bne và 2 lệnh ngoài vòng xác nhận 22 lệnh, rồi 4 nhịp đi hết dây chuyền.",
+    "pitfall": "Đừng bỏ bne cuối vì nó không lấy nhánh; cũng không cộng phạt nhánh khi đề chưa yêu cầu lịch thực tế.", "edits": {}
+  }
+]

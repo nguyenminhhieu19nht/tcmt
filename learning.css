@@ -1,0 +1,20 @@
+.learning-block { margin: 1.1rem 0; border-top: 1px solid var(--border); padding-top: .8rem; }
+.learning-block h3, .foundation-lesson h3 { margin-top: 1.1rem; }
+.learning-block li, .foundation-lesson li { margin: .55em 0; }
+.formula-list { background: var(--mark); padding: .15rem 1rem; border-radius: 10px; overflow-wrap: anywhere; }
+.formula-list strong { font-family: ui-monospace, Consolas, monospace; font-size: .95em; }
+.formula-list span { color: var(--sub); }
+.solution-steps { padding-left: 1.6em; }
+.solution-steps li { padding-left: .25em; }
+.solution-steps li::marker { color: var(--accent); font-weight: 700; }
+.foundation-lesson { margin: 1.5rem 0; scroll-margin-top: 1rem; overflow-wrap: anywhere; }
+.learning-block { overflow-wrap: anywhere; }
+.foundation-index { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 1rem 0; }
+.foundation-index button { text-align: left; }
+.foundation-search { display: grid; gap: .4rem; max-width: 38rem; margin: 1rem 0; }
+.foundation-search input { min-width: 0; padding: .7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.example-answer { background: var(--mint); padding: .8rem; border-radius: 8px; }
+.question-basics { overflow-wrap: anywhere; }
+.question-basics ul { padding-left: 1.3em; }
+.pdf-question-marker { font-size: .75rem; color: var(--sub); }
+@media print { .learning-block details { display: block; } }

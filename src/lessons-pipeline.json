@@ -1,0 +1,200 @@
+[
+  {
+    "id": "pipeline-cpu-blocks",
+    "title": "Nhận biết các khối CPU và đọc một đường dữ liệu",
+    "chapters": [11],
+    "basics": [
+      "Một lệnh máy là chuỗi bit yêu cầu CPU thực hiện một việc nhỏ, chẳng hạn cộng hai số hoặc đọc một giá trị từ bộ nhớ. Toán hạng là giá trị được đem xử lý; kết quả là giá trị sau xử lý.",
+      "Địa chỉ giống số nhà: nó cho biết phải tìm ở đâu. Nội dung bộ nhớ giống đồ vật trong nhà: nó là giá trị thực sự ở địa chỉ đó. Ký hiệu M[100]=7 nghĩa là ô nhớ địa chỉ 100 chứa giá trị 7; hai số 100 và 7 có vai trò khác nhau.",
+      "PC, viết đầy đủ Program Counter, là thanh ghi chuyên giữ địa chỉ lệnh đang được lấy. Instruction Memory nhận địa chỉ PC rồi trả mã lệnh. Trong MIPS cơ bản, một lệnh dài 4 byte nên nếu không rẽ nhánh hoặc nhảy, địa chỉ kế tiếp bằng PC+4.",
+      "Register File là tập thanh ghi nhỏ trong CPU. Trong mô hình MIPS cơ bản có 32 thanh ghi, chọn bằng số hiệu; số 8 là $t0. Hai cổng đọc có thể xuất hai nguồn và một cổng ghi có thể nhận một kết quả. $zero luôn đọc bằng 0, kể cả sau khi có lệnh định ghi vào nó.",
+      "ALU là khối nhận toán hạng rồi làm cộng, trừ hoặc logic theo tín hiệu chọn phép. Nó có thể tạo tổng cho add, tạo địa chỉ cho lw/sw, hoặc tạo hiệu để kiểm tra bằng nhau cho beq. ALU không tự cất tệp và cũng không tự giữ kết quả lâu dài.",
+      "Data Memory phục vụ đọc hoặc ghi dữ liệu cho load/store. Trong sơ đồ tách lệnh và dữ liệu, Instruction Memory cung cấp mã lệnh còn Data Memory cung cấp dữ liệu; tên hai khối mô tả vai trò của chúng trong sơ đồ.",
+      "MUX là mạch chọn một nguồn trong nhiều đầu vào để đưa ra đầu ra. Với hai ngõ dữ liệu D0 và D1, bit chọn S=0 lấy D0, S=1 lấy D1 theo nhãn nối đã quy ước. MUX không cộng hai nguồn, không tự giữ giá trị và không tăng dung lượng nhớ.",
+      "Datapath gồm các khối chứa, chọn và xử lý dữ liệu cùng dây nối giữa chúng. CU là khối giải mã lệnh để điều khiển datapath. Có thể lần theo dây dữ liệu để hỏi giá trị đang ở đâu, rồi lần theo dây điều khiển để hỏi vì sao đường đó được chọn."
+    ],
+    "formulas": [
+      {"expression": "M[địa chỉ] = nội dung tại địa chỉ đó", "meaning": "Phân biệt số dùng để chọn ô nhớ với giá trị nằm trong ô nhớ."},
+      {"expression": "PC kế = PC+4 khi đi tuần tự trong MIPS lệnh 4 byte", "meaning": "Nếu PC=100 thì địa chỉ lệnh kế là 104; nhánh hoặc nhảy có thể chọn địa chỉ khác."},
+      {"expression": "MUX: S=0 → Y=D0; S=1 → Y=D1", "meaning": "Y chỉ lấy một giá trị theo tín hiệu chọn và nhãn ngõ vào, không phải D0+D1."}
+    ],
+    "example": {
+      "problem": "Giả sử PC=100, mã lệnh tại 100 là lw $t0,4($sp), $sp=200 và M[204]=7. Theo dấu những địa chỉ và nội dung được dùng.",
+      "steps": ["PC cung cấp địa chỉ 100 để lấy mã lw từ Instruction Memory.", "Register File đọc $sp và xuất giá trị 200.", "MUX chọn offset 4 cho ALU; ALU cộng 200+4=204 để làm địa chỉ dữ liệu.", "Data Memory đọc địa chỉ 204 và trả nội dung 7.", "MUX ghi trả chọn 7 từ bộ nhớ, rồi cổng ghi cập nhật $t0=7. Nếu đi tuần tự, PC kế là 104."],
+      "answer": "Địa chỉ lệnh là 100, địa chỉ dữ liệu là 204, dữ liệu nạp là 7 và đích là $t0; các số này không thay thế nhau."
+    },
+    "method": ["Đánh dấu rõ mã lệnh, địa chỉ lệnh, địa chỉ dữ liệu và nội dung dữ liệu.", "Tìm khối giữ giá trị ban đầu, rồi lần theo từng dây đến khối dùng giá trị đó.", "Khi gặp MUX, đọc nhãn ngõ vào và bit chọn trước khi đi tiếp.", "Kiểm tra nơi giữ kết quả cuối: thanh ghi, RAM hay PC, tùy nghĩa lệnh."],
+    "traps": ["Register File không phải tệp trên ổ đĩa; nó là phần cứng thanh ghi.", "PC không phải một trong 32 thanh ghi đa dụng MIPS trong mô hình này.", "Kết quả ALU là địa chỉ đối với lw, nhưng dữ liệu ghi trả của lw là nội dung bộ nhớ.", "Trong pipeline, PC đang phục vụ tầng IF, không cùng lúc chỉ địa chỉ của mọi lệnh ở các tầng khác."]
+  },
+  {
+    "id": "pipeline-control-signals",
+    "title": "CU, các tín hiệu cho phép và ba MUX hay bị nhầm",
+    "chapters": [11],
+    "basics": [
+      "CU, viết đầy đủ Control Unit, hiểu mã lệnh rồi phát các bit điều khiển. Bit điều khiển thường không chứa số cần tính; nó chọn đường đi hoặc cho phép cập nhật dữ liệu. Ví dụ tổng 17 là dữ liệu, còn RegWrite=1 là quyền ghi tổng vào thanh ghi.",
+      "RegWrite điều khiển quyền ghi tập thanh ghi. Khi nó bằng 0, tổng dù đã có ở cổng ghi cũng không được giữ vào thanh ghi đích. Khi bằng 1, cổng ghi cập nhật đích có thể ghi tại thời điểm mạch quy định; $zero vẫn giữ 0.",
+      "MemRead và MemWrite trong sơ đồ này dành cho bộ nhớ dữ liệu. MemRead cho đọc nội dung tại Address; MemWrite cho thay nội dung tại Address bằng WriteData. Lấy mã lệnh là công việc của đường Instruction Memory, không đồng nhất với MemRead ở đây.",
+      "ALUSrc điều khiển MUX trước đầu vào thứ hai của ALU. Trong sơ đồ MIPS cơ bản đang dùng, 0 lấy nội dung thanh ghi rt và 1 lấy immediate đã mở rộng. Add cần nguồn thanh ghi; lw/sw cần offset để cộng địa chỉ.",
+      "RegDst điều khiển MUX chọn số hiệu thanh ghi đích: 0 chọn trường rt và 1 chọn trường rd trong sơ đồ cơ bản. Add kiểu R ghi rd, còn lw ghi rt. RegDst chọn tên ô sẽ nhận, không chọn giá trị được ghi.",
+      "MemToReg điều khiển MUX chọn giá trị ghi về thanh ghi: 0 lấy kết quả ALU và 1 lấy dữ liệu đọc từ nhớ theo quy ước sơ đồ. Add cần tổng ALU; lw cần word từ nhớ. MemToReg không thay RegWrite: đã chọn đúng nguồn vẫn phải bật quyền ghi.",
+      "Branch báo đây là lệnh beq, còn Zero báo ALU trừ hai nguồn ra 0. Trong mạch beq đơn giản, chỉ khi cả Branch và Zero đều bằng 1 mới chọn địa chỉ nhánh. Một add tình cờ ra 0 không được làm CPU rẽ nhánh vì Branch=0.",
+      "Giá trị X trong bảng điều khiển nghĩa là không ảnh hưởng kết quả của lệnh ở đường đang xét, vì cổng ghi phía sau đã bị chặn hoặc đường đó không được dùng. X không phải một mức logic thứ ba. Với sw không ghi thanh ghi, chọn MemToReg hay RegDst thế nào cũng không được làm thay đổi thanh ghi nếu RegWrite=0."
+    ],
+    "formulas": [
+      {"expression": "PCSrc = Branch AND Zero cho beq trong mạch đơn giản", "meaning": "Nhận đúng loại lệnh nhánh và so sánh bằng nhau mới lấy nhánh."},
+      {"expression": "R-add: RegDst=1, ALUSrc=0, MemToReg=0, RegWrite=1, MemRead=0, MemWrite=0, Branch=0", "meaning": "Đọc hai nguồn thanh ghi, cộng rồi ghi rd; bảng giả sử add thực hiện bình thường, không có ngoại lệ."},
+      {"expression": "lw: RegDst=0, ALUSrc=1, MemToReg=1, RegWrite=1, MemRead=1, MemWrite=0, Branch=0", "meaning": "Cộng cơ sở với offset, đọc nhớ rồi ghi rt."},
+      {"expression": "sw: RegDst=X, ALUSrc=1, MemToReg=X, RegWrite=0, MemRead=0, MemWrite=1, Branch=0", "meaning": "Chỉ ghi RAM; các lựa chọn trên đường ghi thanh ghi không ảnh hưởng kết quả."},
+      {"expression": "beq: RegDst=X, ALUSrc=0, MemToReg=X, RegWrite=0, MemRead=0, MemWrite=0, Branch=1", "meaning": "ALU trừ hai nguồn để tạo Zero; không ghi hiệu vào thanh ghi hoặc RAM."}
+    ],
+    "example": {
+      "problem": "Lw cần đọc M[100]=7 và ghi vào $t0. ALU đã tính ra địa chỉ 100. Xác định các quyền đọc/ghi và nguồn ghi trả.",
+      "steps": ["Bật MemRead=1 để đọc word ở địa chỉ 100.", "Giữ MemWrite=0 để không sửa ô nhớ đang cần đọc.", "Chọn MemToReg=1 để giá trị ghi trả là 7 từ nhớ, không phải địa chỉ 100 từ ALU.", "Chọn RegDst=0 để lấy rt=$t0 làm đích và bật RegWrite=1 để giữ giá trị.", "Kiểm tra kết quả: $t0 đổi thành 7, còn M[100] vẫn bằng 7."],
+      "answer": "Cần MemRead=1, MemWrite=0, MemToReg=1, RegDst=0 và RegWrite=1 ở phần đọc/ghi đang xét."
+    },
+    "method": ["Đọc nghĩa lệnh để quyết định khối nào được phép thay đổi.", "Chọn nguồn đầu vào ALU, số hiệu đích và nguồn giá trị ghi trả bằng ba câu hỏi riêng.", "Đặt các tín hiệu cho phép ghi trước khi kết luận một MUX có ảnh hưởng hay là X.", "Với beq, kiểm tra cả Branch lẫn Zero; với lệnh khác không dùng riêng Zero để quyết định nhánh.", "Đối chiếu mức 0/1 với nhãn dây của đúng sơ đồ, vì tên tín hiệu không tự quy định cách đánh số ngõ ở mọi thiết kế."],
+    "traps": ["RegWrite và MemWrite tác động lên hai khối khác nhau.", "RegDst chọn đích, MemToReg chọn giá trị, ALUSrc chọn nguồn tính: không hoán đổi ba chức năng.", "Sw đọc rt làm dữ liệu cất dù ALUSrc đã chọn offset cho ALU.", "Công thức Branch AND Zero của beq không mô tả nguyên xi bne hoặc mọi thiết kế xử lý nhánh."]
+  },
+  {
+    "id": "pipeline-instruction-paths",
+    "title": "Tự đi hết add, lw, sw, beq và hiểu năm bước MIPS",
+    "chapters": [11, 12],
+    "basics": [
+      "IF là lấy mã lệnh theo PC. ID là giải mã và đọc thanh ghi nguồn. EX là dùng ALU tính toán, tính địa chỉ hoặc so sánh. MEM là truy cập bộ nhớ dữ liệu nếu lệnh cần. WB là ghi trả thanh ghi nếu lệnh có đích. Trong pipeline năm tầng chuẩn, các lệnh đi theo các vị trí này dù không phải tầng nào cũng làm thay đổi trạng thái cho mọi loại lệnh.",
+      "Năm bước chức năng không đồng nghĩa năm nhịp trong mọi CPU. Datapath đơn chu kỳ hoàn thành các thao tác cần thiết của một lệnh trong một chu kỳ đủ dài. Pipeline chèn thanh ghi giữa các tầng để các lệnh khác nhau cùng tiến triển, mỗi lệnh đi nhiều chu kỳ.",
+      "Add rd,rs,rt lấy nội dung hai thanh ghi rs và rt, cộng bằng ALU, rồi ghi tổng vào rd. Bộ nhớ dữ liệu không tham gia tạo tổng. Phân tích add $t0,$t1,$t2: $t0 là đích, $t1 và $t2 là hai nguồn. Các ví dụ ở đây giả sử không có ngoại lệ tràn số có dấu.",
+      "Lw rt,offset(rs) dùng nội dung rs làm địa chỉ cơ sở, cộng offset có dấu để có địa chỉ dữ liệu, đọc word rồi ghi vào rt. Sw rt,offset(rs) cũng tính địa chỉ như vậy nhưng ghi nội dung rt ra bộ nhớ. Ở sw, rt là nguồn dữ liệu cất, không phải đích thanh ghi.",
+      "Mở rộng dấu giữ nguyên số bù hai khi tăng độ rộng bằng cách lặp bit dấu ở bên trái. Ví dụ 1111 ở 4 bit có giá trị −1; đổi thành 11111111 ở 8 bit vẫn −1. Offset 16 bit của lw/sw được mở rộng lên 32 bit để cộng với cơ sở 32 bit.",
+      "Offset lw/sw đã tính theo byte. Cơ sở 100 với offset −4 cho địa chỉ 96, không phải 84. Với truy cập word MIPS chuẩn, địa chỉ cần căn hàng 4 byte; ví dụ 96,100,104 thỏa điều kiện này.",
+      "Beq rs,rt,offset kiểm tra hai nội dung thanh ghi bằng nhau. ALU có thể trừ rs−rt để tạo cờ Zero. Bộ cộng nhánh riêng tính địa chỉ đích từ PC+4 và offset nhánh đã mở rộng dấu rồi dịch trái 2. Dịch trái 2 là đổi số lệnh cách nhau sang số byte, không áp dụng cho offset lw/sw.",
+      "Beq không lưu hiệu của phép trừ vào thanh ghi. Nếu không bằng nhau thì đi PC+4; nếu bằng nhau thì chọn địa chỉ nhánh trong mô hình không xét delay slot ở đây. Quyết định nhánh có thể gây nguy cơ điều khiển khi các lệnh tiếp theo đã được lấy trong pipeline."
+    ],
+    "formulas": [
+      {"expression": "add: R[rd] = R[rs] + R[rt] khi thực hiện bình thường", "meaning": "R[tên] là nội dung thanh ghi đó; tổng ghi vào rd."},
+      {"expression": "Địa chỉ lw/sw = R[rs] + sign_extend(offset16)", "meaning": "Cộng cơ sở với độ lệch có dấu theo byte."},
+      {"expression": "lw: R[rt] = M[địa chỉ]; sw: M[địa chỉ] = R[rt]", "meaning": "Hai lệnh chuyển cùng loại dữ liệu theo hai chiều ngược nhau."},
+      {"expression": "beq lấy nhánh khi R[rs]−R[rt]=0", "meaning": "Hiệu bằng 0 dùng để kiểm tra bằng nhau, không để ghi trả."},
+      {"expression": "Đích beq = PC+4 + 4×sign_extend(offset16)", "meaning": "Offset nhánh tính theo đơn vị lệnh 4 byte và tương đối với PC+4 trong mô hình MIPS cơ bản."}
+    ],
+    "example": {
+      "problem": "Ban đầu $sp=100, $t0=7. Thực hiện sw $t0,4($sp) rồi lw $t1,4($sp). Tính địa chỉ, dữ liệu cất và giá trị nạp.",
+      "steps": ["Sw đọc cơ sở $sp=100 và nguồn dữ liệu $t0=7.", "Offset 4 vẫn là 4 sau mở rộng dấu; ALU tính 100+4=104.", "Sw đặt Address=104, WriteData=7 và bật MemWrite, nên M[104]=7.", "Lw sau đó tính lại địa chỉ 104 và bật đọc nhớ.", "Bộ nhớ trả 7; MUX ghi trả chọn nguồn nhớ và RegWrite cho ghi rt=$t1, nên $t1=7."],
+      "answer": "Cả hai lệnh dùng địa chỉ byte 104. Sw cất 7 và lw nạp 7 vào $t1; $sp và $t0 không đổi."
+    },
+    "method": ["Tách rõ các trường nguồn, đích và offset trước khi thay số.", "Ghi công việc cần làm tại IF, ID, EX, MEM và WB; đánh dấu tầng không gây cập nhật cho loại lệnh đó.", "Với số âm, mở rộng dấu trước khi cộng địa chỉ.", "Với lw/sw, tách địa chỉ ALU khỏi dữ liệu bộ nhớ và không nhân offset với 4.", "Với beq, tách phép trừ kiểm tra bằng nhau khỏi phép cộng tạo đích nhánh."],
+    "traps": ["Thứ tự viết thanh ghi ở hợp ngữ không có nghĩa trường đầu tiên luôn là nguồn; add và lw có đích đứng trước.", "Sw có nguồn rt nhưng không có ghi trả thanh ghi.", "Zero extension biến mẫu bit offset âm thành số dương lớn.", "Một lệnh có thể đi qua vị trí MEM trong pipeline mà không đọc/ghi dữ liệu; add không vì thế phải bật MemRead."]
+  },
+  {
+    "id": "pipeline-control-design",
+    "title": "Opcode, ALU Control và hai cách xây dựng đơn vị điều khiển",
+    "chapters": [11],
+    "basics": [
+      "Một lệnh MIPS32 cơ bản dài 32 bit và được chia thành các trường. Opcode ở phần đầu dùng để nhận diện thao tác hoặc nhóm thao tác. Ví dụ 100011 là lw, 101011 là sw; nhóm R cơ bản có opcode 000000 và còn dùng funct để phân biệt các phép.",
+      "CU chính giải mã opcode để tạo các tín hiệu như RegWrite, MemRead, MemWrite và mã phân nhóm ALUOp. ALUOp chưa nhất thiết là mã cuối ở chân chọn phép ALU. Khối ALU Control dùng ALUOp và, khi lệnh cần, funct để phát mã thao tác cụ thể.",
+      "Lw và sw đều cần cộng địa chỉ nên ALU Control chọn cộng. Beq cần so sánh bằng nhau nên chọn trừ trong sơ đồ cơ bản. Nhóm R cần xét funct để biết phải cộng, trừ, AND hay OR.",
+      "Mẫu mã ALUControl là quy ước phần cứng. Bảng 4 bit được ngân hàng câu hỏi sử dụng có AND=0000, OR=0001, cộng=0010 và trừ=0110. Không có quy tắc lấy giá trị thập phân của chuỗi bit để tự suy ra tên phép; thiết kế khác có thể dùng bảng mã khác.",
+      "CU nối cứng tạo tín hiệu bằng mạng cổng logic hoặc mạch trạng thái đã được thiết kế. Với tập lệnh đơn giản, đường giải mã trực tiếp thường thuận lợi cho tốc độ. Nối cứng vẫn có thể dùng clock và các phần tử trạng thái trong CPU đồng bộ.",
+      "CU vi chương trình có bộ nhớ điều khiển chứa các vi lệnh. Một lệnh máy có thể được thực hiện qua một chuỗi vi lệnh nội bộ. Vi lệnh chứa hoặc mã hóa các quyết định điều khiển cho một bước, ví dụ chọn nguồn, chọn phép tính và cho phép ghi, có thể kèm cách chọn vi lệnh kế.",
+      "Lệnh máy thuộc giao diện mà chương trình sử dụng; vi lệnh là chi tiết điều khiển bên trong một kiểu CPU. Vi lệnh không chỉ là một phép ALU và không đồng nhất với lệnh ứng dụng đặt trong RAM. Cả CU nối cứng lẫn CU vi chương trình đều phải điều phối datapath để cho cùng kết quả kiến trúc đúng."
+    ],
+    "formulas": [
+      {"expression": "opcode → CU chính → tín hiệu datapath và ALUOp", "meaning": "Giải mã nhóm lệnh trước để quyết định những khối nào cần hoạt động."},
+      {"expression": "ALUOp cùng funct khi cần → ALU Control → mã chọn phép ALU", "meaning": "Đây là khối trực tiếp quyết định thao tác cụ thể của ALU trong sơ đồ hai cấp."},
+      {"expression": "Bảng đang xét: 0000=AND; 0001=OR; 0010=cộng; 0110=trừ", "meaning": "Bảng quy ước 4 bit của mô hình câu hỏi, không phải mã phổ quát của mọi ALU."}
+    ],
+    "example": {
+      "problem": "Trong bảng ALUControl của câu ctl1, giải thích tại sao 0110 phù hợp cho beq so sánh hai nguồn bằng 7.",
+      "steps": ["Tra đúng bảng: 0110 chọn trừ, không phải cộng 0010.", "CU nhận ra beq và yêu cầu phép so sánh bằng nhau qua trừ.", "ALU nhận hai giá trị 7 và 7, tính 7−7=0.", "Zero=1 kết hợp Branch=1 để chọn nhánh trong mạch beq đơn giản; không ghi hiệu vào thanh ghi."],
+      "answer": "0110 chọn trừ theo bảng đang xét; với 7 và 7, hiệu 0 làm điều kiện bằng nhau đúng."
+    },
+    "method": ["Xác định đề hỏi CU chính, ALU Control hay bản thân ALU.", "Đọc opcode để phân nhóm; chỉ đọc funct cho những nhóm cần trường đó.", "Khi gặp mã ALUControl, tra bảng đi kèm thay vì gán nghĩa cho số bit theo trí nhớ từ thiết kế khác.", "Khi so sánh hai loại CU, xét nguồn tạo tín hiệu: mạng logic hay chuỗi vi lệnh trong bộ nhớ điều khiển."],
+    "traps": ["Opcode không nhất thiết xác định hết phép ALU của mọi lệnh R.", "ALUOp và ALUControl có thể khác độ rộng và khác vai trò.", "Nối cứng không có nghĩa loại bỏ clock.", "Từ thường nhanh hơn trong câu so sánh không chứng minh một kiểu CU luôn nhanh hơn trong mọi thiết kế."]
+  },
+  {
+    "id": "pipeline-overlap-time",
+    "title": "Dựng lịch pipeline và tính thời gian từ những nhịp đầu tiên",
+    "chapters": [12],
+    "basics": [
+      "Hãy xem mỗi tầng là một bàn làm việc. Một lệnh phải đi qua các bàn theo đúng thứ tự, nhưng khi lệnh 1 sang bàn 2 thì bàn 1 có thể nhận lệnh 2. Các bàn cùng làm việc trên các lệnh khác nhau là chồng lấp; trong từng lệnh, thứ tự công việc vẫn phải được giữ.",
+      "Thanh ghi giữa hai tầng chốt kết quả ở cạnh xung và giữ ổn định cho tầng sau ở nhịp kế. Nó còn mang các thông tin cùng lệnh như số hiệu đích hoặc tín hiệu ghi để tránh trộn kết quả lệnh này với quyền ghi của lệnh khác.",
+      "Một chu kỳ hay một nhịp là một lượt thời gian đồng bộ của các tầng. Với năm tầng, lệnh 1 đi IF ở nhịp 1, ID2, EX3, MEM4, WB5. Lệnh 2 có thể đi IF2, ID3, EX4, MEM5, WB6 nếu không có chờ.",
+      "Độ trễ riêng của một lệnh đi đủ k tầng là k nhịp trong mô hình này. Khoảng cách giữa hai lần hoàn tất khi dây chuyền đã đầy có thể chỉ là một nhịp. Vì vậy một lệnh mất 10 ns từ vào tới ra vẫn có thể đi cùng dây chuyền cho thêm một lệnh hoàn tất mỗi 2 ns.",
+      "Pipeline rỗng cần làm đầy trước đầu ra đầu tiên. Với k tầng và n lệnh đơn phát, không stall, lệnh đầu mất k nhịp và n−1 lệnh sau mỗi lệnh thêm một nhịp. Tổng là k+n−1, cũng bằng n cộng k−1 nhịp để lệnh cuối đi hết các tầng còn lại.",
+      "Stall làm lịch kéo dài. Nếu đề cho tổng S chu kỳ chờ thực sự cộng thêm vào lịch thì tổng là k+n−1+S. Không nhân S thêm lần nữa với số lệnh. Để đổi ra thời gian, nhân cả số chu kỳ, kể cả chu kỳ chờ, với độ dài một nhịp.",
+      "Nếu các lệnh chạy tuần tự không chồng lấp, tổng thời gian là số lệnh nhân thời gian một lệnh. Không dùng công thức pipeline cho trường hợp này. Đơn vị giúp tự phát hiện sai: nhịp nhân ns/nhịp cho ns.",
+      "Trong vòng lặp phải đếm số lệnh động, tức mọi lần thực thi. Một dòng bne chạy 10 lần được đếm 10 lệnh, kể cả lần cuối không lấy nhánh. Lịch lý tưởng của vòng lặp bỏ phạt nhánh và các chờ theo giả thiết; muốn tính lịch thực tế phải biết cách xử lý nguy cơ."
+    ],
+    "formulas": [
+      {"expression": "C lý tưởng = k+n−1 với n≥1", "meaning": "C là số chu kỳ, k là số tầng, n là số lệnh; áp dụng pipeline đơn phát rỗng, mỗi tầng một nhịp, không stall."},
+      {"expression": "C thực hiện = k+n−1+S; T = C×τ", "meaning": "S là tổng số chu kỳ phạt thực sự kéo dài lịch và τ là thời gian một chu kỳ."},
+      {"expression": "Độ trễ riêng = kτ; khoảng cách hoàn tất lý tưởng khi đầy = τ", "meaning": "Phân biệt thời gian của một lệnh với tốc độ các lệnh nối nhau ra khỏi dây chuyền."},
+      {"expression": "T tuần tự = n×t một lệnh", "meaning": "Áp dụng khi thực hiện nối tiếp và không chồng lấp các lệnh."}
+    ],
+    "example": {
+      "problem": "Pipeline rỗng năm tầng có nhịp 2 ns, chạy 20 lệnh và bị thêm tổng cộng 3 nhịp stall. Tính số nhịp và thời gian.",
+      "steps": ["Lệnh đầu cần 5 nhịp; 19 lệnh sau thêm 19 nhịp trong lịch không chờ.", "Số nhịp lý tưởng là 5+19=24.", "Cộng đúng ba nhịp chờ được 27 nhịp.", "Nhân 27 với 2 ns/nhịp được 54 ns.", "Kiểm tra cách khác: 24×2=48 ns lý tưởng và 3×2=6 ns chờ; cộng 48+6=54 ns."],
+      "answer": "27 chu kỳ, tương ứng 54 ns."
+    },
+    "method": ["Ghi n, k, τ và S, đồng thời đánh dấu pipeline rỗng hay đã đầy.", "Đọc kỹ đại lượng hỏi: một lệnh, khoảng cách đầu ra, cả lượt chạy hay số chu kỳ.", "Dựng lệnh đầu và lệnh cuối để kiểm tra phần k−1 thay vì học thuộc mà không biết làm đầy.", "Đếm lệnh động nếu có vòng lặp; tính cả kiểm tra nhánh cuối và các lệnh ngoài vòng.", "Tính chu kỳ trước, đổi ra thời gian sau; kiểm tra lại bằng đầu ra đầu tiên cộng các đầu ra sau."],
+    "traps": ["n×k là số lượt công việc nếu nối tiếp, không phải số chu kỳ pipeline không chờ.", "nτ bỏ quên phần đầu/cuối của pipeline rỗng.", "Không cộng 3 chu kỳ thẳng vào 48 ns; phải đổi đơn vị.", "Một nhịp toàn cục có nhiều tầng đang làm việc nhưng không vì vậy phải nhân nhịp đó với số tầng khi tính thời gian đồng hồ."]
+  },
+  {
+    "id": "pipeline-clock-performance",
+    "title": "Chọn chu kỳ, đổi MHz và phân biệt thông lượng với tăng tốc",
+    "chapters": [12],
+    "basics": [
+      "Các tầng pipeline dùng cùng clock. Mỗi chu kỳ phải đủ dài để tầng chậm nhất tạo đầu ra ổn định trước lúc chốt. Tầng nhanh làm xong sớm vẫn đợi cùng cạnh xung, nên lấy độ trễ lớn nhất chứ không lấy trung bình hay cộng tất cả tầng.",
+      "Thanh ghi giữa tầng gây phụ phí thời gian, như thời gian đưa giá trị ra và yêu cầu ổn định trước lúc chốt. Khi bài gom phụ phí thành r ns mỗi nhịp, chu kỳ tối thiểu bằng độ trễ logic lớn nhất cộng r. Không cộng phụ phí một lần cho mỗi tầng vào cùng một chu kỳ.",
+      "Tần số là số chu kỳ mỗi giây; chu kỳ là thời gian một chu kỳ, nên chúng là nghịch đảo. Một MHz là một triệu chu kỳ mỗi giây, còn một ns là một phần tỉ giây. Vì vậy chu kỳ tính theo ns bằng 1000 chia tần số theo MHz.",
+      "Thông lượng là số lệnh hoàn tất chia thời gian. Pipeline đơn phát lý tưởng khi đầy hoàn tất một lệnh mỗi chu kỳ, nên thông lượng bằng 1/τ. Với τ=2 ns, kết quả là 0,5 lệnh/ns, tương đương 500 triệu lệnh mỗi giây trong điều kiện lý tưởng.",
+      "Độ trễ hỏi một lệnh phải ở trong dây chuyền bao lâu; thông lượng hỏi trong cùng một khoảng thời gian có bao nhiêu lệnh ra. Hai đại lượng không luôn là nghịch đảo của nhau: năm tầng 2 ns cho độ trễ 10 ns nhưng khoảng cách đầu ra khi đầy là 2 ns.",
+      "Tăng tốc so sánh cùng công việc trên hai cách chạy, lấy thời gian cũ chia thời gian mới. Nếu cũ 100 ns, mới 28 ns thì tăng tốc khoảng 3,57 lần. Lấy ngược 28/100 cho phần thời gian còn lại, không phải hệ số nhanh hơn.",
+      "Chi phí làm đầy là phần cố định khi chạy một nhóm lệnh. Trung bình thời gian mỗi lệnh của lượt chạy bằng tổng thời gian chia n. Với năm tầng và nhịp 2 ns không chờ, giá trị đó là 2+8/n ns/lệnh, tiến gần 2 khi n tăng rất lớn.",
+      "Tăng tốc lý tưởng tiến gần số tầng chỉ trong điều kiện các tầng cân bằng, không phụ phí, không stall và có rất nhiều lệnh so với thời gian làm đầy. Tầng không cân bằng, chờ dữ liệu, tranh tài nguyên hoặc xử lý nhánh đều có thể làm lợi ích nhỏ hơn."
+    ],
+    "formulas": [
+      {"expression": "τ tối thiểu = max(t1,t2,…,tk)+r", "meaning": "ti là độ trễ logic tầng i, r là phụ phí thanh ghi mỗi chu kỳ theo mô hình bài."},
+      {"expression": "τ(ns)=1000/f(MHz)", "meaning": "100 MHz cho 10 ns; 500 MHz cho 2 ns."},
+      {"expression": "Thông lượng đầy lý tưởng = 1/τ", "meaning": "Dành cho pipeline đơn phát, không stall, cho một đầu ra mỗi nhịp."},
+      {"expression": "Tăng tốc = T cũ / T mới", "meaning": "Tỉ số không có đơn vị, dùng cho cùng một lượng công việc."},
+      {"expression": "T trung bình/lệnh = (n+k−1)τ/n = τ+(k−1)τ/n", "meaning": "Áp dụng pipeline rỗng lý tưởng; phần làm đầy chia đều cho càng nhiều lệnh thì càng nhỏ."}
+    ],
+    "example": {
+      "problem": "Bốn lệnh độc lập chạy trên datapath đơn chu kỳ 100 MHz hoặc pipeline năm tầng rỗng 500 MHz, không stall. So thời gian và tăng tốc.",
+      "steps": ["Đơn chu kỳ 100 MHz có nhịp 1000/100=10 ns; bốn lệnh mất 40 ns.", "Pipeline 500 MHz có nhịp 1000/500=2 ns.", "Bốn lệnh qua năm tầng cần 4+5−1=8 nhịp, nên mất 16 ns.", "Tăng tốc của lượt chạy là 40/16=2,5 lần.", "Kiểm tra lịch pipeline: bốn lần xong ở 10,12,14,16 ns, nên mốc cuối đúng là 16 ns."],
+      "answer": "Đơn chu kỳ mất 40 ns, pipeline mất 16 ns, nhanh hơn 2,5 lần cho bốn lệnh này."
+    },
+    "method": ["Nếu cho độ trễ tầng, chọn max rồi cộng phụ phí đã nêu để tìm τ.", "Nếu cho MHz, đổi sang ns/nhịp trước khi nhân số chu kỳ.", "Với thông lượng, giữ đơn vị lệnh/thời gian; với khoảng cách đầu ra, giữ thời gian/lệnh.", "So tăng tốc bằng hai tổng thời gian cho đúng cùng số lệnh.", "Khi đề nói số lệnh rất lớn, viết công thức trung bình rồi xét phần cố định chia n."],
+    "traps": ["Nhịp 3 ns không đủ cho tầng 4 ns dù các tầng còn lại nhanh hơn.", "Tổng 2+3+4+2=11 ns không phải chu kỳ tối thiểu pipeline của bốn tầng đó.", "0,5 lệnh/ns không có nghĩa một lệnh mất 0,5 ns.", "Tần số pipeline cao gấp 5 không bảo đảm một lượt chỉ có bốn lệnh cũng tăng tốc 5 lần."]
+  },
+  {
+    "id": "pipeline-hazards",
+    "title": "Nguy cơ pipeline, stall và giới hạn của forwarding",
+    "chapters": [12],
+    "basics": [
+      "Nguy cơ pipeline là tình huống lịch chồng lấp dự kiến có thể làm sai kết quả hoặc đòi tài nguyên chưa sẵn sàng. Ba nhóm cơ bản là dữ liệu, cấu trúc và điều khiển. Cần xác định nguyên nhân rồi mới chọn cách khắc phục và số nhịp chờ.",
+      "Nguy cơ dữ liệu RAW, đọc sau ghi, xảy ra khi lệnh sau cần giá trị mới do lệnh trước tạo nhưng đọc quá sớm. Ví dụ add ghi $t0 rồi sub kế tiếp đọc $t0. Hai lệnh có quan hệ sản xuất và sử dụng cùng một giá trị; dùng nội dung cũ của $t0 có thể cho kết quả sai.",
+      "Nguy cơ cấu trúc là tranh cùng tài nguyên không đủ khả năng phục vụ. Nếu IF lấy lệnh và MEM đọc dữ liệu cùng lúc qua một bộ nhớ chỉ một cổng, một trong hai phải chờ. Tách đường nhớ hoặc thêm cổng thích hợp có thể gỡ xung đột này; hai lệnh không cần phụ thuộc thanh ghi với nhau.",
+      "Nguy cơ điều khiển liên quan địa chỉ lệnh tiếp theo khi có nhánh hoặc nhảy. Lệnh đã lấy có thể thuộc đường sai. Chờ quyết định, dự đoán rồi hủy lệnh sai là những cách xử lý tùy thiết kế. Không thể tự gán một số phạt nhánh cố định nếu đề chưa cho tầng quyết định và cách xử lý.",
+      "Stall giữ lệnh chưa thể tiến tiếp và thường chèn một bubble vào phần phía sau. Bubble là lượt không làm thay đổi thanh ghi hoặc RAM. Những lệnh trước đó vẫn có thể tiếp tục đi tới WB để tạo dữ liệu đang được chờ; stall không đòi toàn bộ CPU dừng clock.",
+      "Không forwarding, bên dùng phải đợi đọc được giá trị mới từ Register File. Trong quy ước ghi WB nửa đầu và đọc ID nửa sau cùng nhịp, lệnh tạo có WB5 thì lệnh dùng được đọc ID5 ngay. Nếu nó đáng lẽ ID3, nó bị dời hai nhịp, không phải ba.",
+      "Forwarding là chuyển một kết quả đã có ở tầng phía sau tới nơi đang cần, thường qua MUX đầu vào ALU, trước khi phải chờ ghi trả rồi đọc lại. Kết quả ALU ở cuối EX3 được giữ trong EX/MEM và dùng được cho EX4 của lệnh kế nếu có đường EX/MEM tới EX. Cặp ALU sang ALU liền nhau vì vậy có thể không stall.",
+      "Forwarding không làm dữ liệu xuất hiện sớm hơn thời điểm tạo ra. Lw chỉ có word cuối MEM4, còn lệnh dùng ngay đáng lẽ cần nó trong EX4. Vì không thể dùng dữ liệu cuối nhịp cho đầu nhịp ấy, phải chờ một nhịp để dùng ở EX5 trong mô hình năm tầng chuẩn có forwarding đầy đủ.",
+      "Đường forwarding phải tới đúng nơi dùng. Một đường EX/MEM tới EX không tự bảo đảm hỗ trợ mọi so sánh nhánh ở ID hoặc mọi đường dữ liệu store trong thiết kế khác. Số stall phụ thuộc thời điểm sản xuất, thời điểm tiêu thụ, đường chuyển tiếp và quy tắc đọc/ghi thanh ghi đã nêu."
+    ],
+    "formulas": [
+      {"expression": "RAW cần kiểm tra: đích lệnh trước = một nguồn thực sự dùng của lệnh sau", "meaning": "Còn phải xét lệnh trước có ghi đích, đích có phải $zero và thời điểm dữ liệu sẵn sàng hay không."},
+      {"expression": "Không forwarding, WB5 ghi nửa đầu → ID5 đọc nửa sau → EX6", "meaning": "Lệnh kế đáng lẽ ID3/EX4 được dời 2 nhịp theo đúng quy ước đọc/ghi cùng nhịp."},
+      {"expression": "ALU: kết quả cuối EX3 → EX/MEM → đầu vào EX4", "meaning": "Cặp ALU liền nhau không phải chờ nếu có đường chuyển tiếp phù hợp."},
+      {"expression": "lw: dữ liệu cuối MEM4 → dùng EX5 sau một nhịp chờ", "meaning": "Load-use chuẩn vẫn cần một stall dù có forwarding."},
+      {"expression": "Năm lệnh, năm tầng: 9 lý tưởng; +2=11 không forwarding; +0=9 ALU forwarding; +1=10 load-use forwarding", "meaning": "Ba lịch này giả sử chỉ có một phụ thuộc như mô tả và không có nguy cơ khác."}
+    ],
+    "example": {
+      "problem": "So ba trường hợp của năm lệnh qua năm tầng với chỉ một cặp phụ thuộc liền nhau: ALU không forwarding có WB/ID cùng nhịp; ALU có EX/MEM→EX; lw rồi add có forwarding chuẩn.",
+      "steps": ["Lịch nền có 5+5−1=9 nhịp. Lệnh 1 theo IF1,ID2,EX3,MEM4,WB5; lệnh 2 đáng lẽ EX4.", "Không forwarding: lệnh 2 phải đợi ID5 đọc giá trị vừa ghi, rồi EX6,MEM7,WB8. Các lệnh sau WB9,WB10,WB11 nên tổng 11 nhịp.", "ALU forwarding: kết quả EX3 có sẵn cho EX4 qua EX/MEM, nên lệnh 2 WB6 và lệnh cuối WB9. Tổng vẫn 9 nhịp.", "Load-use: word của lw chỉ có cuối MEM4, nên dời add từ EX4 sang EX5. Lệnh cuối WB10, tổng 10 nhịp.", "Đối chiếu tăng thêm so với 9: lần lượt 2,0,1 nhịp, phản ánh đúng thời điểm giá trị có thể được dùng."],
+      "answer": "Lần lượt 11, 9 và 10 chu kỳ dưới ba bộ giả thiết đã nêu."
+    },
+    "method": ["Gạch dưới đích của lệnh tạo và các nguồn thực sự được đọc của lệnh dùng.", "Ghi tầng và nhịp dữ liệu được tạo ra, sau đó ghi tầng và nhịp lệnh sau cần nó.", "Xác định đường chuyển tiếp được phép; nếu không có, xác định nhịp đọc Register File thấy giá trị mới.", "Chèn ít nhịp chờ nhất để dữ liệu tới kịp, rồi dựng mốc WB của lệnh cuối kiểm tra tổng.", "Tách tranh tài nguyên và phạt nhánh khỏi phụ thuộc dữ liệu; chỉ cộng các chu kỳ thực sự kéo dài lịch theo giả thiết."],
+    "traps": ["Forwarding không bảo đảm xóa mọi stall, đặc biệt load-use khi dữ liệu chỉ sẵn cuối MEM.", "Đọc và ghi cùng nhịp hay khác nhịp làm kết quả không forwarding thay đổi; phải dùng đúng quy ước của đề.", "Phụ thuộc dữ liệu không tự động nghĩa phải stall nếu forwarding đã cấp kịp.", "Không cộng máy móc mọi số phạt độc lập khi các nguy cơ chồng nhau; cần lịch hoặc tổng stall thực sự được đề cho.", "Đừng gọi xung đột một cổng nhớ là RAW khi không có quan hệ tạo và dùng cùng giá trị thanh ghi."]
+  }
+]

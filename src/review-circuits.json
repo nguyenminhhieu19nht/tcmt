@@ -1,0 +1,459 @@
+[
+  {
+    "id": "b5-1",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["Đầu vào là các bit đưa vào mạch; đầu ra là bit kết quả mạch tạo ra.", "Mạch tổ hợp tính từ các đầu vào hiện tại, không có trạng thái được lưu.", "Trễ lan truyền là khoảng chờ từ lúc đầu vào đổi đến lúc đầu ra ổn định."],
+    "steps": ["Đề hỏi định nghĩa mạch tổ hợp, nên xét việc đầu ra có cần thông tin cũ hay không.", "Ví dụ cổng AND có A=1, B=0 thì Y=0, dù trước đó Y từng là 0 hay 1.", "Khi A=B=1 và đã qua trễ lan truyền thì Y=1; không cần clock hay dữ liệu quá khứ.", "Chọn «Mạch có đầu ra chỉ phụ thuộc vào các đầu vào hiện tại»."],
+    "check": "Thử đưa cùng A=B=1 sau hai lịch sử khác nhau: AND đều cho 1 khi ổn định. Đây là phép thử trực tiếp cho việc không lưu trạng thái.",
+    "pitfall": "Có trễ không có nghĩa có bộ nhớ: hãy phân biệt khoảng chờ ổn định với khả năng giữ dữ liệu trước đó.",
+    "edits": {}
+  },
+  {
+    "id": "b5-2",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["Trạng thái là thông tin mạch giữ lại để dùng ở lần xử lý sau.", "Cổng OR cho 1 khi ít nhất một đầu vào bằng 1.", "Đầu ra mạch tổ hợp là hàm của đầu vào hiện tại sau thời gian ổn định."],
+    "steps": ["Đặc điểm cần tìm là cách quyết định đầu ra, không phải việc mạch có chân clock hay không.", "Với OR, A=1, B=0 cho Y=1 từ chính hai bit đang vào.", "Đổi B từ 0 thành 1 khi A vẫn là 1 thì Y vẫn bằng 1; không phải mọi thay đổi đầu vào đều làm đầu ra đổi.", "Chọn «Đầu ra phụ thuộc vào giá trị đầu vào hiện tại»."],
+    "check": "Đối chiếu ba phương án khác: có bộ nhớ và lưu trạng thái là đặc điểm tuần tự; một cổng OR hoạt động mà không cần clock.",
+    "pitfall": "Cụm 'đầu vào đổi thì đầu ra đổi' quá mạnh: OR giữ Y=1 khi chuyển 10→11.",
+    "edits": {
+      "e": "Mạch tổ hợp không lưu trạng thái; sau trễ lan truyền, đầu ra được xác định bởi các đầu vào hiện tại. Đầu vào đổi có thể làm đầu ra đổi hoặc vẫn giữ nguyên.",
+      "d": ["Có trạng thái được lưu là đặc điểm của mạch tuần tự.", "Đầu ra mạch tổ hợp được xác định từ đầu vào hiện tại sau trễ lan truyền; không phải mọi lần đổi đầu vào đều đổi đầu ra.", "Cổng AND hoạt động không cần clock.", "Lưu trạng thái trước đó đòi hỏi phần tử nhớ.", "Chọn «Đầu ra phụ thuộc vào giá trị đầu vào hiện tại». Ví dụ OR chuyển đầu vào 10→11 vẫn cho 1, nhưng cả hai kết quả đều do đầu vào hiện tại quyết định."]
+    }
+  },
+  {
+    "id": "b5-3",
+    "lesson": "circuits-routing",
+    "prerequisites": ["MUX chọn một trong nhiều nguồn dữ liệu để đưa tới một đầu ra.", "Thanh ghi giữ một nhóm bit; bộ đếm giữ giá trị đang đếm.", "Flip-flop là phần tử giữ một bit trạng thái."],
+    "steps": ["Kiểm tra thanh ghi: muốn giữ mẫu 1010 sau khi nguồn đổi thì phải có nhớ.", "Kiểm tra bộ đếm và flip-flop: chúng cần nhớ số đang đếm hoặc bit Q cũ.", "MUX 4:1 có mã chọn 10 thì đưa D2 hiện tại ra Y, không cần nhớ D2 của nhịp trước.", "Chọn «Bộ dồn kênh (multiplexer)»; ba phần tử còn lại đều lưu trạng thái."],
+    "check": "Giữ mã chọn 10 và thay D2 từ 0 sang 1: Y của MUX chuyển theo sau độ trễ, không đợi một lệnh lưu.",
+    "pitfall": "Có tên 'bộ' hay nhiều chân không quyết định loại mạch; khả năng lưu trạng thái mới quyết định.",
+    "edits": {}
+  },
+  {
+    "id": "b5-4",
+    "lesson": "circuits-adders",
+    "prerequisites": ["Một bit chỉ nhận 0 hoặc 1.", "Half Adder là bộ cộng nhận hai bit A, B và không có đầu vào bit nhớ Cin.", "Carry là bit nhớ chuyển sang cột cao hơn khi phép cộng tạo đủ hai đơn vị."],
+    "steps": ["Tên Half Adder chỉ bộ cộng hai đầu vào dữ liệu A và B.", "Chẳng hạn A=B=1 thì phép cộng số học 1+1=2=10₂ tạo Sum=0 và Carry=1.", "Ba bit A, B, Cin phải dùng Full Adder; phép trừ và lưu bit là nhiệm vụ khác.", "Chọn «Cộng hai bit nhị phân»."],
+    "check": "Liệt kê các cặp vào 00, 01, 10, 11: tổng lần lượt 0, 1, 1, 2, đủ đúng mọi phép cộng của hai bit.",
+    "pitfall": "Hai bit ở đây là hai bit riêng A, B; một Half Adder không tự cộng hai số dài nhiều bit.",
+    "edits": {}
+  },
+  {
+    "id": "b5-5",
+    "lesson": "circuits-adders",
+    "prerequisites": ["Sum là bit kết quả ở cột hiện tại.", "Carry là bit chuyển sang cột bên trái có trọng số gấp đôi, không phải phần tử lưu dữ liệu.", "Cặp Carry, Sum biểu diễn giá trị số 2×Carry+Sum."],
+    "steps": ["Hai bit đầu vào có tổng lớn nhất là 1+1=2.", "Một bit đầu ra chỉ biểu diễn 0 hoặc 1 nên không đủ biểu diễn kết quả 2.", "Dùng hai bit: tổng 2 viết 10₂ gồm Carry=1 ở bên trái và Sum=0 ở bên phải.", "Chọn «Tổng (Sum) và nhớ (Carry)»."],
+    "check": "Với 0+1, cặp Carry=0, Sum=1 cho 2×0+1=1; với 1+1, cặp 1,0 cho 2×1+0=2.",
+    "pitfall": "Từ 'nhớ' trong Carry chỉ bit chuyển cột của phép cộng, không làm Half Adder trở thành mạch có bộ nhớ.",
+    "edits": {}
+  },
+  {
+    "id": "b5-6",
+    "lesson": "circuits-adders",
+    "prerequisites": ["XOR cho 1 khi hai bit đầu vào khác nhau, và cho 0 khi chúng giống nhau.", "Sum là bit thấp của kết quả cộng nhị phân.", "Half Adder cộng A với B, tách bit Sum khỏi bit Carry."],
+    "steps": ["Tính Sum cho AB=00: 0+0=0 nên S=0.", "Với 01 hoặc 10, tổng là 1 nên S=1.", "Với 11, tổng là 10₂ nên S=0; chuỗi kết quả là 0,1,1,0.", "Chuỗi này đúng bằng cổng XOR, nên chọn «XOR»."],
+    "check": "Loại các cổng khác bằng phản ví dụ: AND sai ở 01, OR sai ở 11, NAND sai ở 00.",
+    "pitfall": "Dùng OR vì thấy 'cộng' sẽ sai tại A=B=1: OR cho 1 nhưng Sum phải là 0.",
+    "edits": {}
+  },
+  {
+    "id": "b5-7",
+    "lesson": "circuits-adders",
+    "prerequisites": ["AND chỉ cho 1 khi cả hai đầu vào đều bằng 1.", "Carry của Half Adder bằng 1 khi tổng hai bit đạt 2.", "Hai bit A, B có bốn trường hợp 00, 01, 10, 11."],
+    "steps": ["Xét AB=00, 01, 10: tổng lần lượt 0, 1, 1, đều chưa cần nhớ sang cột cao.", "Xét AB=11: 1+1=10₂ nên Carry=1.", "Đầu ra cần tìm vì thế là 0,0,0,1 theo thứ tự bốn trường hợp.", "Cổng AND có đúng bảng giá trị này, nên chọn «AND»."],
+    "check": "Kiểm bằng ngưỡng số học: A+B≥2 chỉ xảy ra khi A=B=1, đúng điều kiện A·B=1.",
+    "pitfall": "OR cho nhớ thừa ở 01 và 10; XOR cho 0 ở 11 là lúc thực sự cần Carry=1.",
+    "edits": {}
+  },
+  {
+    "id": "b5-8",
+    "lesson": "circuits-adders",
+    "prerequisites": ["Số 10₂ có giá trị thập phân 2, gồm một bit 2 và không bit 1.", "Trong kết quả Half Adder, Carry là bit cao và Sum là bit thấp.", "Half Adder tuân theo giá trị số A+B=2×Carry+Sum."],
+    "steps": ["Thay A=1, B=1 vào phép cộng số học: 1+1=2.", "Đổi 2 thành nhị phân được 10₂.", "Tách bit phải Sum=0 và bit trái Carry=1.", "Đối chiếu các lựa chọn, chọn «Sum=0, Carry=1»."],
+    "check": "Tính bằng cổng độc lập với đổi cơ số: 1⊕1=0 cho Sum và 1·1=1 cho Carry.",
+    "pitfall": "Đề viết Sum trước Carry, nhưng khi ghép số nhị phân phải đặt Carry trước Sum.",
+    "edits": {}
+  },
+  {
+    "id": "b5-9",
+    "lesson": "circuits-adders",
+    "prerequisites": ["Cin là bit nhớ đi vào từ cột cộng thấp hơn.", "Half Adder chỉ nhận A, B; Full Adder nhận A, B, Cin.", "Mạch tổ hợp không lưu kết quả trước đó và không bắt buộc có clock."],
+    "steps": ["Half Adder nhận hai bit, nên nếu A=B=0 thì kết quả của nó luôn là 0.", "Full Adder còn nhận Cin: với A=B=0 và Cin=1 thì tổng thành 1.", "Khác biệt thực tế là Full Adder đưa được bit nhớ từ cột trước vào phép cộng.", "Chọn «Full Adder cộng được ba bit đầu vào, gồm cả carry-in»; cả hai mạch vẫn có Sum và Carry-out."],
+    "check": "Trong phép cộng 01₂+01₂, cột thấp tạo một Carry. Cột cao phải cộng hai bit 0 và Carry=1, minh họa lý do cần ngõ Cin.",
+    "pitfall": "Carry-in không phải clock, cũng không chứng tỏ Full Adder tự nhớ trạng thái cũ.",
+    "edits": {}
+  },
+  {
+    "id": "b5-10",
+    "lesson": "circuits-adders",
+    "prerequisites": ["Đầu vào là giá trị mạch nhận để tính, còn đầu ra là kết quả mạch tạo ra.", "Full Adder thực hiện A+B+Cin trên ba bit riêng.", "Sum và Carry-out là hai đầu ra, không được tính vào số đầu vào."],
+    "steps": ["Liệt kê các dữ liệu cần cộng: A là bit thứ nhất và B là bit thứ hai.", "Thêm Cin là bit nhớ từ cột thấp hơn, được tính là đầu vào thứ ba.", "Không cộng Sum và Cout vào danh sách vì chúng do mạch tạo ra.", "Có 3 bit đầu vào, nên chọn «3»."],
+    "check": "Ba bit tạo 2³=8 bộ đầu vào từ 000 đến 111; đó chính là tám hàng của bảng chân trị Full Adder.",
+    "pitfall": "Chỉ đếm A và B sẽ bỏ mất Cin, làm nhầm Full Adder với Half Adder.",
+    "edits": {}
+  },
+  {
+    "id": "b5-11",
+    "lesson": "circuits-routing",
+    "prerequisites": ["MUX là mạch chọn một nguồn trong nhiều đầu vào để đưa ra một đường chung.", "DEMUX chuyển dữ liệu của một nguồn đến một đích trong nhiều đầu ra.", "Decoder nhận mã để kích hoạt dây tương ứng; encoder nhận một dây được kích hoạt để tạo mã."],
+    "steps": ["Gạch ý chính: nhiều đầu vào nhưng chỉ một đầu ra.", "Ví dụ D0=0, D1=1 và bit chọn S=1 thì cần đưa D1=1 ra đường Y.", "Đây là chọn nguồn dữ liệu, đúng nhiệm vụ của multiplexer.", "Chọn «Multiplexer (MUX)»."],
+    "check": "Đảo hướng sơ đồ nhiều→một thành một→nhiều sẽ thành DEMUX, xác nhận đáp án DEMUX không khớp hướng đề bài.",
+    "pitfall": "Decoder cũng có chữ 'chọn' nhưng chọn dây ra theo mã, không chuyển giá trị từ nhiều nguồn về một đường.",
+    "edits": {}
+  },
+  {
+    "id": "b5-12",
+    "lesson": "circuits-routing",
+    "prerequisites": ["MUX 4:1 có bốn đường dữ liệu vào và một đường dữ liệu ra.", "Bit chọn là tín hiệu chỉ định nguồn dữ liệu, được đếm riêng với đường dữ liệu.", "Hai bit tạo bốn mã 00, 01, 10, 11."],
+    "steps": ["Đọc 4-to-1 thành 4 đầu vào dữ liệu và 1 đầu ra dữ liệu.", "Một bit chọn chỉ có 0,1 nên phân biệt được hai nguồn, chưa đủ cho bốn nguồn.", "Hai bit có 00,01,10,11, đủ chọn D0,D1,D2,D3.", "Chọn «4 đầu vào, 1 đầu ra và 2 đường chọn»."],
+    "check": "Ghép từng mã với một nguồn: 00→D0, 01→D1, 10→D2, 11→D3. Bốn nguồn đều có mã riêng và không cần mã thứ năm.",
+    "pitfall": "Không đếm hai đường chọn vào bốn đường dữ liệu; chúng có vai trò điều khiển riêng.",
+    "edits": {}
+  },
+  {
+    "id": "b5-13",
+    "lesson": "circuits-routing",
+    "prerequisites": ["Định tuyến là đưa tín hiệu từ nguồn đến đích được chỉ định.", "DEMUX có một đầu vào dữ liệu và nhiều đầu ra, dùng bit chọn để xác định đích.", "Với đầu ra tích cực mức 1, đầu ra không được chọn của DEMUX bằng 0."],
+    "steps": ["DEMUX cần phân phối một nguồn, nên hướng dữ liệu là một→nhiều.", "Ví dụ DEMUX 1:4 có D=1, mã chọn 10 thì Y2 nhận 1 còn Y0,Y1,Y3 bằng 0.", "Nếu giữ mã 10 nhưng đổi D=0 thì Y2 cũng thành 0: mạch chuyển dữ liệu chứ không đổi hệ đếm.", "Chọn «Định tuyến một đầu vào đến một trong nhiều đầu ra»."],
+    "check": "Từ ví dụ, chỉ có một nguồn D, trong khi MUX cần nhiều nguồn để chọn. Cộng nhị phân và đổi cơ số đều không mô tả thao tác này.",
+    "pitfall": "Một đích được chọn không có nghĩa đích ấy luôn bằng 1: nó phải nhận đúng giá trị D, kể cả 0.",
+    "edits": {}
+  },
+  {
+    "id": "b5-14",
+    "lesson": "circuits-routing",
+    "prerequisites": ["Decoder đầy đủ tạo một đường ra tương ứng với mỗi mã đầu vào.", "Hai bit có 2×2=4 tổ hợp.", "Tên 2-to-4 chỉ hai đường mã vào và bốn đường ra, không phải tỉ số chia."],
+    "steps": ["Decoder nhận hai bit nên liệt kê được 00,01,10,11.", "Mỗi tổ hợp cần một đường ra riêng Y0,Y1,Y2,Y3.", "Đếm được 4 đường, cũng bằng 2²=4.", "Chọn «4»."],
+    "check": "Hai đường ra chỉ có chỗ cho hai lựa chọn kiểu mỗi mã một dây; tám đường tương ứng decoder ba bit, không phải hai bit.",
+    "pitfall": "Số 2 là số bit đầu vào; đừng lấy nó làm số đường đầu ra.",
+    "edits": {}
+  },
+  {
+    "id": "b5-15",
+    "lesson": "circuits-routing",
+    "prerequisites": ["Mã n bit có tối đa 2ⁿ tổ hợp khác nhau.", "Decoder giải mã bằng cách kích hoạt đường đầu ra tương ứng với mã nhận được.", "Enable là tín hiệu cho phép; decoder có chân này chỉ hoạt động theo bảng giải mã khi được cho phép."],
+    "steps": ["Đề hỏi nhiệm vụ giải mã, nên tìm chiều mã nhị phân→đường được chọn.", "Ví dụ decoder 2:4 được cho phép nhận mã 10 thì kích hoạt Y2.", "Hai bit có bốn mã nên decoder đầy đủ có bốn ngõ ra; tổng quát là n bit và 2ⁿ đường ra.", "Chọn «Giải mã n đường đầu vào thành tối đa 2ⁿ đường đầu ra»."],
+    "check": "Đưa lần lượt 00,01,10,11 vào decoder 2:4 đang được cho phép: đường được chọn lần lượt là Y0,Y1,Y2,Y3, không tạo tổng hoặc lưu mã trước.",
+    "pitfall": "'Kích hoạt' có thể là mức 0 ở linh kiện tích cực mức thấp; cũng không được quên chân Enable nếu có.",
+    "edits": {
+      "e": "Khi được cho phép hoạt động, decoder kích hoạt ngõ ra tương ứng với mã nhị phân đầu vào. Decoder đầy đủ n bit có 2ⁿ ngõ ra; mức kích hoạt là 0 hoặc 1 tùy loại.",
+      "d": ["Decoder đang được cho phép giải mã n bit để kích hoạt đường tương ứng; loại đầy đủ có 2ⁿ ngõ ra.", "Cộng hai số là nhiệm vụ của bộ cộng, không phải decoder.", "Decoder tổ hợp không lưu mã cũ; muốn lưu cần phần tử nhớ.", "Chọn một trong nhiều nguồn dữ liệu về một đầu ra là nhiệm vụ của MUX.", "Chọn «Giải mã n đường đầu vào thành tối đa 2ⁿ đường đầu ra». Ví dụ decoder 2:4 được cho phép nhận mã 10 thì kích hoạt Y2; kích hoạt có thể là mức 0 hoặc mức 1 tùy linh kiện."]
+    }
+  },
+  {
+    "id": "b5-16",
+    "lesson": "circuits-routing",
+    "prerequisites": ["Encoder thông thường nhận đúng một đường vào được kích hoạt rồi tạo mã chỉ số của đường đó.", "n bit biểu diễn được 2ⁿ mã khác nhau.", "Encoder ưu tiên có thêm quy tắc chọn một đường khi nhiều đường cùng được kích hoạt."],
+    "steps": ["Xét encoder 8:3 với các ngõ vào D0 đến D7 và đúng D5 được kích hoạt.", "Chỉ số 5 viết nhị phân là 101, cần ba bit đầu ra.", "Như vậy hướng biến đổi là tám đường vào→ba bit mã, tức 2³→3.", "Tổng quát là 2ⁿ đường vào→n đường ra, nên chọn «Chuyển 2ⁿ đường đầu vào thành n đường đầu ra»."],
+    "check": "Decoder 3:8 nhận 101 sẽ chọn đường Y5. Encoder làm chiều ngược lại: đường D5 được chọn tạo mã 101.",
+    "pitfall": "Không tự áp dụng encoder thường cho hai đầu vào cùng bật; khi ấy phải nêu ưu tiên hoặc coi dữ liệu không hợp lệ.",
+    "edits": {
+      "t": "Với đúng một đầu vào được kích hoạt, chức năng chính của encoder nhị phân thông thường là gì?",
+      "e": "Encoder nhị phân thông thường mã hóa một trong 2ⁿ đường vào đang được kích hoạt thành mã chỉ số n bit. Giả sử đúng một đường được kích hoạt; nhiều đường cùng bật cần quy tắc ưu tiên riêng.",
+      "d": ["Chiều n bit mã vào→2ⁿ đường ra là decoder.", "Đúng một trong 2ⁿ đường vào được kích hoạt sẽ được mã hóa thành chỉ số nhị phân n bit.", "Cộng hai số là nhiệm vụ của bộ cộng.", "Encoder tổ hợp không lưu dữ liệu; muốn lưu cần phần tử nhớ.", "Chọn «Chuyển 2ⁿ đường đầu vào thành n đường đầu ra». Ví dụ encoder 8:3 có đúng D5 bật thì tạo mã 101; nếu nhiều đường cùng bật thì encoder thường không có kết quả hợp lệ được bảo đảm."]
+    }
+  },
+  {
+    "id": "b5-17",
+    "lesson": "circuits-routing",
+    "prerequisites": ["Encoder tạo mã nhị phân của đường vào được chọn.", "Ba bit có 2³=8 tổ hợp từ 000 đến 111.", "Tên 8-to-3 chỉ tám đường vào và ba bit mã ra; không cộng hai số trong tên."],
+    "steps": ["Cần ghi được chỉ số của tám đường D0 đến D7.", "Hai bit chỉ có 00,01,10,11, mới mã hóa được bốn chỉ số.", "Ba bit có tám mã 000 đến 111, đủ ghi chỉ số 0 đến 7.", "Encoder 8:3 có 3 đường mã đầu ra, nên chọn «3»."],
+    "check": "Chỉ D7 được kích hoạt thì mã ra phải là 111, cho thấy ba vị trí bit là đủ và hai vị trí là thiếu.",
+    "pitfall": "Tám là số đường vào; 11 là tổng hai phía, không phải số đầu ra. Không tính thêm chân báo hợp lệ của linh kiện mở rộng vào mã ba bit.",
+    "edits": {}
+  },
+  {
+    "id": "b5-18",
+    "lesson": "circuits-routing",
+    "prerequisites": ["Nguồn dữ liệu là nơi cung cấp bit hoặc nhóm bit cần truyền.", "MUX dùng mã chọn để nối một nguồn dữ liệu tới đầu ra.", "Encoder tạo mã chỉ số, còn Half Adder tính tổng hai bit."],
+    "steps": ["Cụm 'chọn dữ liệu từ nhiều nguồn' yêu cầu giữ giá trị của nguồn được chọn.", "Ví dụ nguồn D0=0, D1=1; chọn D0 thì Y=0, đổi sang D1 thì Y=1.", "MUX làm đúng việc này; decoder tạo đường chọn, encoder tạo mã và Half Adder cộng bit.", "Chọn «Multiplexer»."],
+    "check": "Giữ lựa chọn D1 và thay D1 từ 1 thành 0: đầu ra phải đi theo thành 0. Đây là truyền dữ liệu, không chỉ báo chỉ số nguồn.",
+    "pitfall": "Encoder không thay được MUX: mã 'nguồn số 1' có thể vẫn là 1 dù dữ liệu của nguồn ấy đang bằng 0.",
+    "edits": {}
+  },
+  {
+    "id": "b5-19",
+    "lesson": "circuits-adders",
+    "prerequisites": ["Full Adder cộng ba bit A, B và Cin.", "Sum là bit thấp, Carry-out là bit cao trong kết quả hai bit.", "Số nhị phân 10₂ bằng thập phân 2."],
+    "steps": ["Cộng các bit đã cho: A+B+Cin=1+1+0=2.", "Viết 2 thành 10₂ để tách hai vị trí kết quả.", "Bit thấp bằng 0 nên Sum=0; bit cao bằng 1 nên Carry-out=1.", "Chọn «Sum=0, Carry=1»."],
+    "check": "Công thức cho S=1⊕1⊕0=0; Cout=(1·1) OR (1·0) OR (1·0)=1, trùng kết quả cộng số học.",
+    "pitfall": "Cin=0 vẫn là một đầu vào của Full Adder; đừng bỏ Carry-out chỉ vì không có bit nhớ đi vào.",
+    "edits": {}
+  },
+  {
+    "id": "b5-20",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["Mạch tổ hợp không giữ trạng thái qua các lần xử lý.", "Flip-flop giữ một bit Q cho đến lần cập nhật thích hợp.", "Cin của Full Adder là tín hiệu đầu vào ở hiện tại, không phải bit được nó tự lưu."],
+    "steps": ["Từ KHÔNG yêu cầu chọn phần tử có bộ nhớ trong bốn lựa chọn.", "MUX chọn nguồn hiện tại, decoder giải mã hiện tại, Full Adder tính A+B+Cin hiện tại.", "Flip-flop có thể giữ Q=1 dù dữ liệu đầu vào đã đổi về 0 trước cạnh lấy mẫu kế tiếp.", "Chọn «Flip-Flop», phần tử tuần tự."],
+    "check": "Thử cùng D=0 trước cạnh clock: flip-flop đã lưu 0 vẫn ra 0, flip-flop đã lưu 1 vẫn ra 1. Cùng đầu vào mà kết quả phụ thuộc trạng thái cũ nên không là tổ hợp.",
+    "pitfall": "Carry có tên 'nhớ' nhưng Full Adder không giữ trạng thái; đáp án phải là phần tử thực sự lưu Q.",
+    "edits": {}
+  },
+  {
+    "id": "b6-1",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Trạng thái là thông tin mạch đã giữ lại từ các lần hoạt động trước.", "Mạch tuần tự dùng trạng thái đang lưu để quyết định hoạt động tiếp theo.", "Kiểu Moore có đầu ra chỉ phụ thuộc trạng thái; kiểu Mealy có đầu ra phụ thuộc thêm đầu vào hiện tại."],
+    "steps": ["Tìm đặc điểm chung là có trạng thái được lưu, không yêu cầu mọi đầu ra đều trực tiếp dùng đầu vào.", "Ví dụ D flip-flop đang Q=1 có thể vẫn ra 1 khi D đã đổi thành 0 nhưng chưa đến cạnh lấy mẫu.", "Ở cạnh hợp lệ kế tiếp, D=0 được nạp và Q chuyển thành 0 sau độ trễ.", "Chọn mô tả mạch có trạng thái được lưu: đầu ra phụ thuộc trạng thái đó và có thể phụ thuộc thêm đầu vào hiện tại."],
+    "check": "Một bộ đếm có ngõ ra chính là các bit Q vẫn là mạch tuần tự dù ngõ ra không trực tiếp dùng một đầu vào dữ liệu. Điều này kiểm tra được cả trường hợp Moore.",
+    "pitfall": "Đừng yêu cầu đầu ra luôn phụ thuộc đồng thời cả đầu vào hiện tại lẫn trạng thái; yêu cầu ấy loại nhầm các mạch kiểu Moore.",
+    "edits": {
+      "o": ["Mạch có đầu ra chỉ phụ thuộc vào đầu vào hiện tại", "Mạch có trạng thái được lưu; đầu ra phụ thuộc trạng thái đó và có thể phụ thuộc thêm đầu vào hiện tại", "Mạch không sử dụng cổng logic", "Mạch không thể lưu thông tin"],
+      "e": "Mạch tuần tự có trạng thái được lưu. Đầu ra có thể chỉ phụ thuộc trạng thái đó (kiểu Moore), hoặc phụ thuộc thêm đầu vào hiện tại (kiểu Mealy).",
+      "d": ["Chỉ dùng đầu vào hiện tại và không có trạng thái nhớ là mô tả mạch tổ hợp.", "Mạch tuần tự có trạng thái nhớ; đầu ra dùng trạng thái ấy và có thể dùng thêm đầu vào hiện tại.", "Mạch tuần tự vẫn sử dụng cổng logic cùng các phần tử nhớ.", "Khả năng lưu trạng thái chính là đặc điểm của mạch tuần tự.", "Chọn phương án nói mạch có trạng thái được lưu. Không bắt buộc mọi đầu ra phụ thuộc trực tiếp đầu vào hiện tại: bộ đếm có thể xuất chính các bit trạng thái đang lưu."]
+    }
+  },
+  {
+    "id": "b6-2",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["Mạch tổ hợp xác định kết quả từ đầu vào hiện tại.", "Mạch tuần tự giữ trạng thái để lần xử lý sau còn dùng thông tin cũ.", "Clock là mốc thời gian cập nhật, không phải định nghĩa của khả năng lưu."],
+    "steps": ["So sánh hai mạch cùng đang nhận dữ liệu 0.", "Cổng tổ hợp NOT luôn cho 1 khi vào 0, không cần biết lịch sử.", "Flip-flop có thể đang giữ Q=0 hoặc Q=1 trước cạnh tiếp theo dù D đều bằng 0, nên phải xét trạng thái.", "Chọn «Mạch tuần tự có bộ nhớ/trạng thái»."],
+    "check": "Phương án tổ hợp luôn dùng clock bị bác bởi cổng AND; phương án tổ hợp lưu quá khứ trái với việc một bộ đầu vào ổn định chỉ cho một kết quả xác định.",
+    "pitfall": "Không chọn dựa riêng vào chữ clock: có mạch tuần tự bất đồng bộ, trong khi mạch tổ hợp không tự lưu lịch sử.",
+    "edits": {}
+  },
+  {
+    "id": "b6-3",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Phần tử nhớ giữ được thông tin thay vì chỉ tính kết quả từ đầu vào hiện tại.", "Flip-flop giữ một bit trạng thái Q=0 hoặc Q=1.", "MUX, decoder và encoder cơ bản là các mạch tổ hợp chọn hoặc đổi dạng tín hiệu."],
+    "steps": ["Đề cần phần tử làm chỗ lưu trạng thái cho mạch tuần tự.", "Flip-flop đang Q=1 giữ bit 1 giữa hai cạnh kích hoạt, ngay cả khi D đổi về 0.", "MUX chỉ chuyển nguồn, decoder chọn dây theo mã, encoder tạo mã của dây đang bật; chúng không giữ bit cũ.", "Chọn «Flip-flop»."],
+    "check": "Ghép bốn flip-flop độc lập có thể giữ mẫu 1010; ghép bốn bộ giải mã tổ hợp không tự tạo khả năng giữ mẫu khi mã vào thay đổi.",
+    "pitfall": "Một mạch có nhiều cổng không tự thành bộ nhớ; cần cấu trúc có trạng thái ổn định được giữ.",
+    "edits": {}
+  },
+  {
+    "id": "b6-4",
+    "lesson": "circuits-timing",
+    "prerequisites": ["Clock là tín hiệu tạo các mốc thời gian lặp lại.", "Cạnh kích hoạt là lần chuyển 0→1 hoặc 1→0 mà flip-flop được thiết kế để lấy mẫu.", "Trạng thái là các bit mạch đang lưu."],
+    "steps": ["Đề giới hạn mạch tuần tự đồng bộ nên cần xét mốc cập nhật chung.", "Giả sử hai D flip-flop nhận cùng cạnh lên tại 10 ns, chúng lấy mẫu D ở cùng mốc đó.", "Đầu ra sẽ cập nhật sau trễ riêng của phần tử; clock điều phối thời điểm lấy mẫu chứ không cấp nguồn.", "Chọn «Đồng bộ hóa thời điểm thay đổi trạng thái»."],
+    "check": "Nếu các dữ liệu D đổi giữa cạnh 10 ns và 20 ns, flip-flop kích cạnh vẫn giữ Q đã lấy mẫu cho tới cạnh phù hợp tiếp theo, chứng tỏ vai trò định thời của clock.",
+    "pitfall": "Cùng mốc lấy mẫu không có nghĩa mọi Q đổi tức thời hoặc có độ trễ giống hệt nhau.",
+    "edits": {}
+  },
+  {
+    "id": "b6-5",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Một bit là một thông tin có hai giá trị 0 và 1.", "Lưu trữ là giữ được giá trị đã nhận để dùng về sau.", "Flip-flop có hai trạng thái ổn định tương ứng Q=0, Q=1."],
+    "steps": ["Muốn lưu một bit cần phân biệt và giữ được hai trạng thái.", "Flip-flop được nạp Q=1 có thể giữ 1 đến lần cập nhật tiếp theo; nạp 0 thì giữ 0.", "MUX, decoder và adder chỉ xử lý các đầu vào hiện tại, không tự giữ kết quả cũ.", "Chọn «Flip-flop»."],
+    "check": "Hai trạng thái của flip-flop đủ ánh xạ một-một với hai giá trị của một bit; không thiếu cũng không cần thêm trạng thái thứ ba.",
+    "pitfall": "Một đầu ra hiện đang bằng 1 chưa chứng minh mạch đang lưu 1; hãy xem nó có giữ giá trị khi đầu vào thay đổi giữa các lần nạp không.",
+    "edits": {}
+  },
+  {
+    "id": "b6-6",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Trạng thái ổn định là giá trị mạch có thể giữ khi không có yêu cầu đổi thích hợp.", "Flip-flop cơ bản lưu đúng một bit.", "Một bit chỉ có hai giá trị 0 và 1."],
+    "steps": ["Gắn giá trị bit 0 với trạng thái Q=0.", "Gắn giá trị bit 1 với trạng thái Q=1.", "Đếm hai trạng thái ổn định; trạng thái trung gian trong lúc chuyển không tính thành giá trị lưu thứ ba.", "Chọn «Hai»."],
+    "check": "Dùng quy tắc số mẫu của n bit: n=1 cho 2¹=2. Bốn trạng thái độc lập sẽ cần hai bit, không phải một flip-flop.",
+    "pitfall": "Có cả Q và Q đảo không làm thành bốn trạng thái: hai ngõ ấy không độc lập, một ngõ xác định ngõ kia.",
+    "edits": {}
+  },
+  {
+    "id": "b6-7",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Chân điều khiển là ngõ vào quyết định thao tác đối với bit đang lưu.", "JK flip-flop có hai chân J và K điều khiển giữ, xóa, đặt hoặc đảo.", "D nhận dữ liệu để nạp, T điều khiển đảo, còn S và R là đặt và xóa."],
+    "steps": ["Đọc đúng hai ký hiệu chân trong đề là J và K.", "Các cặp JK=00,01,10,11 cho lần lượt giữ, xóa 0, đặt 1, đảo.", "D chỉ có chân dữ liệu D; T dùng T; SR latch dùng S,R nên không khớp tên chân.", "Chọn «JK flip-flop»."],
+    "check": "Đặc điểm JK=11 làm Q=0 chuyển thành 1 và Q=1 chuyển thành 0 xác nhận hai chân J,K thuộc loại JK đang học.",
+    "pitfall": "Không chọn SR chỉ vì cũng có hai đầu vào; phải đối chiếu đúng ký hiệu và quy tắc hoạt động.",
+    "edits": {}
+  },
+  {
+    "id": "b6-8",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Q là trạng thái trước cạnh, Q⁺ là trạng thái sau cập nhật.", "Đảo trạng thái nghĩa là đổi 0 thành 1 hoặc 1 thành 0.", "JK=11 là chế độ đảo của JK flip-flop tại cạnh kích hoạt."],
+    "steps": ["Thay J=1 và K=1 vào quy tắc JK: Q⁺=Q′.", "Nếu Q cũ=0 thì Q mới=1.", "Nếu Q cũ=1 thì Q mới=0, nên không thể nói luôn set hoặc luôn reset.", "Chọn «Đầu ra đảo trạng thái (toggle)»."],
+    "check": "Dùng phương trình đặc trưng: Q⁺=J·Q′+K′·Q=1·Q′+0·Q=Q′, xác nhận cho cả hai giá trị Q.",
+    "pitfall": "JK=11 không phải trường hợp cấm của SR latch; đây là lệnh đảo hợp lệ của JK.",
+    "edits": {}
+  },
+  {
+    "id": "b6-9",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["D là bit dữ liệu đưa vào D flip-flop.", "Lấy mẫu là đọc giá trị dữ liệu tại mốc cạnh clock để lưu lại.", "Q giữ giá trị đã lấy mẫu giữa các cạnh, với điều kiện không có điều khiển bất đồng bộ tác động."],
+    "steps": ["Giả sử D=1 ổn định quanh cạnh kích hoạt thì flip-flop nạp Q=1 sau trễ clock-to-Q.", "Nếu sau cạnh D đổi thành 0, Q vẫn giữ 1 đến cạnh nạp tiếp theo.", "Đó là chức năng lưu dữ liệu tại cạnh; cộng, chọn nguồn và giải mã thuộc các mạch khác.", "Chọn «Lưu giá trị đầu vào D tại cạnh clock kích hoạt»."],
+    "check": "Áp dụng Q⁺=D cho hai trường hợp D=0 và D=1: Q mới lần lượt 0 và 1, không phụ thuộc Q cũ.",
+    "pitfall": "Đừng coi D flip-flop là dây nối D→Q: Q không chạy theo mọi thay đổi của D giữa các cạnh.",
+    "edits": {}
+  },
+  {
+    "id": "b6-10",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["T là tín hiệu yêu cầu đảo của T flip-flop.", "XOR với 1 làm đảo một bit: 0⊕1=1 và 1⊕1=0.", "Cạnh kích hoạt là thời điểm quy tắc T được áp dụng để cập nhật trạng thái."],
+    "steps": ["Thay T=1 vào Q⁺=Q⊕T được Q⁺=Q⊕1.", "Nếu Q=0 thì sau cạnh Q⁺=1.", "Nếu Q=1 thì sau cạnh Q⁺=0; cả hai trường hợp đều là đảo.", "Chọn «Đảo trạng thái»."],
+    "check": "Một JK flip-flop buộc J=K=T sẽ có JK=11 khi T=1, cũng thực hiện đảo, khớp quy tắc T.",
+    "pitfall": "T=1 không có nghĩa chép số 1 vào Q; khi Q đang bằng 1 thì nó phải chuyển xuống 0.",
+    "edits": {}
+  },
+  {
+    "id": "b6-11",
+    "lesson": "circuits-flipflops",
+    "prerequisites": ["Giữ trạng thái là Q mới bằng Q cũ, dù Q cũ là 0 hay 1.", "T flip-flop chỉ đảo ở cạnh kích hoạt khi T=1.", "XOR một bit với 0 giữ nguyên bit ấy."],
+    "steps": ["Thay T=0 vào Q⁺=Q⊕T được Q⁺=Q⊕0=Q.", "Nếu trước cạnh Q=0 thì sau cạnh vẫn 0.", "Nếu trước cạnh Q=1 thì sau cạnh vẫn 1; do đó không phải lệnh reset hoặc set.", "Chọn «Giữ trạng thái hiện tại»."],
+    "check": "Buộc J=K=T trong JK: T=0 cho JK=00, chính là chế độ giữ, kiểm tra được quy tắc bằng loại flip-flop khác.",
+    "pitfall": "Không đồng nhất T=0 với Q=0. Các quy tắc này giả sử không có chân đặt/xóa bất đồng bộ đang tác động.",
+    "edits": {}
+  },
+  {
+    "id": "b6-12",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Thanh ghi là nhóm phần tử nhớ dùng để giữ một nhóm bit dữ liệu.", "Mỗi flip-flop cơ bản giữ một bit.", "Từ dữ liệu là nhóm bit được xử lý hoặc lưu cùng nhau, chẳng hạn 1010."],
+    "steps": ["Đề cần lưu nhiều bit, nên phải có nhiều chỗ nhớ độc lập.", "Ví dụ bốn flip-flop giữ lần lượt 1,0,1,0 tạo thành thanh ghi bốn bit.", "Decoder và MUX không giữ trạng thái; một cổng logic cơ bản cũng không giữ được cả nhóm dữ liệu.", "Chọn «Thanh ghi (register)»."],
+    "check": "Bốn bit có 2⁴=16 mẫu như 0000,1010,1111; một thanh ghi bốn bit có thể giữ từng mẫu này, phù hợp yêu cầu nhiều bit.",
+    "pitfall": "Đừng trả lời 16 bit vì thấy 16 trạng thái: bốn flip-flop giữ bốn bit nhưng có 16 cách kết hợp.",
+    "edits": {}
+  },
+  {
+    "id": "b6-13",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Bộ đếm lưu trạng thái biểu diễn số xung hoặc sự kiện đã xảy ra trong chu trình.", "Cạnh clock được chấp nhận làm mốc để bộ đếm chuyển sang trạng thái kế tiếp.", "Modulo là số trạng thái của chu trình trước khi quay vòng."],
+    "steps": ["Xét bộ đếm lên hai bit bắt đầu 00, biểu diễn số 0.", "Sau ba cạnh kích hoạt, các trạng thái lần lượt là 01,10,11, biểu diễn 1,2,3.", "Mạch vì thế theo dõi số lần xảy ra sự kiện; nó không chỉ chọn nguồn hay đổi tín hiệu tương tự.", "Chọn «Đếm xung clock hoặc sự kiện»."],
+    "check": "Cạnh thứ tư của bộ đếm modulo 4 đưa 11→00, minh họa vừa khả năng đếm vừa tính quay vòng của chu trình.",
+    "pitfall": "Bộ đếm có lưu bit nhưng 'lưu một bit duy nhất' không diễn tả chức năng chính là đi qua dãy số đếm.",
+    "edits": {}
+  },
+  {
+    "id": "b6-14",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Bộ đếm đồng bộ nối mọi chân clock của các flip-flop với cùng tín hiệu clock.", "Ripple counter dùng đầu ra tầng trước làm tín hiệu kích cho tầng sau.", "Mạch điều khiển tổ hợp quyết định mỗi bit cần giữ hay đổi tại cạnh chung."],
+    "steps": ["Dấu hiệu quyết định trong đề là mọi flip-flop nhận cùng clock.", "Ví dụ bộ đếm ba bit đồng bộ có ba chân clock đều nối CLK, nhận cùng cạnh lên.", "Khi đếm 011→100, logic làm các bit đổi theo cùng mốc, dù đầu ra vẫn có trễ thực tế.", "Chọn «Counter đồng bộ»."],
+    "check": "Lần theo dây clock: nếu CLK nối trực tiếp đến cả ba tầng thì đúng cấu trúc đồng bộ; nếu Q0 kích tầng 1 rồi Q1 kích tầng 2 thì là ripple.",
+    "pitfall": "Bộ đếm vòng có thể dùng clock chung nhưng không phải loại duy nhất; điều kiện 'chỉ ring counter' là quá hẹp.",
+    "edits": {}
+  },
+  {
+    "id": "b6-15",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Tầng đầu là flip-flop trực tiếp nhận clock ngoài trong bộ đếm ripple.", "Ripple nghĩa là chuyển trạng thái lan từ tầng trước sang tầng sau.", "Trễ lan truyền là khoảng thời gian tín hiệu cần để ảnh hưởng tới đầu ra kế tiếp."],
+    "steps": ["Theo cấu trúc ripple, nối clock ngoài CLK vào tầng đầu FF0.", "Đầu ra thích hợp Q hoặc Q đảo của FF0 kích clock FF1; tầng FF1 lại kích tầng FF2.", "Ví dụ ba tầng trễ 2 ns mỗi tầng có thể cần khoảng 6 ns để một chuyển đổi lan đủ ba tầng.", "Chọn «Chỉ cấp cho flip-flop đầu tiên; các tầng sau được kích bởi đầu ra tầng trước»."],
+    "check": "Nếu nối CLK trực tiếp tới mọi tầng thì không còn đường kích lan qua Q của tầng trước; đó chính là cấu trúc đồng bộ, giúp loại lựa chọn «Cấp trực tiếp cho mọi flip-flop».",
+    "pitfall": "Không tự khẳng định luôn dùng Q thay vì Q đảo; lựa chọn này tùy cạnh kích hoạt và chiều đếm, nhưng vẫn lấy tín hiệu từ tầng trước.",
+    "edits": {}
+  },
+  {
+    "id": "b6-16",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Thanh ghi là nhóm bit nhớ để giữ dữ liệu tạm trong hệ thống số.", "Truyền dữ liệu là đưa các bit đang giữ tới bộ phận khác theo điều khiển.", "Dữ liệu nhị phân là thông tin biểu diễn bằng các bit 0 và 1."],
+    "steps": ["Ví dụ thanh ghi bốn bit nhận mẫu 1101 và giữ mẫu ấy sau lúc nạp.", "Các ngõ Q đưa 1101 tới mạch tính hoặc thanh ghi khác khi hệ thống cần.", "Hai việc chính là giữ và chuyển dữ liệu; không có bước nào bắt buộc phải đổi cơ số hoặc tạo tín hiệu tương tự.", "Chọn «Lưu trữ và truyền dữ liệu nhị phân»."],
+    "check": "Nạp 0010 thay cho 1101 thì cùng thanh ghi giữ mẫu mới; thao tác đổi mẫu không có quy tắc riêng như OR hay đổi thập phân sang nhị phân.",
+    "pitfall": "Thanh ghi có thể tham gia mạch dịch hoặc tính toán, nhưng bản thân tên register chủ yếu chỉ chức năng giữ và chuyển bit.",
+    "edits": {}
+  },
+  {
+    "id": "b6-17",
+    "lesson": "circuits-timing",
+    "prerequisites": ["Setup time là khoảng dữ liệu phải ổn định trước cạnh lấy mẫu.", "Cạnh lấy mẫu là mốc flip-flop nhận dữ liệu mới.", "Nanôgiây, viết ns, là đơn vị thời gian bằng một phần tỉ giây."],
+    "steps": ["Đặt ví dụ cạnh lấy mẫu tại 20 ns và yêu cầu setup bằng 3 ns.", "Lùi từ cạnh về 20−3=17 ns: dữ liệu phải ổn định từ mốc này tới cạnh.", "Yêu cầu nằm phía trước cạnh, không phải thời gian cấp nguồn hay reset.", "Chọn «Khoảng thời gian tối thiểu dữ liệu phải ổn định trước cạnh clock kích hoạt»."],
+    "check": "D đổi lần cuối lúc 16 ns có 4 ns chuẩn bị, đạt setup 3 ns; đổi lúc 19 ns chỉ có 1 ns, không đạt. Phép trừ thời gian xác nhận phía trước cạnh.",
+    "pitfall": "Đừng lấy khoảng giữa hai cạnh làm setup: khoảng ấy là chu kỳ nếu hai cạnh cùng loại liên tiếp.",
+    "edits": {}
+  },
+  {
+    "id": "b6-18",
+    "lesson": "circuits-timing",
+    "prerequisites": ["Hold time là khoảng dữ liệu phải tiếp tục ổn định sau cạnh lấy mẫu.", "Độ rộng mức cao là thời gian clock ở mức 1, khác yêu cầu giữ dữ liệu.", "Setup và hold ghép lại thành cửa sổ ổn định quanh cạnh."],
+    "steps": ["Đặt cạnh lấy mẫu ở 20 ns và yêu cầu hold bằng 2 ns.", "Tiến từ cạnh tới 20+2=22 ns: dữ liệu phải giữ nguyên trong đoạn sau cạnh này.", "Khoảng 20–22 ns áp dụng cho dữ liệu D, không phải thời gian clock cần ở mức 1.", "Chọn «Khoảng thời gian tối thiểu dữ liệu phải tiếp tục ổn định sau cạnh clock kích hoạt»."],
+    "check": "Nếu D đổi lúc 21 ns thì chỉ giữ sau cạnh được 1 ns, thiếu hold 2 ns; đổi lúc 23 ns thì giữ được 3 ns và đạt yêu cầu.",
+    "pitfall": "Hold nằm sau cạnh; không đo ngược về trước như setup và không nhầm với việc tắt mạch.",
+    "edits": {}
+  },
+  {
+    "id": "b6-19",
+    "lesson": "circuits-timing",
+    "prerequisites": ["Mạch tuần tự có trạng thái được giữ bằng phần tử nhớ.", "Đồng bộ nghĩa là việc cập nhật trạng thái được điều phối theo clock chung.", "Đầu ra tổ hợp có thể phản ứng giữa các cạnh dù trạng thái lưu chỉ cập nhật theo cạnh."],
+    "steps": ["Đề hỏi đặc điểm đúng của mạch tuần tự đồng bộ, nên tìm mốc điều khiển trạng thái.", "Một thanh ghi có cạnh nạp ở 10 ns rồi 20 ns giữ dữ liệu giữa hai mốc này.", "Nó dùng phần tử nhớ như flip-flop, nên các ý không bao giờ dùng flip-flop hoặc không thể lưu đều sai.", "Chọn «Sự thay đổi trạng thái thường được điều phối bởi clock»."],
+    "check": "Bộ đếm đồng bộ 00→01→10 theo các cạnh clock là một ví dụ đồng thời có nhớ và cập nhật theo clock, đáp ứng đúng phát biểu 1.",
+    "pitfall": "Đề nói trạng thái, không khẳng định mọi dây đầu ra trong mạch chỉ có thể đổi đúng ở cạnh clock.",
+    "edits": {}
+  },
+  {
+    "id": "b6-20",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["Thanh ghi giữ nhóm bit, bộ đếm giữ số đang đếm, flip-flop giữ một bit.", "MUX chỉ chọn một nguồn dữ liệu hiện tại theo mã chọn.", "Mạch tuần tự cần trạng thái nhớ, còn mạch tổ hợp không có trạng thái này."],
+    "steps": ["Từ KHÔNG yêu cầu tìm mạch không có khả năng lưu trạng thái.", "Thanh ghi giữ 1010, bộ đếm giữ số 3, flip-flop giữ Q=1 đều là ví dụ có nhớ.", "MUX 2:1 chọn S=0 thì Y=D0 hiện tại, không giữ D0 cũ khi dữ liệu đổi.", "Chọn «Multiplexer»."],
+    "check": "Giữ S=0 và đưa D0=0 sau hai lịch sử bất kỳ: MUX đều cho Y=0 khi ổn định, xác nhận không cần thông tin đã lưu.",
+    "pitfall": "Đừng bỏ qua từ KHÔNG rồi chọn flip-flop, vì đó chính là phần tử tuần tự cơ bản.",
+    "edits": {}
+  },
+  {
+    "id": "latch1",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Đếm từ 0 tới 9 bao gồm cả hai đầu nên có 10 trạng thái.", "n flip-flop mã hóa nhị phân thông thường chứa tối đa 2ⁿ trạng thái.", "Số tối thiểu là số bit nhỏ nhất vẫn biểu diễn đủ mọi trạng thái cần dùng."],
+    "steps": ["Đếm số trạng thái cần có: 9−0+1=10.", "Thử 3 flip-flop: 2³=8, chỉ có mã 000 đến 111, thiếu số 8 và 9.", "Thử 4 flip-flop: 2⁴=16, đủ 10 trạng thái và dư 16−10=6 mã.", "Chọn «4», tức bốn flip-flop."],
+    "check": "Viết mã lớn nhất cần dùng: 9=1001₂ có bốn chữ số nhị phân, trực tiếp chứng tỏ ba bit không đủ và bốn bit đủ.",
+    "pitfall": "Không lấy 9 là số bit, cũng không lấy 10 trạng thái thành 10 flip-flop; mã one-hot là một cách mã hóa khác, không phải yêu cầu tối thiểu ở đây.",
+    "edits": {
+      "d": ["Ba bit chỉ có 8 trạng thái; bốn bit có 16 trạng thái, đủ dùng 10 và còn 6 mã dư cần xử lý trong thiết kế.", "Ba bit không biểu diễn được 8 và 9.", "Chín là giá trị lớn nhất cần đếm, không phải số bit tối thiểu.", "Mười là số trạng thái cần dùng, không phải số flip-flop tối thiểu. Mã one-hot có thể dùng 10 flip-flop, mỗi trạng thái ứng với một bit bật.", "Chọn «4» vì 2³=8<10≤16=2⁴. Kết quả này dùng mã nhị phân thông thường, với các giá trị từ 0000 đến 1001."]
+    }
+  },
+  {
+    "id": "latch2",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Modulo 10 nghĩa là bộ đếm dùng chu trình 10 giá trị từ 0 đến 9.", "Đếm xuống giảm một đơn vị và từ 0 quay về giá trị cuối chu trình.", "Mã bốn bit b3b2b1b0 có các trọng số 8,4,2,1 từ trái sang phải."],
+    "steps": ["Đọc mã hiện tại 0000₂=0.", "Đếm xuống một lần cho 0−1=−1; quay vòng modulo 10 được −1+10=9.", "Đổi 9 thành 8+1, nên mã bốn bit là 1001.", "Chọn «1001»."],
+    "check": "Viết đoạn chu trình giảm 2→1→0→9→8: trạng thái sau 0 đúng là 9, còn 1111=15 không thuộc chu trình 0–9.",
+    "pitfall": "Trừ 1 trên bốn bit rồi lấy 1111 là quay vòng modulo 16; đề yêu cầu modulo 10 nên phải về 1001.",
+    "edits": {}
+  },
+  {
+    "id": "latch3",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Modulo 8 có tám trạng thái từ 0 đến 7.", "111₂=4+2+1=7.", "Thanh trạng thái ba bit chỉ giữ ba vị trí, nên không giữ được bit thứ tư khi tràn."],
+    "steps": ["Đổi trạng thái 111₂ thành 7.", "Đếm lên một lần: 7+1=8.", "Lấy modulo 8 được 0; viết bằng đúng ba bit là 000.", "Chọn «000»."],
+    "check": "Cộng trực tiếp nhị phân 111+1=1000; giữ ba bit thấp cho 000, khớp phép quay vòng số học.",
+    "pitfall": "Không chọn 1000 vì bộ đếm chỉ có ba bit trạng thái; bit tràn không tạo thêm flip-flop.",
+    "edits": {}
+  },
+  {
+    "id": "latch4",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Bộ đếm modulo 5 cần năm trạng thái trong chu trình.", "Sức chứa của n bit nhị phân là 2ⁿ trạng thái.", "Trạng thái dư là mã có thể biểu diễn nhưng không được dùng trong chu trình mong muốn."],
+    "steps": ["Hai bit có 2²=4 trạng thái, chưa đủ cho modulo 5.", "Ba bit có 2³=8 trạng thái, là số bit tối thiểu đủ dùng.", "Lấy sức chứa trừ số dùng: 8−5=3 trạng thái dư.", "Chọn «3»."],
+    "check": "Nếu dùng các mã 000,001,010,011,100 cho số 0–4 thì còn đúng 101,110,111, đếm được ba mã chưa dùng.",
+    "pitfall": "Đề hỏi số trạng thái dư, không hỏi số bit; cả hai tình cờ cùng bằng 3 trong bài này nhưng cách tính khác nhau.",
+    "edits": {}
+  },
+  {
+    "id": "latch5",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Thanh ghi ba bit chỉ giữ đúng ba ô bit sau mỗi nhịp.", "Dịch phải đẩy bit cũ sang phải, bỏ bit phải nhất và nạp bit mới ở bên trái.", "Với mẫu q2q1q0 và bit vào x, mẫu kế tiếp là xq2q1."],
+    "steps": ["Nhịp 1 nạp 1: 000→100; nhịp 2 nạp 1: 100→110.", "Nhịp 3 nạp 0: 110→011, giữ đúng ba bit.", "Nhịp 4 nạp 0: 011→001.", "Nhịp 5 nạp 1: 001→100; chọn «100»."],
+    "check": "Sau ít nhất ba nhịp, ba ô giữ ba bit mới nhất theo thứ tự mới nhất đến cũ hơn. Các bit nhịp 5,4,3 là 1,0,0 nên kết quả 100.",
+    "pitfall": "001 mới là kết quả sau bốn nhịp; hãy đánh số đủ năm bit vào, kể cả hai bit 0 liên tiếp.",
+    "edits": {}
+  },
+  {
+    "id": "latch6",
+    "lesson": "circuits-registers-counters",
+    "prerequisites": ["Thanh ghi bốn bit giữ bốn vị trí, bỏ bit phải nhất mỗi lần dịch phải.", "Bit mới đi vào bên trái, nên bit nhận sau sẽ đứng trái bit nhận trước.", "Sau bốn nhịp, thanh ghi bốn bit không còn bit dữ liệu ban đầu nào."],
+    "steps": ["Bắt đầu 1101, nhịp 1 nạp 1: mẫu mới 1110.", "Nhịp 2 nạp 0: 1110→0111.", "Nhịp 3 nạp 1: 0111→1011.", "Nhịp 4 nạp 1: 1011→1101; chọn «1101»."],
+    "check": "Bốn bit vào theo thời gian là 1,0,1,1. Đọc từ mới nhất về cũ nhất cho 1,1,0,1, đúng 1101, không cần dùng mẫu ban đầu.",
+    "pitfall": "Mẫu cuối giống 1101 ban đầu chỉ là trùng hợp; dữ liệu ban đầu đã rời khỏi thanh ghi sau bốn nhịp.",
+    "edits": {}
+  },
+  {
+    "id": "combex1",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["NOT B, viết B′, bằng 1 đúng khi B=0.", "AND chỉ cho 1 khi tất cả điều kiện đầu vào cùng đúng.", "Cho A đi qua nghĩa là đầu ra bằng A, kể cả lúc A=0."],
+    "steps": ["Muốn cho phép khi B=0 thì dùng B′; muốn đồng thời C=1 thì dùng tích B′·C.", "Ghép dữ liệu A với tín hiệu cho phép được Y=A·B′·C.", "Khi B=0,C=1, tích điều khiển là 1 nên Y=A·1=A.", "Khi B=1 hoặc C=0, tích điều khiển là 0 nên Y=0; chọn «A·B′·C»."],
+    "check": "Kiểm đủ tám bộ ABC: chỉ 101 cho Y=1; 000,001,010,011,100,110,111 đều cho 0. Đó cũng là đầu ra của A·B′·C cho tám bộ.",
+    "pitfall": "Dùng OR A+B′+C sẽ tự bật Y khi A=0,B=0,C=1, trong khi yêu cầu phải cho A=0 đi qua thành 0.",
+    "edits": {}
+  },
+  {
+    "id": "combex2",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["B⊕C bằng 1 khi B khác C và bằng 0 khi B=C.", "OR với 0 giữ nguyên bit: A OR 0=A; OR với 1 buộc kết quả bằng 1.", "XNOR bằng 1 khi hai bit giống nhau, ngược với XOR."],
+    "steps": ["Đặt X=B⊕C để nhận biết trường hợp B khác C.", "Nếu B=C thì X=0, yêu cầu Y=A được thực hiện bằng A OR 0.", "Nếu B khác C thì X=1, yêu cầu Y=1 được thực hiện bằng A OR 1.", "Ghép hai trường hợp thành Y=A+(B⊕C); chọn «A+(B⊕C)»."],
+    "check": "Khi A=0, các cặp BC=00,01,10,11 cần đầu ra 0,1,1,0. Khi A=1, cả bốn đầu ra đều là 1. Biểu thức đã chọn khớp đủ tám trường hợp.",
+    "pitfall": "A·(B⊕C) sai ngay tại A=0,B=1,C=0 vì cho 0 trong khi đề bắt buộc 1; XNOR lại đảo điều kiện bằng/khác.",
+    "edits": {}
+  },
+  {
+    "id": "combex3",
+    "lesson": "circuits-combinational",
+    "prerequisites": ["BCD 8421 dùng bốn bit để ghi một chữ số thập phân từ 0 đến 9.", "Bốn vị trí từ trái sang phải có trọng số 8,4,2,1.", "Mã nhị phân của một số và mã BCD của các chữ số số đó có thể khác nhau."],
+    "steps": ["Tính 1010: 1×8+0×4+1×2+0×1=10, lớn hơn chữ số tối đa 9.", "Tính 1001=8+1=9, hợp lệ.", "Tính 0101=4+1=5 và 0000=0, đều hợp lệ.", "Chọn «1010» vì mã này không biểu diễn được một chữ số BCD 8421."],
+    "check": "Các mã BCD một chữ số liên tiếp là 0000 đến 1001. Mã 1010 nằm ngay sau giới hạn; số thập phân 10 phải dùng hai nhóm 0001 0000.",
+    "pitfall": "1010 vẫn là một số nhị phân hợp lệ bằng 10; nó chỉ không hợp lệ khi coi một nhóm bốn bit là một chữ số BCD.",
+    "edits": {}
+  }
+]

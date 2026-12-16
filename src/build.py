@@ -47,6 +47,41 @@ for line in (src/'extra.txt').read_text('utf8').splitlines():
 from radix import generate
 generate(add)
 assert len(set(q['id'] for q in bank))==len(bank)
+assert len(bank)==500, 'Keep the existing 500 question IDs; do not add questions.'
+reviews=[]
+lessons=[]
+for file in sorted(src.glob('review-*.json')):
+    reviews.extend(json.loads(file.read_text('utf8')))
+for file in sorted(src.glob('lessons-*.json')):
+    lessons.extend(json.loads(file.read_text('utf8')))
+assert len(reviews)==500 and len({r['id'] for r in reviews})==500, 'Every question needs one individual review.'
+assert {r['id'] for r in reviews}=={q['id'] for q in bank}
+assert len({l['id'] for l in lessons})==len(lessons)
+lesson_ids={l['id'] for l in lessons}
+for l in lessons:
+    assert l['title'] and l['chapters'] and len(l['basics'])>=2, l['id']
+    assert isinstance(l['formulas'],list) and l['method'] and l['traps'], l['id']
+    assert l['example']['problem'] and len(l['example']['steps'])>=2 and l['example']['answer'], l['id']
+    assert all(f['expression'] and f['meaning'] for f in l['formulas']), l['id']
+by_review={r['id']:r for r in reviews}
+for q in bank:
+    r=by_review[q['id']]
+    assert r['lesson'] in lesson_ids, q['id']
+    assert len(r['prerequisites'])>=2 and len(r['steps'])>=3 and r['check'] and r['pitfall'], q['id']
+    edits=r.get('edits',{})
+    assert set(edits)<=set('t o a e ex d'.split()), q['id']
+    q.update(edits)
+    assert len(q['o'])==len(set(q['o']))==4 and 0<=q['a']<=4 and len(q['d'])==5, q['id']
+    # The correct-choice feedback and short answer share one canonical explanation.
+    q['d'][q['a']]=q['e']
+    if 'e' in edits and 'd' not in edits and q['a']!=4:
+        q['d'][4]='Đề đủ dữ kiện để chọn «'+q['o'][q['a']]+'». '+q['e']
+    assert q['d'][q['a']]==q['e'], ('Correct-answer explanation differs',q['id'])
+    q['lesson']=r['lesson']
+    q['study']={k:r[k] for k in ['prerequisites','steps','check','pitfall']}
+    l=next(l for l in lessons if l['id']==q['lesson'])
+    assert q['c'] in l['chapters'], ('Lesson scope',q['id'])
+(src.parent/'lessons.js').write_text('const lessons='+json.dumps(lessons,ensure_ascii=False,indent=1)+';\n','utf8')
 assert all(re.search(r'\.(docx|pptx|pdf|txt) · ',q['ref']) for q in bank)
 text=json.dumps(bank,ensure_ascii=False,indent=1)
 assert not re.search(r'(?i)@|mssv|họ và tên|lomoarc|student\.|\b[0-9]{8}\b(?![₂₁])(?<![01]{8})',text)

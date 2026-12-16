@@ -1,0 +1,82 @@
+[
+  {
+    "id": "numbers-foundation",
+    "title": "Đọc chữ số, cơ số và giá trị theo vị trí",
+    "chapters": [0, 1],
+    "basics": ["Chữ số là một ký hiệu dùng để ghi số. Giá trị của cả số phụ thuộc cả ký hiệu lẫn vị trí của nó.", "Cơ số là số ký hiệu chữ số được dùng. Hệ 2 dùng 0, 1; hệ 8 dùng 0 đến 7; hệ 10 dùng 0 đến 9; hệ 16 dùng 0 đến 9 và A đến F.", "Trong hệ 16, A, B, C, D, E, F lần lượt là 10, 11, 12, 13, 14, 15. Chữ F là một chữ số, dù viết bằng chữ cái.", "Trọng số là giá trị của một hàng. Từ phải sang trái, hệ 10 có 1, 10, 100; hệ 2 có 1, 2, 4, 8; hệ 8 có 1, 8, 64; hệ 16 có 1, 16, 256.", "Số mũ cho biết số lần nhân cùng một số: 2³ = 2 × 2 × 2 = 8. Mọi cơ số khác 0 đều có lũy thừa mũ 0 bằng 1.", "Số 0 đứng đầu phần nguyên không đổi giá trị: 00101₂ và 101₂ đều bằng 5. Số 0 ở giữa giữ chỗ cho một hàng nên thường không được bỏ."],
+    "formulas": [{"expression": "Giá trị = tổng (chữ số × trọng số của hàng)", "meaning": "Nhân từng chữ số với giá trị hàng của nó rồi cộng; các phép tính thực hiện trong hệ 10."}, {"expression": "Các chữ số hợp lệ trong cơ số b có giá trị từ 0 đến b − 1", "meaning": "Cơ số 8 không có chữ số 8; đủ 8 đơn vị thì chuyển một đơn vị lên hàng kế."}],
+    "example": {"problem": "Vì sao 17₈ bằng 15₁₀?", "steps": ["Chỉ số 8 cho biết đây là hệ bát phân.", "Hai hàng từ trái qua phải có trọng số 8 và 1.", "Tính 1 × 8 = 8; 7 × 1 = 7; 8 + 7 = 15."], "answer": "17₈ = 15₁₀."},
+    "method": ["Xác định cơ số trước khi đọc giá trị.", "Kiểm tra từng chữ số có hợp lệ không.", "Ghi trọng số từ hàng đơn vị bên phải, mỗi bước nhân với cơ số.", "Nhân từng chữ số với đúng trọng số rồi cộng."],
+    "traps": ["Đọc 10 trong mọi hệ là mười: 10₂ = 2, 10₈ = 8 và 10₁₆ = 16.", "Cho rằng cơ số 8 dùng các chữ số từ 0 đến 8; như vậy có tới 9 ký hiệu.", "Bỏ số 0 ở giữa làm các chữ số bên trái chuyển sang hàng khác."]
+  },
+  {
+    "id": "numbers-binary",
+    "title": "Đổi nhị phân bằng trọng số và phép chia có dư",
+    "chapters": [1],
+    "basics": ["Bit là một chữ số nhị phân, chỉ nhận 0 hoặc 1. Trong số không dấu, mọi trọng số đều dương.", "Các trọng số nhị phân từ phải qua trái là 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048.", "Bit 1 nghĩa là lấy trọng số ở hàng đó; bit 0 nghĩa là không lấy nhưng vẫn giữ hàng.", "Chia có dư nghĩa là số bị chia = số chia × thương + dư. Chia cho 2 chỉ có thể dư 0 hoặc 1.", "Khi đổi số nguyên hệ 10 sang hệ 2, số dư đầu tiên là bit cuối cùng; đọc các số dư từ dưới lên."],
+    "formulas": [{"expression": "N = 2 × thương + dư; dư thuộc {0, 1}", "meaning": "Dùng phép chia liên tiếp để tìm từng bit, bắt đầu từ hàng đơn vị."}],
+    "example": {"problem": "Đổi 13₁₀ sang nhị phân.", "steps": ["13 = 2 × 6 + 1: ghi dư 1.", "6 = 2 × 3 + 0: ghi dư 0.", "3 = 2 × 1 + 1; 1 = 2 × 0 + 1: dừng khi thương bằng 0.", "Đọc dư ngược lại: 1101. Kiểm tra 8 + 4 + 1 = 13."], "answer": "13₁₀ = 1101₂."},
+    "method": ["Đổi từ hệ 2 sang hệ 10: đặt trọng số, chỉ cộng những hàng có bit 1.", "Đổi từ hệ 10 sang hệ 2: chia liên tiếp cho 2, ghi rõ thương và dư, đọc dư từ cuối về đầu.", "Có thể tách số thành tổng các lũy thừa của 2: lấy trọng số lớn nhất còn vừa, trừ rồi tiếp tục.", "Kiểm tra bằng cách đổi kết quả về số ban đầu."],
+    "traps": ["Đọc dư từ trên xuống sẽ đảo vị trí bit.", "Đếm số bit 1 thay vì cộng trọng số: 1001 có hai bit 1 nhưng bằng 9.", "Bỏ hàng 0 giữa số: 1001 không thể viết thành 11.", "Thấy bit đầu bằng 1 rồi cho là số âm dù đề yêu cầu không dấu."]
+  },
+  {
+    "id": "numbers-octhex",
+    "title": "Bát phân, thập lục phân và cách nhóm bit",
+    "chapters": [1],
+    "basics": ["Bát phân có cơ số 8 = 2³ nên mỗi chữ số bát phân ứng với đúng 3 bit.", "Thập lục phân, còn gọi là hex, có cơ số 16 = 2⁴ nên mỗi chữ số hex ứng với đúng 4 bit.", "Nhóm bit của số nguyên bắt đầu từ bên phải. Nếu nhóm đầu bên trái thiếu bit, thêm 0 ở bên trái cho đủ.", "Đổi từng chữ số bát phân sang nhị phân phải giữ đủ 3 bit cho mọi nhóm ở giữa. Ví dụ 2 thành 010, 0 thành 000.", "Tiền tố 0x cho biết cách ghi hệ 16: 0xFF là FF₁₆, không phải chữ số 0 nhân với x.", "Đổi số nguyên hệ 10 sang hệ 8 hoặc 16 dùng phép chia liên tiếp cho cơ số đích và đọc số dư ngược lại."],
+    "formulas": [{"expression": "1 chữ số bát phân ↔ 3 bit; 1 chữ số hex ↔ 4 bit", "meaning": "Nhóm bit giúp đổi trực tiếp mà không cần đi qua hệ 10."}, {"expression": "N = b × thương + dư, với 0 ≤ dư < b", "meaning": "Với b bằng 8 hoặc 16, dư là chữ số cuối của số cần tìm; dư 10–15 viết A–F trong hex."}],
+    "example": {"problem": "Đổi 10110₂ sang bát phân và hex.", "steps": ["Nhóm ba bit từ phải: 010 | 110. Nhóm đầu được thêm một số 0 bên trái.", "010 = 2; 110 = 4 + 2 = 6, nên được 26₈.", "Nhóm bốn bit từ phải: 0001 | 0110, đọc thành 16₁₆.", "Kiểm tra: 2 × 8 + 6 = 22; 1 × 16 + 6 = 22."], "answer": "10110₂ = 26₈ = 16₁₆."},
+    "method": ["Đổi nhị phân sang bát phân hoặc hex: nhóm từ phải rồi đổi từng nhóm.", "Đổi chiều ngược: mỗi chữ số thành đủ 3 hoặc 4 bit rồi ghép đúng thứ tự.", "Chỉ bỏ các bit 0 thừa ở đầu toàn bộ kết quả.", "Đổi về hệ 10 bằng trọng số để kiểm tra độc lập."],
+    "traps": ["Nhóm từ trái có thể làm sai hàng đơn vị.", "Viết mỗi chữ số bát phân bằng số bit tùy ý sẽ làm mất ranh giới nhóm.", "Nhầm A = 11; thực ra A = 10 và F = 15.", "Viết số dư 13 thành hai ký tự 13 trong hex; phải viết một ký tự D."]
+  },
+  {
+    "id": "numbers-bcd",
+    "title": "BCD 8421: giữ riêng từng chữ số thập phân",
+    "chapters": [1],
+    "basics": ["BCD 8421 là cách mã hóa từng chữ số thập phân bằng một nhóm 4 bit. Tên 8421 là trọng số trong từng nhóm.", "Trong một nhóm, từ trái qua phải là 8, 4, 2, 1. Ví dụ 0110 = 0 × 8 + 1 × 4 + 1 × 2 + 0 × 1 = 6.", "Chỉ các nhóm 0000 đến 1001 hợp lệ vì chữ số thập phân chỉ có 0 đến 9. Các nhóm 1010 đến 1111 không phải chữ số BCD 8421.", "BCD của 12 là 0001 0010. Nhị phân thuần của 12 là 1100: hai cách mã hóa có ý nghĩa khác nhau.", "BCD đóng gói chứa hai chữ số trong một byte 8 bit. Nếu có bit hoặc nửa byte dành cho dấu, phải trừ phần đó; các bài ở đây đã nói không bit dấu.", "Một chữ số 0 vẫn cần nhóm 0000 để giữ hàng, chẳng hạn 104 viết 0001 0000 0100."],
+    "formulas": [{"expression": "Số bit BCD = 4 × số chữ số thập phân", "meaning": "Áp dụng khi giữ cố định mọi chữ số và không dành thêm chỗ cho dấu."}, {"expression": "Số chữ số BCD đóng gói = 2 × số byte", "meaning": "Mỗi byte chia thành hai nhóm 4 bit, mỗi nhóm là một chữ số. Áp dụng khi mọi nửa byte đều chứa chữ số, không có phần dành cho dấu hoặc đệm."}],
+    "example": {"problem": "Viết 209₁₀ bằng BCD 8421.", "steps": ["Tách 209 thành ba chữ số 2, 0, 9.", "2 = 2 nên viết 0010; 0 viết 0000; 9 = 8 + 1 nên viết 1001.", "Ghép theo thứ tự: 0010 0000 1001.", "Đọc lại từng nhóm được 2, 0, 9; tổng cộng 3 × 4 = 12 bit."], "answer": "0010 0000 1001 (BCD 8421)."},
+    "method": ["Xác định đề yêu cầu BCD, không đổi cả số như nhị phân thuần.", "Tách từng chữ số, đổi mỗi chữ số thành đủ 4 bit.", "Khi giải mã, đọc độc lập từng nhóm rồi ghép chữ số theo hàng thập phân.", "Kiểm tra mọi nhóm đều không vượt 9 và số nhóm bằng số chữ số."],
+    "traps": ["Lấy giá trị nhị phân của toàn bộ chuỗi BCD.", "Bỏ nhóm 0000 của chữ số 0 ở giữa.", "Dùng F = 15 làm chữ số lớn nhất; BCD chỉ đến 9.", "Dùng 10 bit cho ba chữ số BCD vì nhầm với nhị phân thuần."]
+  },
+  {
+    "id": "numbers-complements",
+    "title": "Dấu, bù 1 và bù 2 trên một độ rộng cố định",
+    "chapters": [1],
+    "basics": ["Độ rộng n bit là số vị trí được giữ cố định. Thêm hoặc bỏ bit dấu có thể đổi cách hiểu giá trị.", "MSB là bit đầu bên trái của cách viết thông thường; LSB là bit cuối bên phải. MSB quyết định dấu trong các cách biểu diễn số nguyên có dấu thông dụng.", "Dấu và trị tuyệt đối dùng MSB làm dấu: 0 cho dấu cộng, 1 cho dấu trừ; các bit còn lại ghi độ lớn. Với độ lớn bằng 0, có cả +0 và −0.", "Lấy bù 1 của một chuỗi là đảo từng bit 0 thành 1 và 1 thành 0, giữ nguyên số bit.", "Lấy bù 2 của một chuỗi là đảo tất cả bit rồi cộng 1, chỉ giữ đúng n bit. Đây là phép đổi dấu trong bù 2 khi giá trị đối còn nằm trong miền biểu diễn.", "Trong bù 2, MSB mang trọng số âm. Với 8 bit, các trọng số từ trái qua phải là −128, 64, 32, 16, 8, 4, 2, 1.", "Bù 2 chỉ có một số 0 là toàn bit 0; chuỗi toàn bit 1 là −1."],
+    "formulas": [{"expression": "Giá trị bù 2 n bit có MSB = 1: U − 2ⁿ", "meaning": "U là giá trị khi tạm đọc cả chuỗi như không dấu; trừ 2ⁿ để được giá trị có dấu."}, {"expression": "Miền bù 2 n bit: −2^(n − 1) đến 2^(n − 1) − 1", "meaning": "Dấu ^ chỉ phép lũy thừa; tính n − 1 trước khi nâng 2 lên số mũ đó. 8 bit cho −128 đến +127; miền âm có thêm một giá trị vì 0 nằm bên không âm."}],
+    "example": {"problem": "Biểu diễn −5 bằng bù 2 trên 8 bit.", "steps": ["Viết +5 = 4 + 1 thành 00000101, đủ 8 bit.", "Đảo từng bit được 11111010.", "Cộng 1: 11111010 + 00000001 = 11111011.", "Đọc không dấu: 128 + 64 + 32 + 16 + 8 + 2 + 1 = 251; 251 − 256 = −5."], "answer": "11111011 (bù 2, 8 bit)."},
+    "method": ["Ghi rõ độ rộng và cách biểu diễn trước khi xử lý dấu.", "Tạo số âm bù 2: viết độ lớn đủ n bit, đảo bit rồi cộng 1.", "Đọc số bù 2: nếu MSB bằng 0 thì đọc bình thường; nếu bằng 1 thì dùng trọng số âm hoặc U − 2ⁿ.", "Kiểm tra không nhầm với việc chỉ đổi bit dấu của dấu và trị tuyệt đối."],
+    "traps": ["Chỉ đảo bit rồi kết luận đã có bù 2.", "Đọc 11111111 thành 255 khi đề yêu cầu bù 2.", "Đọc bù 2 như một bit dấu ghép với bảy bit độ lớn.", "Lấy đối của −128 trên 8 bit rồi mong được +128: giá trị đó không biểu diễn được."]
+  },
+  {
+    "id": "numbers-capacity",
+    "title": "Bit, byte, số lượng mã và địa chỉ bắt đầu từ 0",
+    "chapters": [1],
+    "basics": ["Một byte gồm 8 bit. Ký hiệu B thường dùng cho byte, b cho bit; phải đọc rõ đơn vị trong đề.", "Mỗi bit có hai khả năng độc lập. Thêm một bit làm số mẫu có thể có tăng gấp đôi.", "n bit không dấu có 2ⁿ mẫu, đánh số từ 0 đến 2ⁿ − 1. Số lượng mẫu và giá trị lớn nhất khác nhau một đơn vị.", "Địa chỉ là nhãn dùng chọn ô nhớ. 20 bit địa chỉ có thể chọn 2²⁰ ô nếu mỗi mã chọn một ô; chưa biết kích thước ô thì chưa kết luận dung lượng theo byte.", "Nếu ô thứ nhất có địa chỉ 0 thì ô thứ k có địa chỉ k − 1.", "Cần số bit tối thiểu cho 0 đến M thì phải đủ M + 1 mẫu; thử các lũy thừa của 2 đến khi vừa đủ."],
+    "formulas": [{"expression": "Số bit = 8 × số byte", "meaning": "Đổi dung lượng từ byte sang bit."}, {"expression": "Số mẫu = 2ⁿ; số không dấu lớn nhất = 2ⁿ − 1", "meaning": "n là số bit; số 0 cũng chiếm một mẫu."}, {"expression": "2ⁿ ≥ M + 1", "meaning": "Chọn n nguyên nhỏ nhất thỏa điều kiện để chứa mọi số từ 0 đến M."}],
+    "example": {"problem": "Cần tối thiểu bao nhiêu bit không dấu để ghi 0 đến 999?", "steps": ["Có 999 − 0 + 1 = 1000 giá trị.", "9 bit có 2⁹ = 512 mẫu, chỉ đến 511 nên chưa đủ.", "10 bit có 2¹⁰ = 1024 mẫu, đến 1023 nên đủ.", "Vì 9 bit chưa đủ còn 10 bit đủ, tối thiểu là 10 bit."], "answer": "10 bit."},
+    "method": ["Xác định cần đếm mẫu, tìm giá trị lớn nhất hay đổi đơn vị.", "Giữ đơn vị rõ ràng trong mọi phép tính.", "Nếu chỉ số bắt đầu từ 0, trừ 1 khi đổi số thứ tự sang địa chỉ.", "Dùng 4 bit cho mỗi chữ số hex để đối chiếu độ dài."],
+    "traps": ["Trả lời 256 là số lớn nhất của 8 bit không dấu.", "Lấy số byte làm số bit mà quên nhân 8.", "Suy ra 2²⁰ byte chỉ từ 20 bit địa chỉ dù đề chưa cho mỗi ô một byte.", "Đổi ô thứ 256 thành 0x100 dù đánh địa chỉ từ 0."]
+  },
+  {
+    "id": "numbers-codes",
+    "title": "Mã Gray, Excess-3 và ASCII",
+    "chapters": [1],
+    "basics": ["Mã là quy ước gán chuỗi bit cho một đối tượng; muốn giải mã phải biết quy ước.", "Dãy Gray phản xạ chuẩn sắp mã để hai mã liền kề chỉ khác đúng một bit. Thứ tự này khác đếm nhị phân tự nhiên.", "Đảo thứ tự dãy nghĩa là đọc các phần tử từ cuối về đầu; khác với đảo từng bit trong mỗi phần tử.", "Excess-3 mã hóa mỗi chữ số thập phân bằng cách cộng 3 vào chữ số rồi viết tổng bằng 4 bit.", "ASCII gán số cho ký tự. ASCII chuẩn dùng 7 bit, thường lưu mỗi ký tự trong một byte với bit cao bằng 0.", "Chữ hoa và chữ thường có mã khác nhau; H có mã 72₁₀ = 48₁₆, còn h có mã 104₁₀ = 68₁₆."],
+    "formulas": [{"expression": "Mã Excess-3 của d = dạng nhị phân 4 bit của (d + 3)", "meaning": "d là một chữ số từ 0 đến 9; tính d + 3 trước rồi mới đổi tổng sang nhị phân 4 bit. Không áp dụng cộng 3 cho cả số nhiều chữ số."}],
+    "example": {"problem": "Tạo Gray 2 bit từ Gray 1 bit là 0, 1.", "steps": ["Giữ thứ tự 0, 1 và thêm tiền tố 0: được 00, 01.", "Đảo thứ tự dãy cũ thành 1, 0; thêm tiền tố 1: được 11, 10.", "Ghép hai nửa thành 00, 01, 11, 10.", "Các bước 00→01, 01→11, 11→10 đều chỉ đổi một bit."], "answer": "00, 01, 11, 10."},
+    "method": ["Xác định tên mã và đối tượng đang mã hóa.", "Gray phản xạ: nửa đầu thêm 0, nửa sau đảo thứ tự dãy cũ rồi thêm 1.", "Excess-3: cộng 3 trước khi đổi sang 4 bit; giải mã thì đọc nhị phân rồi trừ 3.", "ASCII: tra mã từng ký tự đúng hoa/thường, đổi đúng cơ số rồi giữ nguyên thứ tự và số ký tự."],
+    "traps": ["Đảo bit thay vì đảo thứ tự khi tạo Gray.", "Viết BCD 0110 cho Excess-3 của 6; phải mã hóa 6 + 3 = 9.", "Ghi mã ASCII thập phân rồi gọi đó là hex.", "Bỏ một mã khi một chữ xuất hiện hai lần, như hai chữ L trong HELLO."]
+  },
+  {
+    "id": "numbers-arithmetic",
+    "title": "Cộng nhị phân, nhớ sang hàng và phát hiện tràn",
+    "chapters": [1],
+    "basics": ["Cộng nhị phân giống cộng hàng dọc, căn thẳng hàng đơn vị bên phải.", "Trong một cột nhị phân: 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 10₂ nên viết 0, nhớ 1 sang cột trái.", "Nếu có bit nhớ, 1 + 1 + 1 = 3₁₀ = 11₂: viết 1 và nhớ 1.", "Nếu đề không cố định độ rộng, giữ cả bit nhớ cuối. Nếu chỉ có n bit, bit vượt ra ngoài không nằm trong kết quả lưu.", "Tràn không dấu xảy ra khi kết quả đúng vượt 2ⁿ − 1. Ví dụ 4 bit: 15 + 1 = 16, cần 5 bit.", "Tràn có dấu bù 2 xảy ra khi cộng hai số cùng dấu mà kết quả lưu mang dấu ngược lại. Bit nhớ ra ngoài không tự nó kết luận tràn có dấu.", "Với bù 2, phép trừ A − B có thể làm bằng cộng A với bù 2 của B, nhưng vẫn phải kiểm tra miền giá trị."],
+    "formulas": [{"expression": "Tổng một cột = 2 × bit nhớ + bit kết quả", "meaning": "Tổng 0 hoặc 1 không nhớ; tổng 2 viết 0 nhớ 1; tổng 3 viết 1 nhớ 1."}],
+    "example": {"problem": "Cộng 0111 và 0001 trên 4 bit; phân biệt không dấu và bù 2.", "steps": ["Cột đơn vị: 1 + 1 = 2, viết 0 nhớ 1.", "Hai cột kế: 1 + 0 + 1 = 2, mỗi cột viết 0 nhớ 1.", "Cột trái: 0 + 0 + 1 = 1; kết quả lưu là 1000.", "Không dấu: 7 + 1 = 8, nằm trong 0 đến 15 nên không tràn.", "Bù 2: 7 + 1 = 8 vượt +7; 1000 bị đọc là −8 nên có tràn có dấu."], "answer": "1000; không tràn không dấu, có tràn có dấu."},
+    "method": ["Ghi độ rộng và cách hiểu có dấu hoặc không dấu.", "Căn phải, thêm 0 ở đầu khi cần cho các số không âm.", "Cộng từng cột từ phải sang trái và ghi rõ bit nhớ.", "Nếu không giới hạn độ rộng, viết thêm bit nhớ cuối.", "Đổi các số sang hệ 10 để kiểm tra tổng và miền biểu diễn."],
+    "traps": ["Quên đưa bit nhớ của cột trước vào cột sau.", "Bỏ bit nhớ cuối khi đề hỏi tổng đầy đủ.", "Cho rằng có carry là luôn tràn có dấu.", "Đọc 1101 là 13 trong bài bù 2 4 bit; ở cách hiểu đó nó là −3."]
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "memory-hierarchy-locality",
+    "title": "Từ chỗ cất dữ liệu đến phân cấp bộ nhớ và tính cục bộ",
+    "chapters": [13],
+    "basics": [
+      "Bộ nhớ giữ lệnh và dữ liệu. Bit là một giá trị 0 hoặc 1; một byte gồm 8 bit. Dung lượng nói chứa được bao nhiêu byte, còn độ trễ nói phải chờ bao lâu để một yêu cầu có kết quả.",
+      "Máy thường có thanh ghi → cache → RAM → SSD/HDD theo chiều độ trễ tăng. Thanh ghi nhỏ ngay trong lõi giữ toán hạng. Cache giữ các bản sao khối để lấy nhanh. RAM chứa phần chương trình và dữ liệu đang dùng. SSD/HDD giữ tệp lâu dài.",
+      "Cùng một số byte, công nghệ nhanh thường tốn tiền hơn. Vì thế dùng tầng nhanh nhỏ phía trên tầng chậm lớn để vừa chứa được nhiều, vừa phục vụ nhanh phần hay dùng. Giá trên mỗi bit khác tổng giá của cả thiết bị.",
+      "Cục bộ thời gian nghĩa là một vị trí vừa dùng có khả năng được dùng lại sớm. Đọc biến đếm ở mỗi vòng lặp là ví dụ: địa chỉ không đổi, các lần dùng gần nhau theo thời gian.",
+      "Cục bộ không gian nghĩa là các vị trí gần vị trí vừa dùng có khả năng sắp được dùng. Đọc A[0], A[1], A[2] trong mảng liên tiếp là ví dụ: địa chỉ thay đổi nhưng nằm gần nhau.",
+      "Cache nạp cả block, tức một nhóm byte liền nhau. Một lần nạp có thể phục vụ cả phần tử đang hỏi lẫn các phần tử kế bên; nếu giữ block đủ lâu, nó còn phục vụ việc quay lại cùng dữ liệu."
+    ],
+    "formulas": [
+      {"expression": "độ trễ trung bình = tổng thời gian các lượt / số lượt", "meaning": "Có thể giảm trung bình bằng nhiều lượt nhanh, dù vẫn còn một số lượt chậm."},
+      {"expression": "số phần tử vừa một block = kích thước block / kích thước phần tử", "meaning": "Áp dụng khi chia hết, phần tử liên tiếp và xét một nhóm bắt đầu tại đầu block; lệch đầu block có thể làm một nhóm cắt qua hai block."}
+    ],
+    "example": {
+      "problem": "Mảng bắt đầu đúng đầu block, mỗi phần tử 4 byte, block 16 byte. Đọc A[0], A[1], A[2], A[3], rồi A[0] thể hiện những tính cục bộ nào?",
+      "steps": ["Một block giữ 16/4=4 phần tử nên A[0] đến A[3] cùng thuộc block đầu.", "Chuyển từ A[0] sang A[1], A[2], A[3] dùng địa chỉ lân cận, là cục bộ không gian.", "Quay lại A[0] là dùng lại cùng địa chỉ sau thời gian ngắn, là cục bộ thời gian.", "Nếu block chưa bị thay, một lần nạp đầu có thể phục vụ cả năm lượt này."],
+      "answer": "Duyệt bốn phần tử minh họa cục bộ không gian; quay lại A[0] minh họa cục bộ thời gian."
+    },
+    "method": ["Xác định câu hỏi đang so sánh thời gian, dung lượng hay giá trên mỗi bit.", "Với tính cục bộ, ghi các địa chỉ: cùng địa chỉ lặp lại là thời gian, đổi sang địa chỉ gần là không gian.", "Với phân cấp, đi từ thanh ghi qua cache, RAM rồi thiết bị lưu trữ và xem tầng nào đang phục vụ yêu cầu."],
+    "traps": ["RAM lớn hơn không tự có độ trễ thấp hơn.", "Cache giảm thời gian chờ trung bình, không tự tăng xung nhịp CPU.", "Một đoạn chương trình có thể thể hiện cả hai loại cục bộ, không bắt buộc chỉ có một.", "Phân cấp là mô hình thường gặp; không cần khẳng định mọi thao tác trên mọi thiết bị đều có cùng thứ tự tốc độ."]
+  },
+  {
+    "id": "memory-hit-amat",
+    "title": "Hit, miss và tính thời gian trung bình không đếm thiếu",
+    "chapters": [13],
+    "basics": [
+      "Một dòng cache chứa khối dữ liệu và thông tin đi kèm. Tag là nhãn nhận dạng khối. Bit valid bằng 1 cho biết nội dung dòng được xem là hợp lệ; valid bằng 0 thì không được dùng nội dung đó để trả lời hit.",
+      "Hit là tìm thấy đúng khối hợp lệ trong cache đang xét. Miss là không tìm thấy, phải hỏi tầng dưới. Với cache nhiều tầng, L1 miss có thể chỉ cần hỏi L2; không có nghĩa lập tức đọc HDD.",
+      "Hit rate là số hit chia tổng lượt; miss rate là số miss chia cùng tổng. Mỗi lượt là hit hoặc miss nên hai tỷ lệ cộng thành 1 hay 100%. Khi nhân thời gian, đổi 90% thành 0,9 và 10% thành 0,1.",
+      "Hit time là thời gian tra và phục vụ khi hit. Trong mô hình tra tuần tự đơn giản, lần miss cũng đã tốn thời gian tra này. Miss penalty là phần thời gian thêm sau khi phát hiện miss, không bao gồm phần tra đã trả trước.",
+      "Đề có thể cho tổng thời gian một miss thay vì thời gian thêm. Nếu tổng là T_m thì tính trung bình hai trường hợp; nếu phần thêm là P thì cộng thời gian tra mỗi lượt với tỷ lệ miss nhân P. Đọc chữ thêm giúp tránh nhầm hai đại lượng.",
+      "ns là nano giây: một ns bằng một phần tỷ giây. Độ trễ đo thời gian một yêu cầu; băng thông đo lượng dữ liệu mỗi giây, nên hai đại lượng có đơn vị khác nhau."
+    ],
+    "formulas": [
+      {"expression": "m = 1 − h", "meaning": "h là hit rate và m là miss rate dạng số từ 0 đến 1."},
+      {"expression": "AMAT = H + m×P", "meaning": "H là hit time được trả mỗi lượt; P là miss penalty thêm ngoài H, trong mô hình tuần tự của bài."},
+      {"expression": "T_m = H + P; AMAT = h×H + m×T_m", "meaning": "Dùng khi biết tổng thời gian miss; tương đương công thức trên vì h+m=1."}
+    ],
+    "example": {
+      "problem": "Tra cache 2 ns, hit 90%, mỗi miss chờ thêm 50 ns. Tính thời gian trung bình.",
+      "steps": ["Miss rate=100%−90%=10%=0,1.", "Phần chờ thêm trung bình=0,1×50=5 ns.", "Mỗi lượt đều tốn 2 ns nên AMAT=2+5=7 ns.", "Kiểm riêng 100 lượt: 90×2+10×(2+50)=180+520=700 ns; chia 100 được 7 ns."],
+      "answer": "7 ns; một lần miss riêng lẻ mất 52 ns."
+    },
+    "method": ["Ghi hit rate, miss rate, thời gian tra và đơn vị.", "Khoanh xem thời gian miss là phần thêm hay tổng cả lượt.", "Chọn công thức phù hợp rồi thay các phần trăm bằng số thập phân.", "Kiểm bằng 100 hoặc 1000 lượt giả định có đúng tỷ lệ đề cho và chia tổng thời gian cho số lượt."],
+    "traps": ["Dùng 90 thay cho 0,9 làm sai kết quả gấp 100 lần.", "Chỉ tính m×P sẽ bỏ quên thời gian tra cache.", "Cộng thêm H khi đề đã cho tổng thời gian miss sẽ đếm trùng.", "Tag khớp nhưng valid=0 vẫn là miss; valid=1 mà tag khác cũng là miss."]
+  },
+  {
+    "id": "memory-cache-mapping",
+    "title": "Tự chia địa chỉ thành block, tập, tag và offset",
+    "chapters": [13],
+    "basics": [
+      "Địa chỉ theo byte là số thứ tự của một byte. Nếu block có B byte thì các byte 0 đến B−1 thuộc block 0, B đến 2B−1 thuộc block 1. Chia nguyên địa chỉ cho B cho số block; phần dư là vị trí byte trong block, gọi là offset.",
+      "Một dòng cache chứa một block. Dung lượng dữ liệu C chia B ra số dòng. Trong bài tính thông thường, C là số byte dữ liệu, không cộng tag, valid hay các bit quản lý.",
+      "Cache trực tiếp buộc mỗi block vào đúng một dòng. Với N dòng, lấy số block chia N và dùng số dư làm index; vì vậy block 0 và N tranh cùng dòng 0.",
+      "Cache A-way chia các dòng thành tập, mỗi tập có A dòng. Số tập S=C/(B×A). Một block chỉ vào tập block mod S, nhưng có thể nằm ở một trong A dòng của tập ấy.",
+      "Fully associative có một tập gồm mọi dòng, nên block có thể đặt bất kỳ dòng nào. Khi hết dòng trống, chính sách thay thế quyết định dòng nào bị lấy chỗ; khả năng ánh xạ và quyết định thay thế là hai việc khác nhau.",
+      "Với kích thước là lũy thừa của 2, k bit chọn 2^k vị trí: 8 vị trí cần 3 bit, 16 cần 4 bit. Địa chỉ tách thành tag ở phần cao, index ở giữa và offset ở phần thấp. Tag nhận ra block nào đang nằm tại tập đã chọn."
+    ],
+    "formulas": [
+      {"expression": "b = địa chỉ // B; offset = địa chỉ mod B", "meaning": "Dấu // là chia lấy thương nguyên; mod là số dư; B là số byte mỗi block."},
+      {"expression": "N=C/B; S=N/A; index=b mod S; tag=b // S", "meaning": "N là số dòng, S là số tập, A là số way. Trực tiếp có A=1 nên S=N."},
+      {"expression": "offset_bits=log2(B); index_bits=log2(S); tag_bits=W−index_bits−offset_bits", "meaning": "W là số bit địa chỉ byte; log2 ở đây là số lần nhân 2 để ra B hoặc S, giả sử cả hai là lũy thừa của 2."},
+      {"expression": "địa chỉ = (tag×S + index)×B + offset", "meaning": "Ghép ngược các trường để kiểm phép tách, với các công thức ánh xạ trên."}
+    ],
+    "example": {
+      "problem": "Cache trực tiếp 32 byte dữ liệu, block 8 byte, địa chỉ 32 bit. Tìm độ rộng ba trường và tách địa chỉ 36.",
+      "steps": ["N=32/8=4 dòng, trực tiếp nên S=4.", "B=8=2^3 cho 3 bit offset; S=4=2^2 cho 2 bit index.", "Tag còn 32−3−2=27 bit.", "Với địa chỉ 36, block=36//8=4, offset=36 mod 8=4.", "Index=4 mod 4=0 và tag=4//4=1; ghép ngược (1×4+0)×8+4=36."],
+      "answer": "Tag 27 bit, index 2 bit, offset 3 bit; địa chỉ 36 có tag 1, index 0, offset 4."
+    },
+    "method": ["Đổi KiB thành byte bằng nhân 1024, rồi ghi riêng C, B, A và W.", "Tính số dòng và số tập trước khi tính bit index.", "Tách byte thành block và offset; tách block thành tag và index.", "Đếm bit theo lũy thừa của 2 rồi kiểm tổng các trường bằng W.", "Nhân ngược số tập×way×byte/block để kiểm dung lượng và ghép lại địa chỉ để kiểm giá trị."],
+    "traps": ["4 KiB là 4096 byte, không phải 4000 byte.", "Không lấy địa chỉ byte mod số dòng trước khi chia thành block.", "2-way nghĩa là hai dòng trong một tập, không phải luôn có hai tập.", "Fully associative có 0 bit index vì chỉ có một tập; vẫn còn offset khi block có nhiều byte.", "Đừng lấy log2 dung lượng cache làm số bit index: phải chia kích thước block và số way trước."]
+  },
+  {
+    "id": "memory-cache-traces",
+    "title": "Theo dõi từng lượt đọc và phân biệt các loại miss",
+    "chapters": [13],
+    "basics": [
+      "Vết truy cập là danh sách địa chỉ theo đúng thứ tự thời gian. Phải giữ trạng thái cache sau từng lượt vì một block từng có trong cache có thể đã bị thay trước khi dùng lại.",
+      "Cache rỗng nghĩa là mọi dòng chưa hợp lệ. Trong mô hình đọc của các bài này, khi miss sẽ nạp cả block vào dòng được ánh xạ. Những byte khác trong block cũng sẵn sau lần nạp đó.",
+      "Với cache trực tiếp, mỗi dòng chỉ giữ một block. Nếu block mới cùng index nhưng khác tag, nó thay block đang có; các dòng khác vẫn giữ nguyên nội dung.",
+      "Cold hay compulsory miss là lần đầu tiên tham chiếu một block. Hai block khác nhau lần đầu xuất hiện đều có cold miss riêng, không chỉ lần đầu của toàn dãy.",
+      "Conflict miss là miss lặp lại do các block tranh cùng dòng hoặc cùng tập dù tổng cache đủ sức chứa tập dữ liệu cần thiết. Một cache fully associative cùng dung lượng có thể tránh loại tranh chỗ này.",
+      "Capacity miss là miss do tập dữ liệu cần dùng lại vượt tổng sức chứa, vẫn có thể xảy ra khi cho block đặt ở bất kỳ dòng nào. Page fault thuộc quản lý trang RAM, khác cache miss ở các bài vết đọc này."
+    ],
+    "formulas": [
+      {"expression": "block = địa chỉ // B; dòng = block mod N", "meaning": "B là byte/block, N là số dòng trực tiếp; mỗi lượt cần tìm đúng block ở đúng dòng."},
+      {"expression": "hit_count + miss_count = số lượt đọc", "meaning": "Kiểm đếm đầy đủ, mỗi lượt chỉ được ghi một kết quả H hoặc M."},
+      {"expression": "hit_rate = hit_count / số lượt đọc", "meaning": "Sau khi có vết đúng mới tính tỷ lệ, không đoán từ số địa chỉ trùng nhau."}
+    ],
+    "example": {
+      "problem": "Cache trực tiếp 4 dòng, block 8 byte, rỗng lúc đầu. Đọc 20,16,0,4,52,16,20. Đếm hit.",
+      "steps": ["Đổi địa chỉ thành block 2,2,0,0,6,2,2.", "Lượt 20 nạp block 2 vào dòng 2: M; lượt 16 còn block đó: H.", "Lượt 0 nạp block 0 vào dòng 0: M; lượt 4 cũng thuộc block 0: H.", "Lượt 52 cần block 6 ở dòng 2 nên thay block 2: M.", "Lượt 16 phải nạp lại block 2, thay block 6: M; lượt 20 đọc lại block 2: H.", "Có H ở lượt 2,4,7, tổng 3 hit và 4 miss."],
+      "answer": "3 hit; chuỗi kết quả M,H,M,H,M,M,H."
+    },
+    "method": ["Ghi trạng thái ban đầu và quy tắc nạp của bài.", "Đổi từng địa chỉ ra block, index và khi cần tag.", "Tra trạng thái ngay trước lượt đó: đúng block hợp lệ thì H, còn lại M.", "Sau M cập nhật dòng bị thay, sau H giữ nội dung; luôn xử lý theo thứ tự đề.", "Đếm H và M, rồi kiểm tổng bằng số lượt; phân loại miss theo lần đầu và nguyên nhân thay block."],
+    "traps": ["Địa chỉ 4 và 0 khác nhau nhưng cùng block 0 nếu block có 8 byte.", "Địa chỉ 16 có thể miss khi đọc lại vì 52 đã thay block của nó ở cùng dòng.", "Địa chỉ 4 và 36 lần đầu xuất hiện đều cold; chỉ các lần đẩy nhau sau đó mới minh họa conflict rõ ràng.", "Còn dòng trống không giúp block trực tiếp được chuyển sang dòng bất kỳ."]
+  },
+  {
+    "id": "memory-virtual-translation",
+    "title": "Trang, khung RAM, MMU và TLB từ đầu",
+    "chapters": [14],
+    "basics": [
+      "Một tiến trình là chương trình đang chạy. Địa chỉ ảo là số vị trí chương trình nhìn thấy; địa chỉ vật lý là số vị trí dữ liệu trong RAM. Mỗi tiến trình có thể có ánh xạ riêng nên cùng địa chỉ ảo không bắt buộc cùng dữ liệu.",
+      "Không gian địa chỉ ảo chia thành trang có kích thước xác định. RAM chia thành khung cùng kích thước để chứa trang. Với trang 4 KiB, mỗi trang có 4096 byte và độ dời chạy từ 0 đến 4095.",
+      "Địa chỉ ảo gồm số trang và offset, tức khoảng cách tính bằng byte từ đầu trang. Dịch địa chỉ đổi số trang thành số khung, còn offset giữ nguyên vì trang và khung có cùng kích thước.",
+      "Bảng trang lưu ánh xạ, trạng thái hiện diện và quyền. MMU là Memory Management Unit, phần cứng dùng thông tin đó để dịch địa chỉ và kiểm tra quyền. Hệ điều hành thiết lập và cập nhật các ánh xạ.",
+      "TLB là bộ đệm các bản dịch đã dùng, chứa ánh xạ trang đến khung và thông tin quyền liên quan. Nó chứa cách tìm dữ liệu, không chứa toàn bộ dữ liệu trang. TLB miss thường dẫn tới tra bảng trang và không tự đồng nghĩa page fault.",
+      "Khi truy cập một trang hợp lệ nhưng chưa hiện diện, phần cứng phát sinh page fault để hệ điều hành xử lý. Hệ điều hành có thể cấp khung, nạp nội dung từ tệp hoặc vùng hoán đổi, tạo trang số 0 hay xử lý nguyên nhân phù hợp, rồi cho thử lại nếu hợp lệ.",
+      "Bộ nhớ ảo hỗ trợ không gian địa chỉ, quản lý và bảo vệ bộ nhớ; có thể dùng ổ lưu trữ hỗ trợ các trang chưa ở RAM. RAM vẫn cần cho dữ liệu được truy cập. Truy cập sai quyền hay địa chỉ không hợp lệ có thể không phục hồi được chỉ bằng việc nạp trang."
+    ],
+    "formulas": [
+      {"expression": "số trang = VA // P; offset = VA mod P", "meaning": "VA là địa chỉ ảo theo byte, P là số byte mỗi trang; // lấy thương nguyên, mod lấy số dư."},
+      {"expression": "PA = số khung×P + offset", "meaning": "Sau khi tra ánh xạ hợp lệ, lấy đầu khung cộng độ dời để ra địa chỉ vật lý."},
+      {"expression": "P=4 KiB=4096=2^12 byte → offset 12 bit", "meaning": "12 bit phân biệt đủ 4096 vị trí byte từ 0 đến 4095; không phụ thuộc số khung RAM."}
+    ],
+    "example": {
+      "problem": "Trang 4 KiB, địa chỉ ảo 8205. Bảng trang hiện diện ánh xạ trang 2 vào khung 7 và cho phép đọc. Tìm địa chỉ vật lý.",
+      "steps": ["Đổi P=4×1024=4096 byte.", "8205=2×4096+13 nên số trang là 2 và offset là 13.", "Tra TLB hoặc bảng trang lấy khung 7; đề đã cho hiện diện và có quyền đọc.", "Địa chỉ vật lý=7×4096+13=28672+13=28685.", "Kiểm 28685 mod 4096=13, cùng độ dời với địa chỉ ảo."],
+      "answer": "Địa chỉ vật lý 28685; offset không đổi, chỉ số trang 2 đổi thành số khung 7."
+    },
+    "method": ["Xác định địa chỉ là ảo hay vật lý và kích thước trang tính bằng byte.", "Chia địa chỉ ảo thành số trang và offset bằng chia nguyên, lấy dư.", "Tra bản dịch trong TLB hoặc bảng trang, đồng thời xét hiện diện và quyền.", "Nếu bản dịch dùng được, ghép số khung với offset; nếu trang chưa hiện diện thì cần xử lý page fault.", "Kiểm offset nằm trong 0 đến P−1 và được giữ nguyên khi dịch."],
+    "traps": ["Không nhầm trang ảo với khung vật lý, hoặc trang 4 KiB với một dòng cache nhỏ hơn.", "TLB hit nói bản dịch có sẵn, không nói byte dữ liệu chắc chắn đang trong cache dữ liệu.", "TLB miss có thể giải quyết hoàn toàn bằng bảng trang khi trang đã ở RAM.", "Page fault không phải lúc nào cũng là đọc từ đĩa; lý do và khả năng phục hồi phụ thuộc trạng thái trang, quyền và thao tác.", "Không đổi offset theo số khung; chỉ phần số trang được ánh xạ."]
+  },
+  {
+    "id": "memory-page-replacement",
+    "title": "Thay trang FIFO và LRU bằng hai cách ghi nhớ khác nhau",
+    "chapters": [14],
+    "basics": [
+      "Một khung RAM giữ một trang theo mô hình bài tập. Nếu trang cần đọc đã có thì hit. Nếu chưa có thì phải nạp; còn khung trống thì dùng khung trống, hết khung mới chọn một trang ra làm chỗ.",
+      "FIFO là vào trước ra trước: trang được nạp sớm nhất trong các trang còn ở RAM sẽ ra trước. Ghi một hàng đợi theo thời điểm nạp. Đọc trúng trang đang có không làm nó được nạp lại nên không thay đổi hàng FIFO.",
+      "LRU là ít được dùng gần đây nhất: loại trang có lần dùng cuối xa nhất trong quá khứ. Ghi thứ tự từ lâu dùng nhất đến vừa dùng nhất; một hit cũng chuyển trang đó về cuối thứ tự.",
+      "FIFO nhớ lúc vào, LRU nhớ lúc dùng. Hai thuật toán có thể chọn khác nhau ngay cả khi ba trang đang nằm trong RAM giống hệt nhau. Vì vậy phải ghi quy tắc trước khi bắt đầu vết đọc.",
+      "Trong máy thật, chọn nạn nhân còn liên quan quyền, trang đã sửa và các chính sách khác. Bài ba khung ở đây giả sử mọi trang đều có thể thay và chỉ yêu cầu so sánh quy tắc FIFO hoặc LRU."
+    ],
+    "formulas": [
+      {"expression": "FIFO: chọn trang có thời điểm nạp nhỏ nhất", "meaning": "Chỉ so các trang hiện còn trong khung; hit không đổi thời điểm nạp."},
+      {"expression": "LRU: chọn trang có thời điểm dùng cuối nhỏ nhất", "meaning": "Cả hit và lần vừa nạp do miss đều cập nhật thời điểm sử dụng."},
+      {"expression": "số trang đang ở RAM ≤ số khung", "meaning": "Kiểm sức chứa sau từng lượt; không cần loại trang khi vẫn còn khung trống."}
+    ],
+    "example": {
+      "problem": "Ba khung rỗng, đọc A,B,C,A,D. FIFO và LRU loại trang nào khi gặp D?",
+      "steps": ["Ba lượt đầu nạp A,B,C; khung đã đầy, chưa loại trang nào.", "Với FIFO, lần đọc A thứ hai không đổi hàng A,B,C; D vào thì A ra, còn B,C,D.", "Với LRU, lần đọc A thứ hai đổi thứ tự lâu đến mới từ A,B,C thành B,C,A.", "D vào theo LRU thì B ra, còn A,C,D.", "Kiểm bằng thời điểm: trước D, A dùng ở lượt 4, B ở 2, C ở 3; nhưng thời điểm nạp vẫn là A ở 1, B ở 2, C ở 3."],
+      "answer": "FIFO loại A; LRU loại B. Cả hai có 4 miss và 1 hit trong dãy này."
+    },
+    "method": ["Ghi thuật toán và số khung, đánh số lượt truy cập từ 1.", "Với từng trang, xét có trong khung chưa và còn chỗ trống không.", "Nếu FIFO, cập nhật hàng chỉ khi nạp hoặc loại; nếu LRU, cập nhật thứ tự dùng ở mọi lượt.", "Khi đầy và miss, loại phần tử cũ nhất theo đúng hàng đang theo dõi.", "Kiểm độc lập bằng thời điểm nạp hoặc thời điểm dùng cuối của từng trang trước lần thay."],
+    "traps": ["Đổi hàng FIFO sau hit sẽ vô tình dùng quy tắc giống LRU.", "Trang A vào đầu tiên vẫn có thể mới dùng nhất nếu vừa được đọc lại.", "Không loại D khi D chính là trang đang cần đưa vào.", "Dãy này có ba miss lấp khung rồi một hit rồi một miss thay trang; đừng đếm lần đọc A thứ hai là nạp lại."]
+  },
+  {
+    "id": "memory-io-bandwidth",
+    "title": "Nhập xuất, độ rộng bus và đổi bit sang byte",
+    "chapters": [14],
+    "basics": [
+      "Nhập là đưa thông tin từ bên ngoài vào máy, như báo vị trí chạm. Xuất là đưa kết quả từ máy ra, như hiển thị chữ hoặc phát âm thanh. Chiều được xác định theo thông tin của chức năng đang xét.",
+      "Màn hình cảm ứng kết hợp hai chức năng: phần hiển thị xuất hình ảnh còn phần cảm ứng nhập thao tác. Với các lựa chọn loa chỉ phát, chuột chỉ gửi thao tác và máy in chỉ in, mỗi thiết bị chỉ có chiều đã nêu trong đề.",
+      "Bus dữ liệu là tập các đường truyền dữ liệu. Bus rộng 32 bit có thể mang 32 bit trong một lượt truyền đủ độ rộng. Vì một byte có 8 bit, lượng này bằng 4 byte.",
+      "Độ rộng cho biết lượng dữ liệu mỗi lượt, chưa cho biết mỗi giây có bao nhiêu lượt. Muốn tính băng thông cần tần suất truyền; nếu suy từ đồng hồ còn phải biết có bao nhiêu lượt mỗi chu kỳ.",
+      "Băng thông lý thuyết giả sử mọi lượt đều truyền đủ dữ liệu. Khi thực tế có thời gian đợi, điều khiển hoặc lượt chưa đầy, lượng dữ liệu hữu ích mỗi giây có thể thấp hơn. MB thường dùng 1.000.000 byte, còn MiB là 1.048.576 byte."
+    ],
+    "formulas": [
+      {"expression": "byte/lượt = bit/lượt ÷ 8", "meaning": "Đổi đơn vị lượng dữ liệu bằng quy tắc 1 byte=8 bit."},
+      {"expression": "byte/giây = byte/lượt × lượt/giây", "meaning": "Nhân lượng mỗi lần với số lần trong một giây để được băng thông lý thuyết."},
+      {"expression": "lượt/giây = chu kỳ/giây × lượt/chu kỳ", "meaning": "Chỉ dùng khi đề cho quan hệ giữa lượt truyền và chu kỳ đồng hồ."}
+    ],
+    "example": {
+      "problem": "Bus rộng 32 bit truyền đủ độ rộng. Mỗi lượt được bao nhiêu byte? Nếu có 100 triệu lượt mỗi giây thì băng thông lý thuyết bao nhiêu?",
+      "steps": ["Đổi 32/8=4 byte mỗi lượt.", "100 triệu lượt/giây=100.000.000 lượt/giây.", "Nhân 4×100.000.000=400.000.000 byte/giây.", "Đổi theo MB thập phân: 400.000.000/1.000.000=400 MB/s; kiểm ngược 400.000.000×8=3.200.000.000 bit/giây."],
+      "answer": "4 byte/lượt; với tần suất đã cho là 400 MB/s lý thuyết."
+    },
+    "method": ["Với nhập xuất, vẽ trong đầu chiều thông tin đi vào hay ra máy cho từng chức năng.", "Với bus, ghi rõ bit/lượt hay byte/lượt trước khi tính.", "Chia 8 để đổi bit thành byte, rồi chỉ nhân tần suất nếu đề đã có.", "Kiểm đơn vị cuối: byte/lượt khác byte/giây, MB/s khác MiB/s."],
+    "traps": ["Bus 32 bit không truyền 32 byte trong một lượt.", "Chưa biết lượt mỗi giây thì chỉ kết luận byte mỗi lượt, không tự bịa băng thông.", "Tần số đồng hồ không tự đảm bảo một lượt truyền mỗi chu kỳ.", "Phân loại thiết bị theo chức năng thông tin trong đề; dây nối và tín hiệu giao thức phụ không thay câu trả lời về thao tác người dùng."]
+  }
+]

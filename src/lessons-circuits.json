@@ -1,0 +1,250 @@
+[
+  {
+    "id": "circuits-combinational",
+    "title": "Mạch tổ hợp: từ điều kiện bằng lời đến các bit",
+    "chapters": [5, 6],
+    "basics": [
+      "Bit là một giá trị chỉ nhận 0 hoặc 1. Trong bài mạch số, 0 và 1 thường chỉ hai mức tín hiệu; chúng không phải hai mức điện áp cố định cho mọi loại linh kiện.",
+      "Cổng AND cho 1 khi mọi đầu vào đều là 1; viết A·B. Cổng OR cho 1 khi ít nhất một đầu vào là 1; viết A+B. Dấu + trong biểu thức logic là OR, nên 1+1=1 trong phép OR.",
+      "Cổng NOT đảo 0 thành 1 và 1 thành 0; viết B′. Cổng XOR, viết B⊕C, cho 1 khi hai bit khác nhau. XNOR cho 1 khi hai bit giống nhau.",
+      "Mạch tổ hợp tính đầu ra từ đầu vào hiện tại và không lưu trạng thái. Khi đầu vào đổi, phải chờ một khoảng trễ lan truyền để đầu ra ổn định; không nên hiểu rằng kết quả đổi tức thời.",
+      "Mạch tuần tự có trạng thái được lưu, chẳng hạn bit Q trong flip-flop. Đầu ra có thể chỉ phụ thuộc trạng thái đang lưu, hoặc phụ thuộc thêm đầu vào hiện tại. Có bộ nhớ trạng thái mới là tiêu chí phân biệt chính.",
+      "BCD 8421 dùng bốn bit có trọng số từ trái qua phải là 8, 4, 2, 1 để ghi một chữ số thập phân. Chỉ các mã 0000 đến 1001 hợp lệ cho một chữ số; sáu mã 1010 đến 1111 không dùng. Số 10 viết BCD là 0001 0000 vì có hai chữ số."
+    ],
+    "formulas": [
+      {"expression": "Y=A·B′·C", "meaning": "Cho A đi qua khi B=0 và C=1. Khi điều kiện B′·C bằng 1 thì Y=A; ngoài điều kiện ấy Y=0."},
+      {"expression": "Y=A+(B⊕C)", "meaning": "Nếu B=C thì XOR bằng 0 và Y=A. Nếu B khác C thì XOR bằng 1 và OR buộc Y=1."},
+      {"expression": "Giá trị b3b2b1b0 = 8b3 + 4b2 + 2b1 + b0", "meaning": "Đây là phép cộng số học để đọc giá trị bốn bit. Một nhóm BCD 8421 chỉ hợp lệ khi giá trị này từ 0 đến 9."}
+    ],
+    "example": {
+      "problem": "Một mạch cho A đi qua khi B=0, C=1; các lúc khác Y=0. Viết biểu thức và tính Y tại ABC=101, 111, 001.",
+      "steps": [
+        "Điều kiện B=0 được nhận biết bằng B′; điều kiện C=1 được nhận biết bằng C.",
+        "Hai điều kiện phải cùng đúng nên tín hiệu cho phép là B′·C; ghép với A được Y=A·B′·C.",
+        "Với 101: Y=1·1·1=1. Với 111: Y=1·0·1=0.",
+        "Với 001: Y=0·1·1=0; được cho qua không có nghĩa là bắt buộc đầu ra bằng 1."
+      ],
+      "answer": "Y=A·B′·C; ba đầu ra lần lượt là 1, 0, 0."
+    },
+    "method": [
+      "Ghi rõ đâu là dữ liệu cần truyền và đâu là điều kiện điều khiển.",
+      "Đổi yêu cầu bằng 0 thành tín hiệu đảo, yêu cầu đồng thời thành AND, yêu cầu ít nhất một thành OR; dùng XOR cho hai bit khác nhau.",
+      "Thử riêng trường hợp điều kiện đúng, điều kiện sai và dữ liệu bằng 0.",
+      "Khi phân loại mạch, hỏi nó có phải nhớ kết quả trước đó không; tránh dùng sự có mặt của clock làm tiêu chí duy nhất."
+    ],
+    "traps": [
+      "OR không phải phép cộng số học: 1 OR 1=1 nhưng 1 cộng 1 cho kết quả nhị phân 10.",
+      "Mạch không có nhớ vẫn có trễ; trễ lan truyền không biến cổng logic thành phần tử lưu trạng thái.",
+      "1010 là số nhị phân hợp lệ bằng 10 nhưng không phải mã hợp lệ của một chữ số BCD.",
+      "Từ 'cho A đi qua' nghĩa là sao chép cả A=0 lẫn A=1, không phải luôn tạo 1."
+    ]
+  },
+  {
+    "id": "circuits-adders",
+    "title": "Bộ cộng: tách bit tổng và bit nhớ",
+    "chapters": [5],
+    "basics": [
+      "Cộng nhị phân dùng hai chữ số 0, 1. Khi cộng được hai đơn vị thì viết 10₂: 0 ở cột đang cộng và 1 chuyển sang cột bên trái.",
+      "Sum, ký hiệu S, là bit kết quả ở cột hiện tại. Carry-out, ký hiệu Cout, là bit nhớ chuyển sang cột tiếp theo; cặp kết quả được viết theo thứ tự Cout rồi S.",
+      "Half Adder, bộ cộng bán phần, nhận đúng hai bit dữ liệu A và B. Nó tạo S và Cout, không có chân nhận bit nhớ từ cột trước.",
+      "Full Adder, bộ cộng toàn phần, nhận ba bit A, B và Cin. Cin là bit nhớ đến từ cột thấp hơn; Cout là bit nhớ đi đến cột cao hơn. Cin là đầu vào hiện tại, không phải bộ nhớ nằm trong bộ cộng.",
+      "Cả Half Adder và Full Adder là mạch tổ hợp: khi các đầu vào đã ổn định, đầu ra chỉ do những bit đầu vào đó quyết định, không cần đợi cạnh clock."
+    ],
+    "formulas": [
+      {"expression": "Half Adder: S=A⊕B; Cout=A·B", "meaning": "S bằng 1 nếu hai bit khác nhau; Cout chỉ bằng 1 nếu cả hai bit là 1."},
+      {"expression": "Full Adder: S=A⊕B⊕Cin", "meaning": "Bit tổng bằng 1 khi số bit 1 trong ba đầu vào là lẻ, tức một hoặc ba bit 1."},
+      {"expression": "Full Adder: Cout=A·B + A·Cin + B·Cin", "meaning": "Các dấu + ở đây là OR. Có bit nhớ khi ít nhất hai trong ba đầu vào bằng 1."},
+      {"expression": "A+B+Cin = 2×Cout+S", "meaning": "Hai vế dùng phép cộng số học. Với Half Adder bỏ Cin. Đẳng thức giúp kiểm tra kết quả bằng giá trị số, độc lập với cách ghép cổng."}
+    ],
+    "example": {
+      "problem": "Full Adder nhận A=1, B=0, Cin=1. Tìm S và Cout.",
+      "steps": [
+        "Cộng ba giá trị đầu vào theo số học: 1+0+1=2.",
+        "Đổi 2 sang nhị phân: 2=10₂, nên bit thấp S=0 và bit cao Cout=1.",
+        "Kiểm bằng cổng: S=1⊕0⊕1=0; Cout=(1·0) OR (1·1) OR (0·1)=1.",
+        "Đọc lại giá trị đầu ra: 2×1+0=2, đúng bằng tổng đầu vào."
+      ],
+      "answer": "S=0, Cout=1."
+    },
+    "method": [
+      "Đếm số đầu vào dữ liệu: A, B là Half Adder; thêm Cin là Full Adder.",
+      "Cộng các bit bằng số học để được giá trị từ 0 đến 2, hoặc từ 0 đến 3 nếu có Cin.",
+      "Viết kết quả bằng hai bit Cout S và tách đúng vị trí.",
+      "Kiểm lại bằng XOR cho S và điều kiện ít nhất hai bit 1 cho Cout."
+    ],
+    "traps": [
+      "Tên Carry không có nghĩa bộ cộng tự lưu bit ấy qua thời gian; nó chỉ là tín hiệu mang sang cột kế tiếp.",
+      "Đừng đọc cặp Sum=0, Carry=1 thành 01₂; thứ tự theo trọng số phải là Carry rồi Sum: 10₂.",
+      "OR không tạo được Sum của Half Adder vì A=B=1 phải có S=0.",
+      "Full Adder có ba đầu vào dữ liệu nhưng vẫn chỉ có hai đầu ra kết quả S và Cout."
+    ]
+  },
+  {
+    "id": "circuits-routing",
+    "title": "MUX, DEMUX, decoder và encoder: lần theo đường tín hiệu",
+    "chapters": [5],
+    "basics": [
+      "MUX là bộ dồn kênh: nhiều đường dữ liệu đi vào, một đường dữ liệu đi ra. Các bit chọn chỉ định nguồn nào được nối đến đầu ra; MUX không cộng các nguồn.",
+      "MUX 4:1 có bốn đầu vào D0, D1, D2, D3 và một đầu ra Y. Hai bit chọn S1S0 có bốn mã 00, 01, 10, 11 để chọn lần lượt D0, D1, D2, D3. Không tính đường chọn là đường dữ liệu.",
+      "DEMUX là bộ phân kênh: một đường dữ liệu đi vào và nhiều đường dữ liệu đi ra. Các bit chọn chỉ định đích nhận dữ liệu. Trong mô hình đầu ra tích cực mức 1, các đầu ra không được chọn bằng 0.",
+      "Decoder là bộ giải mã: một mã nhị phân đầu vào chọn đường đầu ra tương ứng. Decoder đầy đủ n-to-2ⁿ có n bit mã vào và 2ⁿ đường ra; khi được cho phép hoạt động, chỉ một đường được kích hoạt cho mỗi mã. Kích hoạt có thể là mức 1 hoặc mức 0 tùy linh kiện.",
+      "Encoder nhị phân thông thường làm chiều ngược lại: với đúng một đường vào được kích hoạt, đầu ra là mã chỉ số của đường đó. Encoder 8:3 biến lựa chọn một trong tám đường thành ba bit. Nếu nhiều đầu vào cùng bật thì cần quy tắc ưu tiên hoặc phải coi dữ liệu không hợp lệ.",
+      "Ví dụ encoder 8:3 quy ước đánh số D0 đến D7: chỉ D5 bật thì mã ra là 101. Decoder 3:8 nhận 101 thì chọn Y5. Đây là mã của đường dây, không phải phép cộng hay sao chép nguyên một nguồn dữ liệu."
+    ],
+    "formulas": [
+      {"expression": "k bit chọn phân biệt 2ᵏ nguồn hoặc đích", "meaning": "Mỗi bit có hai khả năng. Hai bit cho 2×2=4 mã; ba bit cho 8 mã. MUX đủ 2ᵏ nguồn cần k bit chọn."},
+      {"expression": "MUX 4:1: Y=S1′·S0′·D0 + S1′·S0·D1 + S1·S0′·D2 + S1·S0·D3", "meaning": "Dấu + là OR. Mỗi mã chọn làm đúng một tích điều khiển bằng 1, nên chỉ dữ liệu của nguồn đó đi ra."},
+      {"expression": "DEMUX 1:4: Y0=D·S1′·S0′; Y1=D·S1′·S0; Y2=D·S1·S0′; Y3=D·S1·S0", "meaning": "Mô hình đầu ra tích cực mức 1: dữ liệu D đến đúng đích được chọn; ba đích còn lại bằng 0."},
+      {"expression": "Decoder 2:4: Y0=A′·B′; Y1=A′·B; Y2=A·B′; Y3=A·B", "meaning": "Giả sử decoder được cho phép, đầu ra tích cực mức 1, A là bit cao. Mã AB=10 kích hoạt Y2."}
+    ],
+    "example": {
+      "problem": "MUX 4:1 có D0=0, D1=1, D2=0, D3=1 và S1S0=10. Tìm Y. Nếu dùng cùng mã chọn cho DEMUX 1:4 có D=1 thì đầu ra nào nhận 1?",
+      "steps": [
+        "Đọc mã chọn 10₂=2, nên MUX chọn đầu vào D2.",
+        "D2=0 nên Y=0; không cộng bốn đầu vào lại.",
+        "DEMUX dùng mã 10 để chọn đích Y2, nên Y2=D=1.",
+        "Với DEMUX đầu ra tích cực mức 1, Y0=Y1=Y3=0."
+      ],
+      "answer": "MUX cho Y=0; DEMUX cho Y2=1 và ba đầu ra khác bằng 0."
+    },
+    "method": [
+      "Vẽ số đường dữ liệu vào và ra: nhiều về một là MUX; một đến nhiều là DEMUX.",
+      "Nếu đề nói mã chọn một dây thì xét decoder; nếu một dây bật được đổi thành mã thì xét encoder.",
+      "Liệt kê mã chọn từ toàn 0 đến toàn 1 để đếm số đường, thay vì cộng số bit chọn với số đường dữ liệu.",
+      "Nêu quy ước đánh số dây, mức kích hoạt và điều kiện cho phép trước khi tính một đầu ra cụ thể."
+    ],
+    "traps": [
+      "Chữ 4:1 của MUX đếm đường dữ liệu, không tính hai đường chọn hay chân cho phép riêng nếu linh kiện có chân ấy.",
+      "Decoder nhận mã; DEMUX còn có dữ liệu cần chuyển. Khi D=0, DEMUX tích cực mức 1 cho tất cả đầu ra bằng 0 dù vẫn có một đích được chọn.",
+      "Encoder thường không tự giải quyết nhiều đầu vào cùng bật; encoder ưu tiên là một loại có thêm quy tắc chọn.",
+      "2ⁿ nghĩa là 2 nhân với chính nó n lần, không phải 2×n; với n=3 thì 2³=8."
+    ]
+  },
+  {
+    "id": "circuits-flipflops",
+    "title": "Flip-flop và trạng thái: giữ, nạp, đặt, xóa, đảo",
+    "chapters": [6],
+    "basics": [
+      "Trạng thái là thông tin mạch đang nhớ. Một flip-flop lưu một bit với hai trạng thái ổn định Q=0 và Q=1. Q là bit đang lưu; Q⁺ là bit sau lần cập nhật tiếp theo.",
+      "Clock là tín hiệu thời gian lặp giữa mức 0 và 1. Cạnh lên là lần đổi 0 sang 1; cạnh xuống là lần đổi 1 sang 0. Flip-flop kích cạnh chỉ lấy mẫu tại loại cạnh được thiết kế, không lấy mẫu liên tục trong suốt mức cao.",
+      "D flip-flop nạp giá trị D ở cạnh clock kích hoạt: D=0 thì lưu 0, D=1 thì lưu 1. Giữa hai cạnh kích hoạt, nó giữ bit đã nạp dù D có thể thay đổi.",
+      "JK flip-flop có hai đầu vào J, K: 00 giữ Q, 01 xóa về 0, 10 đặt lên 1, 11 đảo Q. Đảo nghĩa là từ 0 sang 1 hoặc từ 1 sang 0, không phải luôn đặt lên 1.",
+      "T flip-flop có đầu vào T điều khiển việc đảo: T=0 giữ Q, T=1 đảo Q tại cạnh kích hoạt. T là lệnh điều khiển, không phải bit dữ liệu được chép như D.",
+      "Các quy tắc D, JK, T ở đây giả sử đầu vào đáp ứng setup/hold và không có tín hiệu đặt/xóa bất đồng bộ đang tác động. Chân bất đồng bộ, nếu có và được kích hoạt, có thể đổi Q ngoài cạnh clock.",
+      "Trong mạch tuần tự kiểu Moore, đầu ra chỉ do trạng thái lưu quyết định. Kiểu Mealy cho đầu ra phụ thuộc thêm đầu vào hiện tại. Cả hai đều có trạng thái; không cần mọi đầu ra đều phụ thuộc trực tiếp vào đầu vào."
+    ],
+    "formulas": [
+      {"expression": "D flip-flop: Q⁺=D", "meaning": "Tại cạnh kích hoạt, bit kế tiếp bằng dữ liệu D đã ổn định quanh cạnh."},
+      {"expression": "JK flip-flop: Q⁺=J·Q′ + K′·Q", "meaning": "Dấu + là OR. Thay J,K bằng 00,01,10,11 thu được lần lượt giữ, xóa, đặt, đảo."},
+      {"expression": "T flip-flop: Q⁺=Q⊕T", "meaning": "XOR với 0 giữ bit; XOR với 1 đảo bit."},
+      {"expression": "n flip-flop lưu n bit và biểu diễn tối đa 2ⁿ mẫu trạng thái", "meaning": "Mỗi phần tử lưu một bit, còn số cách kết hợp các bit là lũy thừa của 2. Không nhầm số bit với số trạng thái."}
+    ],
+    "example": {
+      "problem": "Một JK flip-flop bắt đầu Q=0. Ba cạnh kích hoạt liên tiếp có JK lần lượt là 11, 00, 01. Tìm Q sau từng cạnh.",
+      "steps": [
+        "Cạnh thứ nhất: JK=11 là đảo, nên Q từ 0 thành 1.",
+        "Cạnh thứ hai: JK=00 là giữ, nên Q vẫn bằng 1.",
+        "Cạnh thứ ba: JK=01 là xóa, nên Q thành 0.",
+        "Kiểm bằng công thức ở cạnh cuối: J=0, K=1, Q cũ=1 cho Q⁺=0·0+0·1=0."
+      ],
+      "answer": "Q sau ba cạnh lần lượt là 1, 1, 0."
+    },
+    "method": [
+      "Ghi Q ban đầu và nhận diện loại phần tử D, JK hay T từ các chân điều khiển.",
+      "Tại mỗi cạnh kích hoạt, dùng đầu vào và Q trước cạnh để tính Q⁺.",
+      "Dùng Q⁺ vừa tính làm Q cũ cho cạnh kế tiếp; không cập nhật hai lần trong một cạnh.",
+      "Nếu chưa biết Q ban đầu, kết luận chế độ giữ hoặc đảo thay vì tự đoán giá trị cuối là 0 hay 1."
+    ],
+    "traps": [
+      "JK=11 là chế độ đảo hợp lệ của JK; không áp dụng máy móc trường hợp cấm của SR latch cho JK.",
+      "Một flip-flop có hai đầu ra Q và Q đảo vẫn chỉ lưu một bit vì hai đầu ra không độc lập.",
+      "T=0 không đồng nghĩa Q=0; nếu Q đang là 1 thì nó giữ 1.",
+      "Chân clock điều khiển thời điểm nạp, không phải nguồn cấp điện cho mạch."
+    ]
+  },
+  {
+    "id": "circuits-timing",
+    "title": "Thời gian: cạnh clock, setup và hold",
+    "chapters": [6],
+    "basics": [
+      "Mạch tuần tự đồng bộ dùng clock chung làm mốc cập nhật trạng thái. Cùng nhận một cạnh không có nghĩa mọi đầu ra đổi chính xác cùng một thời điểm: mỗi phần tử có độ trễ thực tế.",
+      "Chu kỳ clock T là khoảng từ một cạnh lên tới cạnh lên kế tiếp, hoặc từ một cạnh xuống tới cạnh xuống kế tiếp. Độ rộng mức cao chỉ là phần thời gian clock nằm ở 1 trong một chu kỳ.",
+      "Setup time là thời gian tối thiểu dữ liệu phải ổn định trước cạnh lấy mẫu. Nếu cạnh ở 20 ns và setup là 3 ns thì dữ liệu phải ổn định muộn nhất từ 17 ns.",
+      "Hold time là thời gian tối thiểu dữ liệu phải tiếp tục ổn định sau cạnh lấy mẫu. Nếu cạnh ở 20 ns và hold là 2 ns thì dữ liệu phải giữ qua 22 ns.",
+      "Trễ clock-to-Q là thời gian từ cạnh clock đến khi đầu ra Q cập nhật theo đặc tính linh kiện. Nó khác setup và hold, vốn ràng buộc dữ liệu ở đầu vào.",
+      "Vi phạm setup hoặc hold có thể làm kết quả lấy mẫu không tin cậy, kể cả rơi vào trạng thái siêu ổn định một thời gian. Khi đó không thể khẳng định luôn nhận bit cũ hay luôn nhận bit mới."
+    ],
+    "formulas": [
+      {"expression": "Cửa sổ giữ dữ liệu: từ t_cạnh−t_setup đến t_cạnh+t_hold", "meaning": "Dữ liệu phải không đổi trong cả khoảng quanh cạnh. Các ví dụ dùng setup và hold dương để thấy rõ phần trước và phần sau."},
+      {"expression": "f=1/T", "meaning": "T tính bằng giây thì tần số f tính bằng hertz. Ví dụ T=10 ns=10⁻⁸ s cho f=100 MHz."},
+      {"expression": "T ≥ t_clock-to-Q,max + t_logic,max + t_setup", "meaning": "Điều kiện setup đơn giản cho đường truyền giữa hai flip-flop dùng cùng clock, bỏ qua lệch clock và độ bất định. Cần đủ thời gian cho Q phát dữ liệu, logic tính và đầu nhận chuẩn bị lấy mẫu."},
+      {"expression": "t_clock-to-Q,min + t_logic,min ≥ t_hold", "meaning": "Điều kiện hold đơn giản khi bỏ qua lệch clock. Dữ liệu mới không được đến đầu nhận quá sớm; chỉ tăng chu kỳ clock không tự sửa được lỗi hold."}
+    ],
+    "example": {
+      "problem": "D flip-flop có cạnh lên tại 20 ns, setup=3 ns, hold=2 ns. D=1 ổn định từ 16 ns đến 23 ns. Có đáp ứng hai điều kiện không?",
+      "steps": [
+        "Tính mốc trước cạnh: 20−3=17 ns.",
+        "Tính mốc sau cạnh: 20+2=22 ns.",
+        "Khoảng D ổn định 16–23 ns bao trùm toàn bộ khoảng yêu cầu 17–22 ns.",
+        "Dữ liệu được lấy mẫu là 1; Q cập nhật thành 1 sau trễ clock-to-Q, giả sử không có điều khiển bất đồng bộ tác động."
+      ],
+      "answer": "Đáp ứng cả setup lẫn hold; giá trị được nạp là 1."
+    },
+    "method": [
+      "Đánh dấu đúng loại cạnh kích hoạt trên trục thời gian.",
+      "Lùi t_setup về bên trái và tiến t_hold về bên phải để vẽ cửa sổ cần giữ dữ liệu.",
+      "Kiểm tra mọi lần đổi của D có nằm trong cửa sổ ấy không.",
+      "Phân biệt điều kiện ở D với độ trễ quan sát tại Q; không kết luận Q đổi ngay ở đúng cạnh."
+    ],
+    "traps": [
+      "Setup ở trước cạnh; hold ở sau cạnh. Đảo hai phía sẽ giải sai dù tính cộng trừ đúng.",
+      "Hold không phải độ rộng mức cao của clock và cũng không phải thời gian tắt nguồn.",
+      "Cạnh lên 0→1 là một mốc; mức cao kéo dài không phải vô số lần lấy mẫu của flip-flop kích cạnh.",
+      "Mạch đồng bộ vẫn có độ trễ và có thể có đầu ra tổ hợp đổi giữa các cạnh; clock chủ yếu điều phối việc cập nhật trạng thái."
+    ]
+  },
+  {
+    "id": "circuits-registers-counters",
+    "title": "Thanh ghi dịch và bộ đếm: theo dõi từng nhịp",
+    "chapters": [6],
+    "basics": [
+      "Thanh ghi n bit thường ghép n flip-flop để giữ một nhóm n bit. Ví dụ thanh ghi bốn bit giữ 1101; nó có thể truyền nhóm bit này sang phần khác của hệ thống khi có điều khiển thích hợp.",
+      "Thanh ghi dịch phải nhận một bit mới ở bên trái, đẩy mỗi bit cũ sang ô bên phải và bỏ bit ngoài cùng bên phải. Với ba bit q2q1q0 và bit mới x, trạng thái kế là xq2q1. Mỗi cạnh kích hoạt thực hiện đúng một lần dịch.",
+      "Bộ đếm là mạch nhớ số lần xảy ra xung hoặc sự kiện bằng cách chuyển qua một dãy trạng thái. Bộ đếm lên nhị phân thường đi 0,1,2,...; bộ đếm xuống đi theo chiều ngược lại.",
+      "Modulo M nghĩa là chu trình có M trạng thái. Bộ đếm lên modulo 8 từ 7 quay về 0; bộ đếm xuống modulo 10 từ 0 quay về 9. Số M là số trạng thái, không phải giá trị lớn nhất nếu đếm từ 0.",
+      "n bit biểu diễn được 2ⁿ trạng thái. Muốn mã nhị phân thông thường cho M trạng thái thì chọn số bit nhỏ nhất có 2ⁿ≥M. Nếu M không là lũy thừa của 2, các mã dư cần được xử lý trong thiết kế để bộ đếm hoạt động đúng.",
+      "Bộ đếm đồng bộ đưa cùng clock đến mọi flip-flop và dùng logic điều khiển bit nào cần đổi. Bộ đếm ripple chỉ nhận clock ngoài tại tầng đầu; đầu ra một tầng kích clock tầng sau nên các thay đổi lan qua từng tầng.",
+      "Trong bộ đếm ripple, đầu ra có thể tạm đi qua mã trung gian trong lúc các tầng chưa cập nhật hết. Chỉ đọc kết quả sau khi mạch ổn định; không mặc định mọi bit đổi cùng lúc."
+    ],
+    "formulas": [
+      {"expression": "Số trạng thái khả dụng = 2ⁿ; số trạng thái dư = 2ⁿ−M", "meaning": "n là số flip-flop mã hóa nhị phân, M là số trạng thái thật sự dùng. Ví dụ M=5 cần n=3 và dư 8−5=3 mã."},
+      {"expression": "Đếm lên: q⁺=(q+1) mod M; đếm xuống: q⁺=(q−1) mod M", "meaning": "Lấy phần dư không âm từ 0 đến M−1. Với M=10, q=0 đếm xuống cho q⁺=9."},
+      {"expression": "Dịch phải n bit: q⁺=x×2ⁿ⁻¹ + ⌊q/2⌋", "meaning": "q là giá trị không dấu đang lưu, x là bit mới. Chia nguyên cho 2 đẩy bit cũ sang phải; x chiếm vị trí trái nhất."},
+      {"expression": "Đếm lên nhị phân đồng bộ bằng T: T0=1, T1=Q0, T2=Q1·Q0", "meaning": "Ví dụ ba bit: bit thấp đảo mỗi cạnh; bit thứ hai đảo khi bit thấp cũ là 1; bit thứ ba đảo khi hai bit thấp cũ đều là 1. Mọi T được xét từ trạng thái trước cùng cạnh."}
+    ],
+    "example": {
+      "problem": "Thanh ghi ba bit ban đầu 000, dịch phải với các bit mới lần lượt 1,1,0,0,1. Tìm trạng thái cuối.",
+      "steps": [
+        "Nhịp 1 nhận 1: 000→100. Nhịp 2 nhận 1: 100→110.",
+        "Nhịp 3 nhận 0: 110→011; bit 0 cũ bên phải bị bỏ.",
+        "Nhịp 4 nhận 0: 011→001. Nhịp 5 nhận 1: 001→100.",
+        "Kiểm riêng bằng ba bit mới nhất: bit nhịp 5, 4, 3 lần lượt là 1,0,0, nên trạng thái cuối phải là 100."
+      ],
+      "answer": "100."
+    },
+    "method": [
+      "Ghi số bit cố định, chiều dịch hoặc chiều đếm và trạng thái ban đầu.",
+      "Với thanh ghi dịch, ghi một trạng thái cho mỗi bit vào; đặt bit mới đúng bên được mô tả và bỏ bit ra ngoài.",
+      "Với bộ đếm, đổi mã hiện tại thành số, cộng hoặc trừ 1 rồi quay vòng theo đúng modulo của đề.",
+      "Khi tìm số flip-flop tối thiểu, thử các sức chứa 2,4,8,16,... đến khi đủ; lấy sức chứa trừ số trạng thái dùng để tìm phần dư.",
+      "Kiểm kết quả bằng cách khác: dùng thứ tự các bit mới nhất cho bài dịch và liệt kê mã đầu/cuối chu trình cho bài đếm."
+    ],
+    "traps": [
+      "Đếm 0 đến 9 có 10 trạng thái, cần bốn bit vì ba bit chỉ chứa được tám trạng thái.",
+      "Đếm xuống modulo 10 từ 0000 phải về 1001; 1111 là kết quả quay vòng của modulo 16.",
+      "Dịch phải không có nghĩa bit mới đi vào bên phải: trong các bài này bit mới đi vào bên trái.",
+      "Sau n lần dịch, mọi bit ban đầu của thanh ghi n bit đã rời đi; mẫu cuối có thể tình cờ bằng mẫu đầu.",
+      "Không dùng số bit của mã one-hot cho câu hỏi mã nhị phân thông thường: một trạng thái một bit là cách mã hóa khác."
+    ]
+  }
+]

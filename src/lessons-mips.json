@@ -1,0 +1,167 @@
+[
+  {
+    "id": "mips-mux",
+    "title": "Encoder, decoder, MUX và DEMUX: đọc đúng chiều tín hiệu",
+    "chapters": [9],
+    "basics": [
+      "Một bit nhận giá trị 0 hoặc 1. Hai bit có bốn mã 00, 01, 10, 11; ba bit có tám mã từ 000 đến 111. Chỉ số đường dây thường bắt đầu từ 0.",
+      "Encoder chuẩn nhận nhiều đường vào nhưng giả sử đúng một đường đang tích cực. Nó xuất mã nhị phân của số thứ tự đường đó: I5 đang bật trong encoder 8→3 cho mã 101. Nếu nhiều đường cùng bật thì cần quy tắc ưu tiên riêng; encoder chuẩn không tự giải quyết trường hợp ấy.",
+      "Decoder đi chiều ngược: mã n bit chọn một trong 2^n đường ra. Với decoder tích cực cao đang cho phép, đúng một đầu ra bằng 1. Tích cực thấp có nghĩa đường được chọn bằng 0; phải đọc điều kiện đề trước khi đếm số bit 1.",
+      "MUX chọn nguồn: nhiều đầu vào dữ liệu I0, I1,... dùng chung một đầu ra Y. Các bit chọn S xác định Y lấy giá trị của nguồn nào. Hai bit chọn 10 nghĩa là chọn I2, không có nghĩa Y luôn bằng 2.",
+      "DEMUX chọn đích: một đầu vào dữ liệu D được chuyển đến đường ra mang chỉ số S. Với mạch tích cực cao thông thường, đường được chọn nhận D, các đường còn lại bằng 0. Nếu D=0 thì mọi đầu ra có thể cùng bằng 0 dù vẫn có một đường được chọn.",
+      "Các con số 4→1 của MUX đếm đường dữ liệu; hai đường chọn được đếm riêng. Các mạch này là mạch tổ hợp: đầu ra phụ thuộc đầu vào hiện tại, không tự lưu giá trị cũ."
+    ],
+    "formulas": [
+      {"expression": "N = 2^n; n = log₂N khi N là lũy thừa của 2", "meaning": "N là số đường có thể chọn, n là số bit mã hoặc bit chọn. Nếu N không là lũy thừa của 2, chọn n nhỏ nhất sao cho 2^n ≥ N."},
+      {"expression": "S = 2S1 + S0; MUX: Y = I[S]", "meaning": "S1 có trọng số 2, S0 có trọng số 1. MUX sao chép giá trị nguồn có chỉ số S."},
+      {"expression": "DEMUX tích cực cao: Y[S] = D, Y[k] = 0 nếu k ≠ S", "meaning": "Mã chọn chỉ nơi nhận dữ liệu, không phải dữ liệu được gửi."}
+    ],
+    "example": {"problem": "DEMUX 1→4 tích cực cao có D=1, S1S0=10. Đường nào bằng 1?", "steps": ["Đổi mã chọn: 10₂ = 1×2 + 0 = 2.", "Đưa D=1 tới Y2.", "Đặt các đường Y0, Y1, Y3 không được chọn về 0."], "answer": "Y2=1; các đầu ra còn lại bằng 0."},
+    "method": ["Tách đường dữ liệu khỏi đường chọn.", "Xác định chiều: vị trí→mã là encoder; mã→đường là decoder; nhiều nguồn→một đầu ra là MUX; một nguồn→đích chọn là DEMUX.", "Nếu có mã nhị phân, đổi mã thành chỉ số bằng trọng số 4, 2, 1.", "Nếu hỏi giá trị đầu ra, dùng cả chỉ số chọn lẫn dữ liệu; kiểm tra điều kiện enable và tích cực cao/thấp."],
+    "traps": ["Không cộng đường chọn vào số đầu vào dữ liệu.", "I3 là nguồn thứ tư khi bắt đầu đếm từ I0.", "DEMUX với D=0 khác decoder tích cực cao đang cho phép: DEMUX có thể không có đầu ra nào bằng 1.", "Không dùng encoder chuẩn để suy ra kết quả khi nhiều đầu vào cùng tích cực."]
+  },
+  {
+    "id": "mips-registers",
+    "title": "Thanh ghi MIPS32 và tên thường gặp",
+    "chapters": [9, 10],
+    "basics": [
+      "Thanh ghi là chỗ lưu rất nhỏ trong CPU để giữ số hoặc địa chỉ đang dùng. MIPS32 có 32 thanh ghi đa dụng, mỗi thanh ghi rộng 32 bit, tức 4 byte. Số thanh ghi và số bit trong một thanh ghi là hai đại lượng khác nhau.",
+      "Tên thanh ghi là cách gọi dễ nhớ của chỉ số. $zero là thanh ghi số 0, đọc luôn được 0; ghi vào nó không thay đổi số 0. $t0 là số 8, $t1 là số 9, $t2 là số 10. Chỉ số 9 của $t1 không có nghĩa giá trị trong nó là 9.",
+      "$sp là stack pointer, chứa địa chỉ đỉnh ngăn xếp hiện tại. Ngăn xếp thường dùng để giữ biến tạm và trạng thái hàm. Trên ngăn xếp phát triển xuống địa chỉ thấp, cấp 8 byte bằng cách trừ $sp đi 8.",
+      "$ra là return address, giữ địa chỉ trở về do lệnh gọi jal ghi lại. jr $ra dùng địa chỉ ấy để quay về. Khi một hàm lại gọi hàm khác, chương trình thường phải lưu $ra cũ trước khi jal ghi đè.",
+      "$fp làm mốc khung ngăn xếp khi chương trình dùng frame pointer; $gp thường làm mốc truy cập dữ liệu toàn cục. PC chứa địa chỉ lệnh và không phải một trong 32 thanh ghi đa dụng."
+    ],
+    "formulas": [
+      {"expression": "1 word MIPS32 = 32 bit = 4 byte", "meaning": "Một byte có 8 bit; chia 32 cho 8 để đổi đơn vị."},
+      {"expression": "2^5 = 32", "meaning": "Trường số hiệu thanh ghi 5 bit chọn được các chỉ số 0 đến 31."},
+      {"expression": "$sp_mới = $sp_cũ − số_byte_cấp", "meaning": "Áp dụng khi ngăn xếp phát triển về địa chỉ thấp; số byte cấp phải tuân thủ căn hàng của quy ước gọi hàm đang dùng."}
+    ],
+    "example": {"problem": "$sp=1000. Cấp 8 byte bằng addi $sp,$sp,-8 thì $sp mới là bao nhiêu?", "steps": ["Đọc nguồn cũ $sp=1000.", "Cộng hằng có dấu −8: 1000+(−8)=992.", "Ghi 992 trở lại thanh ghi đích $sp."], "answer": "$sp=992; vùng vừa cấp gồm 8 byte từ 992 đến 999."},
+    "method": ["Phân biệt câu hỏi hỏi số lượng thanh ghi hay độ rộng mỗi thanh ghi.", "Đối chiếu công việc với tên: đỉnh stack→$sp, địa chỉ về→$ra, mốc khung→$fp.", "Khi gặp số hiệu thanh ghi, tra tên trước rồi mới đọc giá trị được đề cho."],
+    "traps": ["$ra không phải $sp; muốn giữ nhiều địa chỉ trở về phải có bước lưu riêng.", "32 thanh ghi không phải 32 byte bộ nhớ.", "PC không nằm trong trường chỉ số của tệp 32 thanh ghi đa dụng."]
+  },
+  {
+    "id": "mips-instructions",
+    "title": "Đọc lệnh cộng, trừ, nạp và lưu",
+    "chapters": [9, 10],
+    "basics": [
+      "Trong add rd,rs,rt và sub rd,rs,rt, toán hạng đầu là thanh ghi nhận kết quả; hai toán hạng sau là nguồn. add cộng hai nguồn, sub lấy nguồn thứ nhất trừ nguồn thứ hai. Các lệnh này không tự ghi kết quả ra RAM.",
+      "addi rt,rs,imm cộng thanh ghi rs với hằng 16 bit có dấu nằm trong lệnh. Hằng −10 làm giảm giá trị đi 10. add, sub và addi gây ngoại lệ khi tràn số nguyên có dấu; các bài tính đơn giản ở đây giả sử không tràn.",
+      "lw rt,offset(base) đọc một word từ bộ nhớ vào rt. sw rt,offset(base) ghi một word từ rt ra bộ nhớ. Địa chỉ bằng giá trị thanh ghi base cộng độ lệch theo byte; base không tự tăng sau lệnh.",
+      "li là giả lệnh của trình hợp dịch: yêu cầu đặt một hằng vào thanh ghi, rồi trình hợp dịch chọn một hoặc nhiều lệnh máy phù hợp. Khi đề chỉ theo dõi giá trị, có thể đọc li $t0,5 là $t0 nhận 5.",
+      "Muốn cộng bốn số đang ở bốn thanh ghi bằng lệnh chỉ có hai nguồn, phải gộp dần thành hai tổng nhỏ rồi cộng chúng. Mỗi phép cộng làm giảm số nhóm chưa gộp đi một."
+    ],
+    "formulas": [
+      {"expression": "add rd,rs,rt: R[rd] = R[rs] + R[rt]", "meaning": "R[x] là giá trị trong thanh ghi x; kết quả được ghi nếu không có ngoại lệ tràn."},
+      {"expression": "sub rd,rs,rt: R[rd] = R[rs] − R[rt]", "meaning": "Thứ tự hai nguồn quyết định dấu của hiệu; kết quả chỉ được ghi nếu không có ngoại lệ tràn có dấu."},
+      {"expression": "EA = R[base] + sign_extend(offset16)", "meaning": "EA là địa chỉ byte thực tế của lw/sw. Mở rộng dấu giữ nguyên giá trị âm khi tăng độ rộng từ 16 lên 32 bit."},
+      {"expression": "Số add ít nhất để gộp n số độc lập = n−1", "meaning": "Mỗi add chỉ gộp được hai nhóm thành một, với giả thiết không tràn và kết quả phải phụ thuộc đủ n số."}
+    ],
+    "example": {"problem": "$sp=1000, word tại địa chỉ 1004 chứa 7. Chạy lw $t0,4($sp), rồi addi $t1,$t0,10.", "steps": ["Tính địa chỉ đọc: 1000+4=1004.", "lw đưa word 7 từ địa chỉ 1004 vào $t0.", "addi tính 7+10=17 rồi ghi vào $t1.", "Không có sw nên word tại 1004 vẫn là 7; $sp vẫn là 1000."], "answer": "$t0=7, $t1=17."},
+    "method": ["Đọc tên phép toán trước.", "Gạch rõ đích, nguồn thanh ghi và hằng.", "Với lw/sw, tính địa chỉ trước rồi mới chuyển giá trị theo đúng chiều.", "Theo dõi từng lệnh theo thứ tự, dùng giá trị mới sau mỗi lần ghi."],
+    "traps": ["sw có thanh ghi đầu làm nguồn, không phải đích.", "Không lấy địa chỉ 1004 làm giá trị dữ liệu nếu đề cho dữ liệu tại đó là 7.", "Mảnh lệnh lw sp) thiếu đích và độ lệch; không tự bổ sung $t0 hay 4.", "addu vẫn có hai nguồn thanh ghi; chữ u không biến nguồn thành hằng."]
+  },
+  {
+    "id": "mips-isa",
+    "title": "ISA là bản quy ước để phần mềm và CPU hiểu nhau",
+    "chapters": [10],
+    "basics": [
+      "ISA viết đầy đủ là Instruction Set Architecture, nghĩa là kiến trúc tập lệnh. Nó quy định những điều người viết chương trình nhìn thấy: lệnh làm gì, mã lệnh được viết bằng các bit nào, dùng thanh ghi gì và tìm toán hạng bằng cách nào.",
+      "Một instruction là một mệnh lệnh được mã hóa để CPU thực hiện. Nhóm số học tính cộng, trừ; nhóm load/store chuyển dữ liệu; nhóm branch/jump chọn đường chạy. Cùng chữ lệnh nhưng mỗi ISA có thể mã hóa khác nhau.",
+      "MIPS, họ x86 và ARM là các họ kiến trúc tập lệnh. USB, HDMI, SATA, Ethernet và PCI là các chuẩn kết nối hoặc truyền dữ liệu; HTML là ngôn ngữ đánh dấu trang web.",
+      "Vi kiến trúc là cách xây phần cứng để thực hiện ISA, chẳng hạn số tầng pipeline hoặc cách tổ chức cache. Hai CPU có thể khác cách xây nhưng vẫn phải cho kết quả đúng theo cùng đặc tả lệnh. Khác phiên bản hoặc phần mở rộng ISA vẫn có thể ảnh hưởng khả năng chạy chương trình.",
+      "RISC truyền thống thường dùng các thao tác cơ bản tương đối đơn giản; MIPS thường nạp dữ liệu bằng lw rồi tính bằng add. CISC thường có những lệnh gộp nhiều thao tác ở mức lập trình; x86 có lệnh số học nhận toán hạng nhớ. Các mô tả này là xu hướng thiết kế, không phải quy luật mọi lệnh đều nhanh hay chậm.",
+      "Khi dùng opcode mở rộng, dạng có nhiều toán hạng dành ít bit cho opcode; dạng ít toán hạng có thể dùng các bit vừa trống để phân biệt thêm thao tác. Phải dành các tiền tố riêng để bộ giải mã biết đó là dạng nào, tránh một chuỗi bit có hai nghĩa."
+    ],
+    "formulas": [
+      {"expression": "Lệnh 11 bit, địa chỉ 4 bit: opcode hai địa chỉ = 11−2×4 = 3 bit", "meaning": "Có 8 tiền tố 3 bit. Một thao tác hai địa chỉ sử dụng một tiền tố cùng toàn bộ 256 cặp địa chỉ."},
+      {"expression": "Nếu k tiền tố dùng cho hai địa chỉ: N₂=k; N₁=(8−k)×16; 1≤k≤7", "meaning": "Mỗi tiền tố còn lại mở rộng thêm 4 bit thành 16 opcode một địa chỉ. Công thức giả sử dùng hết mã, các dạng không chồng lấn và mỗi opcode hỗ trợ mọi địa chỉ 4 bit."},
+      {"expression": "N_tổng = k+16(8−k) = 128−15k", "meaning": "Với cả hai dạng tồn tại và dùng hết không gian mã, tổng nhỏ nhất tại k=7 là 23; số thao tác một địa chỉ lớn nhất tại k=1 là 112."}
+    ],
+    "example": {"problem": "Mã mở rộng 11 bit có hai dạng một/hai địa chỉ 4 bit. Cả hai tồn tại. Tìm số thao tác một địa chỉ tối đa.", "steps": ["Hai địa chỉ chiếm 8 bit nên còn 3 bit tiền tố, có 8 tiền tố.", "Dành tối thiểu 1 tiền tố cho ít nhất một thao tác hai địa chỉ.", "Còn 7 tiền tố cho dạng một địa chỉ.", "Mỗi tiền tố được thêm 4 bit opcode, tạo 16 thao tác; 7×16=112."], "answer": "112 thao tác một địa chỉ."},
+    "method": ["Hỏi ISA thì tìm quy tắc phần mềm cần biết để chạy lệnh.", "Hỏi cách làm mạch, pipeline, cache thì xét vi kiến trúc; hỏi quạt, tản nhiệt thì xét thiết kế sản phẩm.", "Với bài opcode mở rộng, trừ số bit toán hạng khỏi độ dài lệnh, rồi vẽ cách dành tiền tố.", "Kiểm tra cả hai dạng có tồn tại và không đếm tiền tố mở rộng thành một thao tác riêng."],
+    "traps": ["Cùng ISA không buộc cùng mạch hoặc cùng tốc độ.", "ISA không bắt buộc dùng một hệ điều hành duy nhất.", "Số thao tác khác số chuỗi lệnh máy: mỗi thao tác còn có nhiều cách chọn toán hạng.", "Không dùng hết cả 8 tiền tố cho dạng hai địa chỉ nếu đề yêu cầu có dạng một địa chỉ."]
+  },
+  {
+    "id": "mips-addressing",
+    "title": "Phân biệt hằng, thanh ghi và địa chỉ bộ nhớ",
+    "chapters": [9, 10],
+    "basics": [
+      "Toán hạng là dữ liệu mà phép toán sử dụng. Chế độ định địa chỉ nói cách chỉ ra hoặc tìm dữ liệu ấy; nó không nói RAM lớn bao nhiêu hay CPU có bao nhiêu nhịp mỗi giây.",
+      "Immediate nghĩa là hằng có ngay trong lệnh, như số 7 của addi $t0,$t1,7. Register addressing nghĩa là lệnh chỉ số hiệu thanh ghi và CPU lấy giá trị ở thanh ghi đó, như $t1 trong add.",
+      "Định địa chỉ gián tiếp tìm dữ liệu qua một địa chỉ được lưu ở nơi khác, thường là thanh ghi. Với base+offset của MIPS, thanh ghi giữ địa chỉ mốc, còn hằng trong lệnh là độ dời tính bằng byte.",
+      "Bộ nhớ đánh địa chỉ theo byte: hai địa chỉ liên tiếp cách một byte. Một phần tử word MIPS32 chiếm bốn byte liên tiếp, nên chỉ số mảng tăng 1 thì địa chỉ đầu phần tử tăng 4.",
+      "Mảng A có 40 phần tử được đánh chỉ số 0 đến 39. Địa chỉ đầu A[39] khác địa chỉ byte cuối của nó và khác địa chỉ ngay sau mảng. lw thông thường cần địa chỉ căn hàng 4 byte; đề nói đọc không căn hàng phải có cơ chế thích hợp như giả lệnh hỗ trợ."
+    ],
+    "formulas": [
+      {"expression": "Địa chỉ A[i] = base + i×kích_thước_phần_tử", "meaning": "base và kích thước tính theo byte; với word MIPS32, kích thước là 4."},
+      {"expression": "Một word bắt đầu tại x chiếm các byte x,x+1,x+2,x+3", "meaning": "Địa chỉ đầu phần tử là x; byte cuối là x+3."},
+      {"expression": "Số byte trong đoạn từ L đến H, kể cả hai đầu = H−L+1", "meaning": "Dùng khi đếm các byte khác nhau, tránh đếm lại phần các lượt đọc chồng lên nhau."}
+    ],
+    "example": {"problem": "Mảng 40 word bắt đầu ở 1000. A[39] nằm ở đâu?", "steps": ["Một word dài 32/8=4 byte.", "A[39] cách A[0] đúng 39 phần tử: 39×4=156 byte.", "Cộng với mốc: 1000+156=1156.", "Phần tử chiếm các byte 1156 đến 1159; sau mảng là 1160."], "answer": "Địa chỉ đầu A[39] là 1156."},
+    "method": ["Xác định đề đang cho giá trị hay địa chỉ.", "Đổi kích thước dữ liệu về byte.", "Nhân chỉ số với kích thước rồi cộng mốc.", "Nếu nhiều lượt đọc trùng vùng, hợp các khoảng địa chỉ trước khi đếm byte khác nhau."],
+    "traps": ["Chỉ số thanh ghi 9 và giá trị 42 trong thanh ghi là hai số có vai trò khác nhau.", "Không cộng 39 byte cho phần tử thứ 39 của mảng word.", "Mười lần đọc 4 byte không nhất thiết đọc 40 byte khác nhau."]
+  },
+  {
+    "id": "mips-formats",
+    "title": "Các trường bit R, I, J và địa chỉ nhảy",
+    "chapters": [9],
+    "basics": [
+      "Trong mô hình MIPS32 cổ điển ở đây, mỗi lệnh dài 32 bit, tức 4 byte. Opcode là trường nhận diện nhóm thao tác. Các dạng R, I, J sắp xếp những trường bit khác nhau nhưng đều dài 32 bit.",
+      "R-type gồm opcode 6 bit, rs 5 bit, rt 5 bit, rd 5 bit, shamt 5 bit và funct 6 bit. add dùng rs và rt làm nguồn, rd làm đích; funct phân biệt phép cộng với các phép R khác. shamt là lượng dịch cho những lệnh dịch có dùng trường này.",
+      "I-type gồm opcode 6 bit, rs 5 bit, rt 5 bit và immediate 16 bit. addi dùng hằng để cộng; lw/sw dùng độ lệch địa chỉ; beq/bne dùng độ lệch nhánh. Độ rộng trường giống nhau nhưng ý nghĩa phụ thuộc tên lệnh.",
+      "Nhánh beq/bne lấy PC+4 làm mốc. Immediate nhánh là số có dấu, đếm đơn vị word 4 byte; đổi sang byte bằng nhân 4. Nếu không lấy nhánh thì đi đến PC+4 trong mô hình bỏ qua delay slot.",
+      "J-type gồm opcode 6 bit và chỉ số đích 26 bit. Địa chỉ j được ghép bằng 4 bit cao của PC+4, rồi 26 bit đích, rồi hai bit 0. Ghép bit khác với cộng offset có dấu; j trực tiếp bị giới hạn bởi 4 bit cao ấy.",
+      "Một số MIPS cổ điển có delay slot: lệnh ngay sau nhánh hoặc nhảy còn được thực hiện. Những bài ghi không delay slot dùng mô hình đơn giản khác; phải giữ đúng giả thiết của từng đề. Các công thức tạo địa chỉ nhánh và J nêu ở đây vẫn dùng PC+4."
+    ],
+    "formulas": [
+      {"expression": "R: 6+5+5+5+5+6=32; I: 6+5+5+16=32; J: 6+26=32", "meaning": "Kiểm tra tổng số bit của từng dạng; số bit thanh ghi là 5 vì có 32 chỉ số."},
+      {"expression": "Đích nhánh = PC+4 + 4×sign_extend(imm16)", "meaning": "PC là địa chỉ byte của chính lệnh nhánh, imm16 có dấu từ −32768 đến 32767."},
+      {"expression": "Offset nhánh theo byte ∈ [−131072,131068], bước 4", "meaning": "Nhân hai đầu miền số có dấu 16 bit với 4; miền này đo tương đối từ PC+4."},
+      {"expression": "Đích j = ((PC+4) AND 0xF0000000) OR (index26 << 2)", "meaning": "Lấy 4 bit cao của PC+4, ghép chỉ số đích đã dịch trái 2 bit; hai bit thấp cuối cùng đều bằng 0."}
+    ],
+    "example": {"problem": "beq ở PC=100, lấy nhánh với immediate=3. Đích theo byte?", "steps": ["Lấy mốc lệnh sau: 100+4=104.", "Đổi độ lệch 3 word thành 3×4=12 byte.", "Cộng độ lệch vào mốc: 104+12=116.", "Kiểm tra ngược: (116−104)/4=3 đúng immediate."], "answer": "Đích là địa chỉ byte 116."},
+    "method": ["Nhận dạng lệnh: add→R; addi,lw,sw,beq,bne→I; j→J.", "Viết đủ số bit của các trường và kiểm tra tổng bằng 32.", "Với nhánh, xác định có lấy nhánh không rồi tính PC+4 trước.", "Với j, dùng ghép bit và kiểm tra hai bit thấp bằng 0.", "Kiểm tra đơn vị byte/word và giả thiết delay slot."],
+    "traps": ["Đích nhánh 112 ở bài PC=100, imm=3 là do quên mốc PC+4.", "Immediate 16 bit không có nghĩa mọi lệnh I đều mở rộng dấu: ori mở rộng bằng 0.", "J không lấy 4 bit cao của chính PC khi PC+4 vượt ranh giới vùng.", "Bước nhánh là 4 byte, không phải mỗi byte trong khoảng đều đến được."]
+  },
+  {
+    "id": "mips-bits",
+    "title": "Mặt nạ AND, đảo bit XOR và ghép hằng 32 bit",
+    "chapters": [9],
+    "basics": [
+      "Mỗi chữ số hệ mười sáu biểu diễn 4 bit; F là 1111. Một word 32 bit viết đủ bằng 8 chữ số hex. Chữ số bên phải biểu diễn các bit thấp nhất.",
+      "AND xử lý từng cặp bit: chỉ khi cả hai là 1 thì kết quả là 1. Vì x AND 1=x và x AND 0=0, mặt nạ đặt 1 tại vị trí muốn giữ và 0 tại vị trí muốn xóa.",
+      "XOR cho 1 khi hai bit khác nhau. Vì 0 XOR 1=1 và 1 XOR 1=0, XOR với 1 đảo bit; XOR với 0 giữ bit. Muốn đảo cả word phải dùng đủ 32 bit 1.",
+      "OR cho 1 nếu ít nhất một đầu vào là 1. Vì x OR 0=x, có thể ghép hai vùng bit không chồng nhau bằng OR mà giữ vùng còn lại.",
+      "lui đặt hằng 16 bit vào nửa cao của thanh ghi, nửa thấp thành 0. ori lấy hằng 16 bit mở rộng bằng 0 rồi OR với nguồn. Do đó lui và ori có thể ghép hai nửa của một hằng 32 bit mà không cộng nhớ giữa hai nửa."
+    ],
+    "formulas": [
+      {"expression": "Mặt nạ giữ k bit thấp = 2^k−1", "meaning": "Với k=12, mặt nạ là 4095 = 0x00000FFF, gồm 12 bit 1 thấp và 20 bit 0 cao."},
+      {"expression": "Đảo word x = x XOR 0xFFFFFFFF", "meaning": "Tám chữ F chứa 8×4=32 bit 1."},
+      {"expression": "lui H; ori L → (H << 16) OR L", "meaning": "H và L là hai hằng 16 bit; ori thêm 0 ở phía trên L trước khi OR."}
+    ],
+    "example": {"problem": "Chạy lui $t0,0xAAAA rồi ori $t0,$t0,0xF0F0.", "steps": ["lui tạo 0xAAAA0000 trong $t0.", "ori mở rộng 0xF0F0 thành 0x0000F0F0.", "OR hai vùng: 0xAAAA0000 OR 0x0000F0F0 = 0xAAAAF0F0."], "answer": "$t0=0xAAAAF0F0."},
+    "method": ["Ghi rõ độ rộng 32 bit.", "Đánh dấu vùng bit cần giữ, xóa hoặc đảo.", "Chọn AND để lọc, XOR để đảo, OR để đặt hoặc ghép bit.", "Kiểm tra mỗi chữ F ứng với 4 bit và viết đủ các số 0 phía cao khi cần."],
+    "traps": ["0xFFFFF000 giữ phần cao, ngược với yêu cầu giữ 12 bit thấp.", "XOR với 1 chỉ đảo bit thấp nhất.", "ori không mở rộng dấu của hằng 0xF0F0.", "Không đảo thứ tự hai nửa thành 0xF0F0AAAA."]
+  },
+  {
+    "id": "mips-loops",
+    "title": "Theo dõi nhánh, vòng lặp, số lệnh và CPI",
+    "chapters": [9, 10],
+    "basics": [
+      "beq nhảy khi hai giá trị bằng nhau; bne nhảy khi khác nhau; j nhảy vô điều kiện trong phạm vi biểu diễn được. Lệnh nhánh chỉ so sánh và chọn đường chạy, không tự cộng hoặc trừ biến đếm.",
+      "Một lượt lặp phải được theo dõi theo đúng thứ tự: tính dữ liệu, cập nhật biến đếm, rồi kiểm tra nếu mã viết như vậy. Ví dụ giảm 20 xuống 19 rồi beq với 0 sẽ không quay lại; không được thay điều kiện bằng ý định tưởng tượng của người viết.",
+      "Số lệnh tĩnh là số dòng hoặc lệnh có trong mã; số lệnh động là tổng số lần thực hiện. Một lệnh bne ở cuối vòng được thực hiện cả lần cuối dù điều kiện sai và không quay lại.",
+      "CPI là số chu kỳ trung bình cho một lệnh đã thực hiện. Khi các loại lệnh xuất hiện với số lượng khác nhau, phải cộng chu kỳ theo từng nhóm rồi chia cho tổng số lệnh, không lấy trung bình đơn giản các CPI.",
+      "Giả lệnh có thể dịch thành nhiều lệnh máy. Nếu đề quy ước mỗi dòng ulw là một lệnh thì dùng đúng quy ước để đếm; khi đo lệnh máy thực tế phải xem mã sau hợp dịch. Các bài chỉ rõ không delay slot bỏ việc chạy thêm lệnh ở khe trễ."
+    ],
+    "formulas": [
+      {"expression": "N_động = N_khởi_tạo + số_lượt×số_lệnh_mỗi_lượt", "meaning": "Dùng khi mọi lượt có cùng đường chạy; nhớ tính nhánh kiểm tra cuối."},
+      {"expression": "Chu kỳ = Σ(N_i×CPI_i); CPI = Chu kỳ / ΣN_i", "meaning": "N_i là số lần chạy nhóm lệnh i, CPI_i là số chu kỳ mỗi lệnh của nhóm theo giả thiết đề."},
+      {"expression": "Lặp i từ 0 đến n−1 có n lượt; 0+1+...+(n−1)=n(n−1)/2", "meaning": "Đếm cả hai đầu khi xác định số lượt; chỉ cộng các giá trị thực sự xuất hiện trước khi thoát."}
+    ],
+    "example": {"problem": "Có 11 lệnh một chu kỳ và 4 lệnh bne bốn chu kỳ. CPI?", "steps": ["Đếm lệnh động: 11+4=15.", "Nhóm đầu tốn 11×1=11 chu kỳ.", "Nhóm bne tốn 4×4=16 chu kỳ; tổng 27.", "Chia 27/15=1,8 chu kỳ/lệnh."], "answer": "CPI=1,8."},
+    "method": ["Ghi các giá trị khởi tạo.", "Lập vài lượt đầu với giá trị trước và sau cập nhật.", "Thử điều kiện đúng ở vị trí kiểm tra, kể cả lần thoát.", "Đếm lượt chạy từng lệnh rồi mới cộng số lệnh hoặc số chu kỳ.", "Đối chiếu quy ước delay slot và giả lệnh trước khi kết luận."],
+    "traps": ["beq khác bne; tên nhãn Loop không bảo đảm sẽ lặp nhiều lần.", "Nhánh không lấy vẫn là một lệnh đã thực hiện.", "Vòng i=0 đến 9 có 10 lượt.", "27 chu kỳ không phải CPI nếu chương trình có 15 lệnh."]
+  }
+]

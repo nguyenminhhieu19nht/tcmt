@@ -88,7 +88,7 @@ function segment() {
   return `<div class="seg">${["Cuối kỳ", "Giữa kỳ"].map((l, i) => `<button data-term="${1 - i}" aria-pressed="${db.term === 1 - i}">${l}</button>`).join("")}</div>`;
 }
 function setup(view) {
-  const reportingPage = view === "sprint" ? "home" : view;
+  const reportingPage = ["sprint", "pareto", "foundations"].includes(view) ? "home" : view;
   const changedView = window.tcmtPage !== reportingPage;
   page = view;
   // The reporting service groups study plans with the practice home.
@@ -97,7 +97,7 @@ function setup(view) {
   clearInterval(timer);
   document
     .querySelectorAll("nav [data-go]")
-    .forEach((b) => b.classList.toggle("active", b.dataset.go === page));
+    .forEach((b) => b.classList.toggle("active", b.dataset.go === (["pareto", "foundations"].includes(page) ? "sprint" : page)));
   window.scrollTo(0, 0);
 }
 function available() {
@@ -253,7 +253,7 @@ function feedback(q, a, order) {
     letter = (i) => "ABCDX"[order.indexOf(i)],
     opt = (i) => (i === 4 ? xText : q.o[i]);
   return `<section id="feedback" tabindex="-1" class="${right ? "good" : "bad"}"><h3>${right ? "✓ Chính xác!" : a == null ? "Câu chưa làm" : "Cùng xem lại nhé"}</h3>${!right && a != null ? `<p><b>Bạn chọn ${letter(a)}.</b> ${a === 4 ? "Có thể xác định đáp án từ dữ kiện đã cho." : q.d[a]}</p>` : ""}<p><b>${letter(q.a)} · ${opt(q.a)}</b></p><p>${q.e}</p><p><b>Ví dụ.</b> ${q.ex || midExample(q)}</p></section>
- <details ${db.detailed ? "open" : ""}><summary>Hiểu sâu hơn và đối chiếu từng lựa chọn</summary>${order
+  ${learningBlock(q)}<details ${db.detailed ? "open" : ""}><summary>Hiểu sâu hơn và đối chiếu từng lựa chọn</summary>${order
    .filter((i) => i !== q.a)
    .map((i) => `<p><b>${letter(i)} · ${opt(i)}</b><br>${q.d[i]}</p>`)
    .join("")}<p>${lesson(q)}</p></details>`;
@@ -263,10 +263,11 @@ const libraryPdf = "docs/thu-vien-cau-hoi-va-loi-giai.pdf";
 const libraryChapters = [7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6];
 const pdfPages = new Map(
   libraryChapters.flatMap((c) => bank.filter((q) => q.c === c))
-    .map((q, i) => [q.id, i + 2]),
+    .map((q, i) => [q.id, typeof pdfPageIndex === "undefined" ? i + 2 : pdfPageIndex[q.id] || i + 2]),
 );
-function sourceLine(q) {
+function sourceLine(q, answersAvailable = true) {
   const n = pdfPages.get(q.id);
+  if (!answersAvailable) return `<div class="source-line"><b>Nguồn · ${q.id}</b> — ${q.ref}<small>Liên kết PDF lời giải xuất hiện sau khi nộp bài.</small><button class="link question-report" data-feedback="${q.id}">Báo lỗi câu này</button></div>`;
   return `<div class="source-line"><a href="${libraryPdf}#page=${n}" target="_blank" rel="noopener" title="Mở câu ${q.id} và lời giải trong tab mới"><b>Nguồn · ${q.id}</b> — ${q.ref} <span>PDF · trang ${n} ↗</span></a><button class="link question-report" data-feedback="${q.id}">Báo lỗi câu này</button></div>`;
 }
 function tick() {
@@ -283,11 +284,11 @@ function quiz(reveal = false) {
     order = run.orders[i],
     exam = run.end && !review,
     show = review || (!exam && a != null);
-  main.innerHTML = `<section class="narrow"><div class="row"><button class="link" data-go="${review ? "summary" : run.sprint ? "sprint" : exam ? "exam" : "home"}">‹ ${review ? "Kết quả" : run.sprint ? "Lộ trình" : "Quay lại"}</button><b>${i + 1} / ${run.ids.length}</b>${exam ? '<strong id="time"></strong>' : `<button class="link" data-act="star">${db.stars.includes(q.id) ? "★ Đã lưu" : "☆ Lưu câu"}</button>`}</div><progress value="${i + 1}" max="${run.ids.length}"></progress>
+  main.innerHTML = `<section class="narrow"><div class="row"><button class="link" data-go="${review ? "summary" : run.sprint ? run.sprint.kind === "pareto" ? "pareto" : "sprint" : exam ? "exam" : "home"}">‹ ${review ? "Kết quả" : run.sprint ? "Lộ trình" : "Quay lại"}</button><b>${i + 1} / ${run.ids.length}</b>${exam ? '<strong id="time"></strong>' : `<button class="link" data-act="star">${db.stars.includes(q.id) ? "★ Đã lưu" : "☆ Lưu câu"}</button>`}</div><progress value="${i + 1}" max="${run.ids.length}"></progress>
  ${run.sprint && !exam ? sprintHint(q, i, show) : ""}
- <article class="box"><div class="over">Chương ${q.c} · ${titles[q.c]} &nbsp; / &nbsp; ${priority[q.p]}</div><h2>${q.t}</h2>${order.map((v, j) => `<button data-a="${v}" class="opt ${show ? (v === q.a ? "good" : v === a ? "bad" : "") : v === a ? "marked" : ""}" ${show ? "disabled" : ""}><b>${"ABCDX"[j]}</b><span>${v === 4 ? xText : q.o[v]}</span>${show && v === q.a ? "✓" : v === a ? "●" : ""}</button>`).join("")}
+  <article class="box"><div class="over">Chương ${q.c} · ${titles[q.c]} &nbsp; / &nbsp; ${priority[q.p]}</div><h2>${q.t}</h2>${!exam && !show && run.sprint?.mode !== "solo" ? learningBlock(q, {hint:true}) : ""}${order.map((v, j) => `<button data-a="${v}" class="opt ${show ? (v === q.a ? "good" : v === a ? "bad" : "") : v === a ? "marked" : ""}" ${show ? "disabled" : ""}><b>${"ABCDX"[j]}</b><span>${v === 4 ? xText : q.o[v]}</span>${show && v === q.a ? "✓" : v === a ? "●" : ""}</button>`).join("")}
  ${show ? feedback(q, a, order) : ""}<div class="row move"><button data-index="${i - 1}" ${i === 0 ? "disabled" : ""}>‹ Câu trước</button>${i < run.ids.length - 1 ? `<button class="primary" data-index="${i + 1}">Câu tiếp ${icon("arrow")}</button>` : `<button class="primary" data-act="${review ? "summary" : "finish"}">${review ? "Kết quả" : exam ? "Nộp bài" : "Tổng kết"}</button>`}</div>
- ${!exam ? '<section class="lab"></section>' : ""}${sourceLine(q)}</article><details><summary>Danh sách câu hỏi</summary><div class="dots">${dots()}</div></details>${!review ? `<button class="link" data-act="finish">${exam ? "Nộp bài" : "Kết thúc lượt luyện"}</button>` : ""}</section>`;
+  ${!exam ? '<section class="lab"></section>' : ""}${sourceLine(q, !exam)}</article><details><summary>Danh sách câu hỏi</summary><div class="dots">${dots()}</div></details>${!review ? `<button class="link" data-act="finish">${exam ? "Nộp bài" : "Kết thúc lượt luyện"}</button>` : ""}</section>`;
   if (exam) {
     timer = setInterval(tick, 500);
     tick();
@@ -335,12 +336,13 @@ function libraryCard(q) {
   const options = [...q.o, xText];
   const letter = (i) => "ABCDX"[i];
   return `<article class="box library-question" id="q-${q.id}">
-    <div class="over">Chương ${q.c} · ${titles[q.c]} · ${q.id}</div>
+    <div class="over">Chương ${q.c} · ${titles[q.c]} · ${q.id}</div><div class="pdf-question-marker">Mã tra cứu: ${q.id}</div>
     <h2>${q.t}</h2>
     <ol>${options.map((o, i) => `<li class="${i === q.a ? "answer-key" : ""}"><b>${letter(i)}.</b> ${o}</li>`).join("")}</ol>
     <p class="key"><b>Đáp án ${letter(q.a)}</b> · ${options[q.a]}</p>
     <p><b>Cách giải.</b> ${q.e}</p>
     <p><b>Ví dụ.</b> ${q.ex || midExample(q)}</p>
+    ${learningBlock(q)}
     <details><summary>Vì sao loại các phương án còn lại?</summary>${q.d.map((d, i) => (i === q.a ? "" : `<p><b>${letter(i)}.</b> ${d}</p>`)).join("")}<p><b>Ghi nhớ.</b> ${lesson(q)}</p></details>
     ${sourceLine(q)}</article>`;
 }
@@ -420,7 +422,7 @@ document.onchange = (e) => {
     save();
   }
 };
-const views = { home, sprint, library, exam: exams, report, summary, settings };
+const views = { home, sprint, pareto, foundations, library, exam: exams, report, summary, settings };
 document.addEventListener("click", (e) => {
   let b = e.target.closest("button");
   if (!b || b.disabled) return;
@@ -437,11 +439,14 @@ document.addEventListener("click", (e) => {
     $("#" + d.closeDialog).close();
     return;
   }
-  if ((d.go === "sprint" || d.sprint || d.act === "retry") && run?.sprint && ["quiz", "summary"].includes(page)) {
+  if ((["sprint", "pareto", "foundations"].includes(d.go) || d.sprint || d.pareto || d.lesson || d.act === "retry") && run?.sprint && ["quiz", "summary"].includes(page)) {
     db.term = run.sprint.term;
     save();
   }
   if (d.go) return views[d.go]();
+  if (d.lesson) return foundations(d.lesson);
+  if (d.lessonPractice) return begin(pool().filter(q => q.lesson === d.lessonPractice), "Áp dụng kiến thức căn bản");
+  if (d.pareto) return startPareto(d.pareto);
   if (d.sprint) return startSprint(d.sprint, d.full);
   if (d.term) {
     db.term = +d.term;
@@ -610,5 +615,7 @@ setInterval(expired, 1000);
 if (!expired()) {
   if (location.hash === "#library") library();
   else if (location.hash === "#sprint") sprint();
+  else if (location.hash === "#pareto") pareto();
+  else if (location.hash === "#foundations") foundations();
   else home();
 }

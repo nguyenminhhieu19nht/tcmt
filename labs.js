@@ -1,4 +1,4 @@
-const lessons = [
+const chapterLessons = [
   "Trước khi tính, ghi cơ số và đơn vị bên cạnh mỗi dữ kiện. Một mẫu bit có thể có nhiều cách đọc.",
   "Đọc từ phải sang trái với trọng số 1, b, b²… trong cơ số b. Với bù hai n bit, nếu bit cao là 1 thì lấy giá trị không dấu trừ 2ⁿ.",
   "Để kiểm chứng một đẳng thức, lập bảng chân trị cho cả hai vế. Chỉ cần tìm một hàng khác nhau là đủ bác bỏ. Thực hiện phủ định trước AND, rồi đến OR nếu không có ngoặc.",
@@ -22,7 +22,7 @@ function lesson(q) {
     return "Xét chiều của dữ liệu từ phía máy tính. Bus địa chỉ chỉ vị trí, bus dữ liệu mang nội dung và bus điều khiển báo thao tác cần làm.";
   if (q.id.startsWith("isaexp"))
     return "Hãy hình dung cây mã. Khi một tiền tố đã dùng cho lệnh hai địa chỉ, toàn bộ nhánh con của nó dành cho toán hạng. Khi mở rộng tiền tố, 4 bit tiếp theo mới có thể phân biệt 16 mã thao tác khác nhau.";
-  return lessons[q.c];
+  return chapterLessons[q.c];
 }
 function practiceCircuit(el, q, show, flow, btn) {
   if (q.id.startsWith("latch")) {

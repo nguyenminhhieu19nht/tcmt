@@ -1,0 +1,154 @@
+[
+  {
+    "id": "logic-notation-truth",
+    "title": "Đọc ký hiệu Boole và tự lập bảng chân trị",
+    "chapters": [2, 3],
+    "basics": [
+      "Biến Boole như A là một ô chỉ chứa 0 hoặc 1. Trong bài logic, 0 là sai/tắt, 1 là đúng/bật; không có giá trị 2.",
+      "A·B hoặc AB là AND: cần cả A và B bằng 1. A+B là OR: chỉ cần ít nhất một bên bằng 1, kể cả khi cả hai cùng bằng 1.",
+      "A′ là NOT A: đổi 0 thành 1 và đổi 1 thành 0. Dấu đảo sau ngoặc áp dụng cho toàn bộ biểu thức trong ngoặc.",
+      "A⊕B là XOR hai đầu vào: bằng 1 khi hai bit khác nhau. XNOR là đảo XOR, bằng 1 khi hai bit giống nhau.",
+      "Bảng chân trị liệt kê mọi cách chọn đầu vào. Hai biến có các hàng 00,01,10,11; ba biến có 000 đến 111. Hai biểu thức tương đương phải cho cùng kết quả ở tất cả các hàng.",
+      "Tính trong ngoặc trước; sau đó NOT, AND, rồi OR. Kết quả của một hàm Boole là một bit, còn 10 là chuỗi hai bit."
+    ],
+    "formulas": [
+      {"expression": "AND: 00→0, 01→0, 10→0, 11→1", "meaning": "Một đầu vào 0 đủ làm cả tích AND bằng 0."},
+      {"expression": "OR: 00→0, 01→1, 10→1, 11→1", "meaning": "Chỉ hàng không có bit 1 nào mới cho OR bằng 0; 1+1=1 trong Boole."},
+      {"expression": "XOR: 00→0, 01→1, 10→1, 11→0", "meaning": "So sánh hai bit xem chúng khác nhau hay không."},
+      {"expression": "n biến → 2ⁿ hàng", "meaning": "Mỗi biến có hai lựa chọn độc lập, nên nhân 2 với chính nó n lần."}
+    ],
+    "example": {
+      "problem": "Tính Y=(A+B)·C khi A=1, B=0, C=1.",
+      "steps": ["Thay vào ngoặc: A+B=1 OR 0=1.", "Lấy kết quả trong ngoặc AND với C: Y=1·1=1.", "Kiểm tra bằng phân phối: AC+BC=1·1+0·1=1+0=1."],
+      "answer": "Y=1."
+    },
+    "method": ["Gạch dưới các ký hiệu +, ·, ′, ⊕ và đọc chúng bằng lời.", "Ghi riêng từng giá trị đầu vào, rồi tính mỗi ngoặc hoặc mỗi cổng thành một kết quả trung gian.", "Nếu đề yêu cầu đẳng thức với mọi A, thử cả 0 lẫn 1; với hai biến, kiểm tra đủ bốn hàng.", "So kết quả với nội dung phương án, không chỉ nhớ vị trí đáp án."],
+    "traps": ["Không cộng số học để biến 1+1 thành 2.", "Không nhầm OR với XOR: ở 11, OR=1 nhưng XOR=0.", "Không nối A=1 và B=0 thành đáp án 10 khi đề hỏi một bit đầu ra.", "Một hàng khớp chỉ kiểm tra được hàng đó, chưa chứng minh hai hàm bằng nhau."]
+  },
+  {
+    "id": "logic-laws",
+    "title": "Các luật Boole: giữ nguyên, ép hằng và hấp thụ",
+    "chapters": [2],
+    "basics": [
+      "Rút gọn là viết hàm ngắn hơn nhưng giữ kết quả với mọi đầu vào. Tên luật mô tả kiểu thay đổi, không phải một phép tính mới.",
+      "Phần tử đơn vị giữ nguyên biến: OR với 0 hoặc AND với 1. Phần tử thống trị ép kết quả: OR với 1 hoặc AND với 0.",
+      "Lũy đẳng nghĩa là lặp cùng một tín hiệu cũng không thay đổi nó. Phần bù là cặp A và A′, luôn trái nhau.",
+      "Giao hoán đổi thứ tự A,B; kết hợp đổi ngoặc khi cùng phép toán; phân phối đưa phép toán ngoài ngoặc vào từng nhánh.",
+      "Hấp thụ bỏ điều kiện thừa: khi A đã đủ bật đầu ra, nhánh AB không bổ sung trường hợp bật nào."
+    ],
+    "formulas": [
+      {"expression": "A+0=A; A·1=A", "meaning": "Hai dạng phần tử đơn vị."},
+      {"expression": "A+1=1; A·0=0", "meaning": "Hai dạng thống trị."},
+      {"expression": "A+A=A; A·A=A", "meaning": "Hai dạng lũy đẳng."},
+      {"expression": "A+A′=1; A·A′=0; (A′)′=A", "meaning": "Phần bù và phủ định kép."},
+      {"expression": "A+B=B+A; A(BC)=(AB)C", "meaning": "Ví dụ giao hoán và kết hợp."},
+      {"expression": "A(B+C)=AB+AC; A+BC=(A+B)(A+C)", "meaning": "Trong Boole, AND phân phối qua OR và OR cũng phân phối qua AND."},
+      {"expression": "A+AB=A; A(A+B)=A", "meaning": "Hai dạng hấp thụ."}
+    ],
+    "example": {
+      "problem": "Rút gọn F=A+AB và kiểm tra kết quả.",
+      "steps": ["Viết A=A·1 để đặt nhân tử chung: F=A·1+A·B.", "Đưa A ra ngoài: F=A(1+B).", "Vì 1+B=1 nên F=A·1=A.", "Theo thứ tự AB=00,01,10,11, biểu thức ban đầu cho 0,0,1,1; cột A cũng là 0,0,1,1."],
+      "answer": "F=A; nhánh AB đã nằm trong các trường hợp A=1."
+    },
+    "method": ["Nhận diện hằng 0,1 hoặc cặp A,A′ để xử lý trước.", "Tìm tín hiệu lặp, nhân tử chung và nhánh đã được nhánh khác bao hàm.", "Ghi mỗi lần biến đổi cùng một đẳng thức cụ thể, ví dụ 1+B=1.", "Kiểm lại bằng bảng chân trị hoặc tìm hàng có thể phân biệt kết quả với phương án nhiễu."],
+    "traps": ["A+AB=A+B là sai: A=0,B=1 phân biệt ngay hai vế.", "A(A+B) không bằng AB: A=1,B=0 vẫn cho kết quả 1.", "Đừng gọi mọi phép đổi ngoặc là giao hoán; giao hoán phải đổi vị trí toán hạng.", "Luật OR phân phối qua AND là đúng dù số học thông thường không có cùng dạng đó."]
+  },
+  {
+    "id": "logic-demorgan",
+    "title": "De Morgan: đưa dấu đảo vào đúng phạm vi",
+    "chapters": [2, 3],
+    "basics": [
+      "Dấu ′ sau một ngoặc đảo kết quả của cả ngoặc. (AB)′ khác A′B′ vì một bên đảo đầu ra, bên kia đảo riêng hai đầu vào rồi AND.",
+      "De Morgan chuyển một dấu đảo bao ngoài thành các dấu đảo ở từng phần, đồng thời đổi AND thành OR hoặc OR thành AND.",
+      "Phủ định kép làm mất hai dấu đảo liên tiếp trên cùng một biểu thức. Không được tự xóa một dấu đảo đơn.",
+      "NAND là AND rồi NOT, còn NOR là OR rồi NOT. Có thể đọc công thức De Morgan bằng trạng thái bật/tắt thay vì học thuộc số thứ tự định luật."
+    ],
+    "formulas": [
+      {"expression": "(A·B)′=A′+B′", "meaning": "Không phải cả hai cùng bật nghĩa là có ít nhất một bên tắt."},
+      {"expression": "(A+B)′=A′·B′", "meaning": "Không bên nào bật nghĩa là cả hai đều tắt."},
+      {"expression": "(X′)′=X", "meaning": "Đảo hai lần trả lại X, kể cả khi X là cả một biểu thức."}
+    ],
+    "example": {
+      "problem": "Rút gọn Y=(A+B′)′.",
+      "steps": ["Dấu đảo bao ngoài một tổng OR, nên đổi OR thành AND.", "Đảo từng phần: Y=A′·(B′)′.", "B có hai dấu đảo liên tiếp nên Y=A′B.", "AB=00,01,10,11 cho Y=0,1,0,0 ở cả công thức ban đầu lẫn A′B."],
+      "answer": "Y=A′B."
+    },
+    "method": ["Khoanh đúng ngoặc chịu dấu phủ định ngoài cùng.", "Đổi phép toán nối các phần trong ngoặc: · sang + hoặc + sang ·.", "Đảo từng phần, giữ nguyên ngoặc con cần thiết, rồi bỏ các phủ định kép.", "Kiểm tra đủ bốn hàng khi chỉ có A,B, đặc biệt hai hàng 01 và 10."],
+    "traps": ["(AB)′ không phải A′B′: ở 01, vế đầu bằng 1 còn A′B′ bằng 0.", "(A+B)′ không phải A′+B′: ở 01, vế đầu bằng 0 còn tổng các phần bù bằng 1.", "Đổi AND/OR mà quên đảo từng biến vẫn sai.", "Tên 'thứ nhất/thứ hai' có thể đổi giữa tài liệu; nhận dạng theo công thức và phạm vi dấu đảo."]
+  },
+  {
+    "id": "logic-gates",
+    "title": "Tính mạch từng cổng và hiểu cổng vạn năng",
+    "chapters": [3],
+    "basics": [
+      "Cổng logic nhận bit vào và tạo bit ra theo một quy tắc cố định. AND cần mọi đầu vào 1; OR chỉ cần một đầu vào 1; NOT đảo một đầu vào.",
+      "NAND đảo đầu ra AND, NOR đảo đầu ra OR, XNOR đảo đầu ra XOR. Luôn tính phép gốc trước rồi mới đảo.",
+      "Mạch ghép dùng đầu ra một cổng làm đầu vào cổng sau. Đặt tên X cho dây trung gian giúp tránh bỏ sót tầng NOT.",
+      "Cổng vạn năng là một loại cổng mà chỉ cần nhiều bản sao của loại đó đã ghép được mọi hàm Boole. NAND tự nó đủ; NOR tự nó cũng đủ.",
+      "Chứng minh vạn năng bằng cách dựng NOT, AND, OR, vì mọi hàm có thể viết thành OR của các tích biến hoặc biến đảo."
+    ],
+    "formulas": [
+      {"expression": "NAND(A,B)=(AB)′; NOR(A,B)=(A+B)′", "meaning": "NAND chỉ tắt ở 11; NOR chỉ bật ở 00."},
+      {"expression": "XNOR(A,B)=(A⊕B)′=AB+A′B′", "meaning": "Hai đầu vào giống nhau thì đầu ra bằng 1."},
+      {"expression": "A′=NAND(A,A); AB=NAND(NAND(A,B),NAND(A,B))", "meaning": "Nối chung hai ngõ vào để tạo NOT; đảo thêm một lần để tạo AND."},
+      {"expression": "A+B=NAND(NAND(A,A),NAND(B,B))", "meaning": "OR được dựng chỉ bằng NAND nhờ De Morgan."},
+      {"expression": "A′=NOR(A,A); A+B=NOR(NOR(A,B),NOR(A,B)); AB=NOR(NOR(A,A),NOR(B,B))", "meaning": "Ba phép cơ bản cũng dựng được chỉ bằng NOR."}
+    ],
+    "example": {
+      "problem": "Một AND nhận A=1,B=0, sau đó đi qua NOT. Đầu ra cuối bằng gì?",
+      "steps": ["Đặt X=AB là dây sau AND.", "Tính X=1·0=0.", "NOT nhận X nên Y=X′=0′=1.", "Kiểm tra bằng NAND: cặp 10 không phải 11 nên NAND bằng 1."],
+      "answer": "Y=1."
+    },
+    "method": ["Viết tên phép toán bên cạnh từng cổng, kể cả cổng đảo.", "Tính theo chiều truyền tín hiệu và ghi giá trị của từng dây trung gian.", "Với câu nhận diện cổng, lập dãy đầu ra theo 00,01,10,11 để so.", "Với câu vạn năng, thử dựng đủ NOT, AND, OR bằng riêng từng loại cổng."],
+    "traps": ["Dừng ở kết quả AND sẽ trả sai cho mạch AND rồi NOT.", "XOR khác XNOR ở tất cả bốn hàng.", "NAND và NOR là hai loại đều vạn năng, không bắt buộc phối hợp cả hai.", "Nối hai đầu vào AND với nhau chỉ cho A, không tạo được A′."]
+  },
+  {
+    "id": "logic-kmap-groups",
+    "title": "K-map: đếm ô, thứ tự Gray và nhóm hợp lệ",
+    "chapters": [4],
+    "basics": [
+      "K-map là bảng chân trị được sắp lại để nhìn thấy các tổ hợp chỉ khác một bit. Mỗi ô ứng với đúng một tổ hợp đầu vào, không phải một biến.",
+      "Nhãn hai bit đi theo thứ tự Gray 00,01,11,10. Mỗi bước, kể cả từ cuối về đầu, chỉ đổi một bit. Vì vậy mép trái nối với mép phải và mép trên nối với mép dưới.",
+      "Để tạo dạng tổng các tích, nhóm các ô 1 thành hình chữ nhật có 1,2,4,8,... ô. Mỗi chiều hình chữ nhật cũng phải là lũy thừa của 2; có thể nối qua mép.",
+      "Chỉ kề nhau chưa đủ để thành một nhóm: bốn ô hình chữ L không phải hình chữ nhật hợp lệ. Không nhóm ô 0 vào nhóm 1; nếu đề có ô tùy chọn X, có thể dùng X khi giúp rút gọn.",
+      "Trong nhóm hợp lệ, giữ biến không đổi và bỏ biến đổi qua đủ cả hai giá trị. Giá trị cố định 1 viết biến thường, cố định 0 viết biến đảo.",
+      "Nhóm lớn khử nhiều biến hơn. Cho phép chồng lấp để tạo nhóm lớn; cần phủ hết ô 1, rồi chọn các nhóm cần thiết, tránh giữ nhóm thừa."
+    ],
+    "formulas": [
+      {"expression": "Số ô = 2ⁿ", "meaning": "n biến có 2 nhân với chính nó n lần tổ hợp."},
+      {"expression": "Nhóm 2ᵏ ô hợp lệ → khử k biến → còn n−k biến", "meaning": "Hai ô khử một biến; bốn ô khử hai biến; tám ô khử ba biến."},
+      {"expression": "XB′+XB=X(B′+B)=X", "meaning": "Lý do ghép hai ô chỉ khác B thì bỏ được B."}
+    ],
+    "example": {
+      "problem": "K-map bốn biến có mọi ô A=0 bằng 1 và mọi ô A=1 bằng 0. Hãy rút gọn.",
+      "steps": ["A=0 cố định, còn B,C,D có 2·2·2=8 tổ hợp.", "Tám ô này tạo thành nhóm hợp lệ; nếu dùng hàng AB=00,01,11,10 thì đó là hai hàng 00 và 01.", "B,C,D thay đổi đủ mọi giá trị nên bỏ cả ba.", "A luôn 0 nên hạng còn lại là A′; ngoài nhóm A=1 thì A′=0."],
+      "answer": "F=A′; nhóm 8 ô khử 3 biến."
+    },
+    "method": ["Ghi đúng thứ tự biến, rồi đặt hàng/cột theo Gray 00,01,11,10.", "Điền đúng ô 1 và tìm hình chữ nhật lớn, kiểm tra cả các mép đối diện.", "Đảm bảo nhóm có kích thước lũy thừa 2 và không ăn sang ô 0.", "Đọc mỗi nhóm thành tích các biến cố định; OR các tích và loại nhóm dư nếu không làm mất ô 1.", "So hàm rút gọn với toàn bộ ô 1 và ô 0 ban đầu."],
+    "traps": ["Đường chéo thường đổi hai bit nên không kề.", "Dãy nhị phân 00,01,10,11 không phải thứ tự cột chuẩn K-map.", "Đủ 4 ô hoặc 8 ô chưa đảm bảo nhóm hợp lệ nếu hình dạng sai.", "Khử được 3 biến trong bài bốn biến nghĩa là còn 1 biến, không phải còn 3.", "Chọn tất cả nhóm lớn nhất vẫn có thể giữ thừa nhóm; phải xét phủ ô."]
+  },
+  {
+    "id": "logic-kmap-minterms",
+    "title": "Đọc Σm và rút gọn từ các minterm",
+    "chapters": [4],
+    "basics": [
+      "Minterm là một tích chứa đủ mọi biến, mỗi biến xuất hiện một lần ở dạng thường hoặc đảo. Nó bằng 1 tại đúng một tổ hợp đầu vào.",
+      "Quy ước F(A,B,C) đánh số theo ABC, A là bit cao nhất và C thấp nhất: số m=4A+2B+C. Với F(A,B), m=2A+B.",
+      "Σm(1,3) nghĩa là hàm bằng 1 ở minterm số 1 và 3, bằng 0 ở các số còn lại nếu không có điều kiện tùy chọn nào. Chữ Σ ở đây kết hợp các minterm bằng OR.",
+      "Đổi chỉ số sang nhị phân đủ số bit trước khi tìm điểm giống nhau. Bit 0 viết biến đảo, bit 1 viết biến thường.",
+      "Chỉ được bỏ các biến thay đổi khi tập ô bao phủ đủ mọi tổ hợp của chúng trong một nhóm hợp lệ. Hai ô 00 và 11 không cho phép bỏ cả hai biến."
+    ],
+    "formulas": [
+      {"expression": "m₁(A,B)=A′B; m₃(A,B)=AB", "meaning": "Chỉ số 1=01 và 3=11 theo thứ tự AB."},
+      {"expression": "Σm(1,3)=A′B+AB=(A′+A)B=B", "meaning": "A nhận cả 0 và 1, B giữ nguyên 1."},
+      {"expression": "m₀(A,B,C)=A′B′C′; m₇(A,B,C)=ABC", "meaning": "000 và 111 là hai đầu của dãy chỉ số ba bit."}
+    ],
+    "example": {
+      "problem": "Rút gọn F(A,B,C)=Σm(0,1,2,3), A là bit cao nhất.",
+      "steps": ["Đổi 0,1,2,3 thành 000,001,010,011 theo ABC.", "A luôn 0; cặp BC chạy đủ 00,01,10,11.", "Nhóm bốn ô khử B,C, chỉ giữ A ở dạng đảo: F=A′.", "Kiểm tra các số 4,5,6,7: A=1 nên A′=0, khớp việc chúng không nằm trong Σm."],
+      "answer": "F=A′."
+    },
+    "method": ["Viết thứ tự biến và công thức chỉ số để tránh đảo bit cao/thấp.", "Đổi từng số trong Σm sang nhị phân đủ n bit, kể cả các số 0 đứng đầu.", "Đánh dấu ô 1 hoặc viết minterm bằng các biến thường/đảo.", "Nhóm hợp lệ, giữ phần cố định và bỏ phần thay đổi.", "Kiểm tra cả các chỉ số được liệt kê lẫn các chỉ số bị bỏ ngoài."],
+    "traps": ["Số 1 trong bài ba biến phải viết 001, không viết 1 rồi bỏ quên A,B.", "A là bit cao nhất theo quy ước đã nêu; tự đảo thứ tự sẽ đổi đáp án.", "Các chỉ số lẻ giữ bit cuối bằng 1; chỉ số chẵn giữ bit cuối bằng 0.", "Σm không phải phép cộng số học các số thứ tự."]
+  }
+]
